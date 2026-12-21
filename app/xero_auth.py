@@ -34,7 +34,7 @@ REFRESH_MARGIN_S = 120
 # Read-only scopes only. Granular scopes (apps created from 29 Apr 2026) first, then legacy.
 SCOPE_SETS = [
     "offline_access accounting.banktransactions.read accounting.invoices.read "
-    "accounting.settings.read",
+    "accounting.manualjournals.read accounting.settings.read",
     "offline_access accounting.transactions.read accounting.settings.read",
 ]
 

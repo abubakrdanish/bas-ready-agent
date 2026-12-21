@@ -30,3 +30,14 @@ Tax rates defined in the org: 11. Defined but not seen on any line: EXEMPTCAPITA
 - The MCP tool returns invoice line items only when looked up by invoice number; 18 invoice(s)/bill(s) without one were fetched by InvoiceID via the Xero API (GET only). All 92 of 92 invoices/bills are in the tally.
 - Voided and deleted invoices/bills are counted and their lines included in the tally.
 - Bank-transaction tax codes come from the line items the tool returns per transaction.
+
+## Credit notes and manual journals
+
+From snapshot 2026-12-21 (Xero Accounting API, GET only, taken 2026-12-21T12:54:47+00:00).
+
+| Record | Count | Breakdown | Tax types on lines |
+|---|---|---|---|
+| Sales credit notes (ACCRECCREDIT) | 6 | PAID: 5, AUTHORISED: 1 | OUTPUT: 6 |
+| Supplier credit notes (ACCPAYCREDIT) | 2 | PAID: 2 | INPUT: 1, EXEMPTEXPENSES: 1 |
+
+- Not in snapshot: manual_journals.json (HTTP 401: token lacks accounting.manualjournals.read; run `python -m app.xero_auth login` again and re-run).

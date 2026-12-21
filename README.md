@@ -23,8 +23,10 @@ Only read scopes are requested, so Xero refuses writes.
     .venv/bin/python scripts/demo_data_check.py   # summary -> docs/demo-data-check.md
     .venv/bin/python scripts/snapshot_demo.py     # full data -> data/demo_snapshot/<date>/
 
-The snapshot holds every bank transaction, invoice and bill with line items, tax codes, dates,
-contacts and amounts (plus tax rates and a manifest). It is gitignored. Later work reads from
+The snapshot holds every bank transaction, invoice, bill, credit note and manual journal with
+line items, tax codes, dates, contacts and amounts (plus tax rates and a manifest). Manual journals
+need the `accounting.manualjournals.read` scope: if your token predates it, log in again.
+Run the snapshot before `demo_data_check.py`, which reads credit notes and journals from it. It is gitignored. Later work reads from
 the snapshot instead of live Xero, so the demo company's 28-day reset can't change the test set.
 `app/xero_api.py` is the client both use; it implements only GET.
 

@@ -8,10 +8,14 @@ Safety:
     scripts/run_xero_mcp.py and is never printed.
 
 Usage:  .venv/bin/python scripts/demo_data_check.py   -> writes docs/demo-data-check.md
+
+Credit notes and manual journals come from the latest local snapshot (scripts/snapshot_demo.py,
+GET only), so run the snapshot first.
 """
 from __future__ import annotations
 
 import asyncio
+import json
 import os
 import re
 import sys
@@ -28,6 +32,7 @@ from app.xero_auth import connections  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "demo-data-check.md"
+SNAP_ROOT = ROOT / "data" / "demo_snapshot"
 MCP_PACKAGE = "@xeroapi/xero-mcp-server@0.0.18"
 
 READ_ONLY_TOOLS = {
@@ -124,6 +129,48 @@ def pct(v: str | None) -> str:
         return v or "?"
 
 
+def snapshot_section() -> list[str]:
+    """Credit notes and manual journals, read from the newest local snapshot."""
+    folders = sorted(p for p in SNAP_ROOT.glob("*") if (p / "manifest.json").exists())
+    head = ["## Credit notes and manual journals", ""]
+    if not folders:
+        return head + ["No snapshot found; run scripts/snapshot_demo.py first.", ""]
+    folder = folders[-1]
+    manifest = json.loads((folder / "manifest.json").read_text())
+    out = head + [f"From snapshot {folder.name} (Xero Accounting API, GET only, "
+                  f"taken {manifest['snapshot_taken_utc']}).", ""]
+
+    def load(name: str) -> list[dict] | None:
+        f = folder / f"{name}.json"
+        return json.loads(f.read_text())["records"] if f.exists() else None
+
+    def fmt(c: Counter) -> str:
+        return ", ".join(f"{k}: {v}" for k, v in c.most_common()) or "none"
+
+    out += ["| Record | Count | Breakdown | Tax types on lines |", "|---|---|---|---|"]
+    notes = load("credit_notes")
+    if notes is not None:
+        for typ, label in (("ACCRECCREDIT", "Sales credit notes (ACCRECCREDIT)"),
+                           ("ACCPAYCREDIT", "Supplier credit notes (ACCPAYCREDIT)")):
+            rs = [r for r in notes if r.get("Type") == typ]
+            tax = Counter(li["TaxType"] for r in rs for li in r.get("LineItems", [])
+                          if li.get("TaxType"))
+            out.append(f"| {label} | {len(rs)} | {fmt(Counter(r.get('Status') for r in rs))} | "
+                       f"{fmt(tax)} |")
+    journals = load("manual_journals")
+    if journals is not None:
+        tax = Counter(li["TaxType"] for r in journals for li in r.get("JournalLines", [])
+                      if li.get("TaxType"))
+        out.append(f"| Manual journals | {len(journals)} | "
+                   f"{fmt(Counter(r.get('Status') for r in journals))} | {fmt(tax)} |")
+    out.append("")
+    for sk in manifest.get("skipped", []):
+        out.append(f"- Not in snapshot: {sk['file']} ({sk['reason']}).")
+    if manifest.get("skipped"):
+        out.append("")
+    return out
+
+
 def render(d: dict) -> str:
     org = "\n".join(d["org"])
     org_name = field(org, "Name") or "(unknown)"
@@ -189,6 +236,7 @@ def render(d: dict) -> str:
         "- Voided and deleted invoices/bills are counted and their lines included in the tally.",
         "- Bank-transaction tax codes come from the line items the tool returns per transaction.",
         "",
+        *snapshot_section(),
     ]
     return "\n".join(lines)
 
