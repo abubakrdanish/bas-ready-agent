@@ -22,6 +22,7 @@ Only read scopes are requested, so Xero refuses writes.
 
     .venv/bin/python scripts/demo_data_check.py   # summary -> docs/demo-data-check.md
     .venv/bin/python scripts/snapshot_demo.py     # full data -> data/demo_snapshot/<date>/
+    .venv/bin/python scripts/make_synthetic_ledger.py  # fictional ledger -> data/synthetic/
 
 The snapshot holds every bank transaction, invoice, bill, credit note and manual journal with
 line items, tax codes, dates, contacts and amounts (plus tax rates and a manifest). Manual journals

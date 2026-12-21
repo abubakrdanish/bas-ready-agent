@@ -1,0 +1,153 @@
+txn_id,date,payee,description,amount,account,has_tax_invoice,supplier_gst_registered
+FF0001,2026-10-05,S. Abernathy,"INV-2103 Supply and install engineered oak, 41 m2",5824.58,Sales,true,
+FF0002,2026-10-05,Cloudnote Software,"Monthly bookkeeping subscription (AU, GST charged)",-55.00,Subscriptions,true,true
+FF0003,2026-10-06,A. Whitcombe,Deposit 30% received before job start,1978.73,Sales,true,
+FF0004,2026-10-07,B. Halloran,INV-2110 Floor repair and recoat,1204.87,Sales,true,
+FF0005,2026-10-07,Hartmann Floor Machines,Drum floor sanding machine,-6380.00,Plant & Equipment,true,true
+FF0006,2026-10-07,Airline Compressors,Site compressor and nail gun kit,-1320.00,Plant & Equipment,true,true
+FF0007,2026-10-07,L. Ferreira Cleaning,Builder's clean after job,-220.00,Site Costs,false,false
+FF0008,2026-10-08,J. Mendes (apprentice),"Net wages, fortnight",-1095.10,Wages and Salaries,,
+FF0009,2026-10-08,Ripple Super Clearing House,"Super contribution, J. Mendes, this pay run",-144.20,Superannuation,,
+FF0010,2026-10-09,Northgate Rentals,"INV-2119 Spotted gum floating floor install, 47 m2",7905.66,Sales,true,
+FF0011,2026-10-09,Coastline Mobile,Mobile phone plan (owner's only phone),-89.00,Telephone & Internet,true,true
+FF0012,2026-10-09,B. Halloran,INV-2110 Floor repair and recoat,1204.87,Sales,true,
+FF0013,2026-10-10,Southside Hardware Co,Cordless drill kit,-299.00,Tools,true,true
+FF0014,2026-10-12,PixelForge Design Inc (US),"Design app subscription, billed in USD, no GST",-43.65,Subscriptions,false,false
+FF0015,2026-10-12,Ridgeway Auto Repairs,"Van tyre replacement, card slip only",-460.00,Motor Vehicle Expenses,false,true
+FF0016,2026-10-14,P. Nguyen,"INV-2108 Spotted gum floating floor install, 81 m2",5313.00,Sales,true,
+FF0017,2026-10-14,Oakridge Flooring Wholesale,"Hybrid planks and underlay, order 4918",-2882.39,Cost of Goods Sold,true,true
+FF0018,2026-10-14,Dustless Systems AU,Dust extraction unit,-1848.00,Plant & Equipment,true,true
+FF0019,2026-10-14,Ironbark & Ash Timber Supply,"Skirting and scotia, invoice not received",-340.00,Cost of Goods Sold,false,true
+FF0020,2026-10-15,Ironbark & Ash Timber Supply,"Spotted gum T&G, order 4825",-3193.45,Cost of Goods Sold,true,true
+FF0021,2026-10-15,Lagoon Resort Fiji Ltd,"EXP-305 Prefinished blackbutt boards, sea freight to Fiji",2380.81,Export Sales,true,
+FF0022,2026-10-15,Wattle Mutual Bank,Equipment loan repayment: interest portion,-160.71,Interest Expense,true,true
+FF0023,2026-10-15,Wattle Mutual Bank,Equipment loan repayment: principal portion,-834.78,Equipment Loan,,
+FF0024,2026-10-17,Sunday Market Timber Offcuts,Recycled timber offcuts,-120.00,Cost of Goods Sold,false,false
+FF0025,2026-10-19,R. Castellano,INV-2115 Floor repair and recoat,1679.04,Sales,true,
+FF0026,2026-10-19,Grit & Grain Abrasives,Sanding belts and discs,-274.58,Consumables,true,true
+FF0027,2026-10-19,Southside Hardware Co,Knee pads and dust masks,-61.75,Consumables,false,true
+FF0028,2026-10-19,Bytewise Computers,Laptop for quoting and invoicing,-1999.00,Office Equipment,true,true
+FF0029,2026-10-19,D. Ferraro,CN-45 Credit note: refund of unused underlay,-1397.88,Sales,true,
+FF0030,2026-10-19,R. Castellano,INV-2115 Floor repair and recoat,1679.04,Sales,true,
+FF0031,2026-10-20,Corner Fuel Co,"Diesel, work van (tax invoice)",-102.53,Motor Vehicle Expenses,true,true
+FF0032,2026-10-20,Lagoon Resort Fiji Ltd,"EXP-302 Spotted gum T&G, export shipment to Fiji",11423.55,Export Sales,true,
+FF0033,2026-10-20,T. Ruhl Handyman Services,Door trimming after floor install,-165.00,Subcontractors,false,false
+FF0034,2026-10-21,Corner Fuel Co,"Diesel, work van (tax invoice)",-118.70,Motor Vehicle Expenses,true,true
+FF0035,2026-10-21,Corner Fuel Co,"Diesel, work van (tax invoice)",-100.63,Motor Vehicle Expenses,true,true
+FF0036,2026-10-21,M. Duarte Furniture Moving,Move furniture for job,-180.00,Site Costs,false,false
+FF0037,2026-10-21,Corner Fuel Co,"Diesel, work van (tax invoice)",-100.63,Motor Vehicle Expenses,true,true
+FF0038,2026-10-22,J. Mendes (apprentice),"Net wages, fortnight",-1108.80,Wages and Salaries,,
+FF0039,2026-10-22,Ripple Super Clearing House,"Super contribution, J. Mendes, this pay run",-151.23,Superannuation,,
+FF0040,2026-10-22,Bluegum Broadband,Home internet (home office),-95.00,Telephone & Internet,true,true
+FF0041,2026-10-22,Corner Fuel Co,"Diesel, work van (tax invoice)",-118.70,Motor Vehicle Expenses,true,true
+FF0042,2026-10-24,Transfer to owner personal account,Owner drawings,-2000.00,Owner Drawings,,
+FF0043,2026-10-26,R. Castellano,"INV-2113 Sand and polish existing floorboards, 44 m2",1353.85,Sales,true,
+FF0044,2026-10-26,Oakridge Flooring Wholesale,"Hybrid planks and underlay, order 4773",-3393.91,Cost of Goods Sold,true,true
+FF0045,2026-10-26,Oakridge Flooring Wholesale,"Hybrid planks and underlay, order 4861",-3826.45,Cost of Goods Sold,true,true
+FF0046,2026-10-26,Oakridge Flooring Wholesale,"Hybrid planks and underlay, order 4861",-3826.45,Cost of Goods Sold,true,true
+FF0047,2026-10-27,Australian Taxation Office,"BAS payment, Jul to Sep quarter",-4386.00,GST / ATO Clearing,,
+FF0048,2026-10-29,B. Halloran,"INV-2120 Spotted gum floating floor install, 41 m2",4241.06,Sales,true,
+FF0049,2026-10-29,Silverleaf Property Group,Supply only: blackbutt boards and underlay to builder,1560.55,Sales,true,
+FF0050,2026-10-29,Tasman Fitouts Ltd (NZ),"EXP-308 Engineered oak boards, shipped to NZ",11198.19,Export Sales,true,
+FF0051,2026-10-30,Harlow & Finch Builders,"INV-2105 Sand and polish existing floorboards, 88 m2",1945.28,Sales,true,
+FF0052,2026-10-30,A. Whitcombe,"INV-2118 Spotted gum floating floor install, 87 m2",3418.88,Sales,true,
+FF0053,2026-10-30,TapPay Merchant Services,Card terminal merchant fees,-52.72,Merchant Fees,true,true
+FF0054,2026-10-30,Wattle Mutual Bank,Monthly account keeping fee,-15.00,Bank Fees,true,true
+FF0055,2026-10-30,Wattle Mutual Bank,"Interest credit, business savings",7.53,Interest Income,,
+FF0056,2026-10-30,Fictional Floors tax savings account,Transfer between own accounts,-1500.00,Transfers,,
+FF0057,2026-11-02,Harlow & Finch Builders,Supply only: blackbutt boards and underlay to builder,4421.07,Sales,true,
+FF0058,2026-11-04,Harlow & Finch Builders,"INV-2104 Sand and polish existing floorboards, 50 m2",3646.72,Sales,true,
+FF0059,2026-11-04,BondRite Adhesives,Weekly standing order: 4 x 15L flooring adhesive,-396.00,Cost of Goods Sold,true,true
+FF0060,2026-11-05,Cloudnote Software,"Monthly bookkeeping subscription (AU, GST charged)",-55.00,Subscriptions,true,true
+FF0061,2026-11-05,Southside Hardware Co,Trim nails and wood filler,-82.50,Consumables,false,true
+FF0062,2026-11-05,J. Mendes (apprentice),"Net wages, fortnight",-1076.77,Wages and Salaries,,
+FF0063,2026-11-05,Ripple Super Clearing House,"Super contribution, J. Mendes, this pay run",-151.17,Superannuation,,
+FF0064,2026-11-06,Oakridge Flooring Wholesale,"Hybrid planks and underlay, order 4699",-3022.81,Cost of Goods Sold,true,true
+FF0065,2026-11-07,Corner Fuel Co,"Fuel, ute, Sunday",-118.40,Motor Vehicle Expenses,true,true
+FF0066,2026-11-07,Oakridge Flooring Wholesale,"Hybrid planks and underlay, order 4699",-3022.81,Cost of Goods Sold,true,true
+FF0067,2026-11-08,FreshCart Supermarket,Weekly groceries,-187.45,General Expenses,true,true
+FF0068,2026-11-09,Southside Hardware Co,"Screws, sealant and masking tape",-34.20,Consumables,false,true
+FF0069,2026-11-09,Coastline Mobile,Mobile phone plan (owner's only phone),-89.00,Telephone & Internet,true,true
+FF0070,2026-11-09,Oakridge Flooring Wholesale,"Underlay roll, counter sale",-247.50,Cost of Goods Sold,false,true
+FF0071,2026-11-09,P. Nguyen,"CN-41 Credit note: damaged boards, partial refund",-231.83,Sales,true,
+FF0072,2026-11-10,Swiftline Couriers,"Urgent courier, no invoice emailed",-110.00,Freight & Courier,false,true
+FF0073,2026-11-11,BondRite Adhesives,Weekly standing order: 4 x 15L flooring adhesive,-396.00,Cost of Goods Sold,true,true
+FF0074,2026-11-12,BondRite Adhesives,"Moisture barrier primer, 2 x 10L",-269.43,Cost of Goods Sold,true,true
+FF0075,2026-11-12,PixelForge Design Inc (US),"Design app subscription, billed in USD, no GST",-43.60,Subscriptions,false,false
+FF0076,2026-11-12,Trade Depot Online,Tile and board cutter,-159.00,Tools,false,true
+FF0077,2026-11-13,Ironbark & Ash Timber Supply,"Engineered oak boards, order 4406",-4704.23,Cost of Goods Sold,true,true
+FF0078,2026-11-13,Wattle Mutual Bank,International transaction fee,-1.42,Bank Fees,true,true
+FF0079,2026-11-15,Wattle Mutual Bank,Equipment loan repayment: interest portion,-180.78,Interest Expense,true,true
+FF0080,2026-11-15,Wattle Mutual Bank,Equipment loan repayment: principal portion,-826.38,Equipment Loan,,
+FF0081,2026-11-16,Harlow & Finch Builders,"INV-2101 Sand and polish existing floorboards, 85 m2",2935.43,Sales,true,
+FF0082,2026-11-16,S. Abernathy,INV-2117 Floor repair and recoat,1826.80,Sales,true,
+FF0083,2026-11-16,J. Petrakis,"Subcontract floor laying, 2 days, no ABN quoted",-960.00,Subcontractors,false,false
+FF0084,2026-11-17,Tallowwood Homes,"INV-2116 Spotted gum floating floor install, 81 m2",4636.49,Sales,true,
+FF0085,2026-11-17,Ridgeback Trailers,"7x4 box trailer, new",-2970.00,Plant & Equipment,true,true
+FF0086,2026-11-18,Grit & Grain Abrasives,Sanding belts and discs,-375.02,Consumables,true,true
+FF0087,2026-11-19,Coastal Commercial Vehicles,New work van (gross price before trade-in),-52800.00,Motor Vehicles,true,true
+FF0088,2026-11-19,Coastal Commercial Vehicles,Trade-in allowance for old work van,11000.00,Disposal of Assets,true,
+FF0089,2026-11-19,J. Mendes (apprentice),"Net wages, fortnight",-1030.48,Wages and Salaries,,
+FF0090,2026-11-19,Ripple Super Clearing House,"Super contribution, J. Mendes, this pay run",-143.77,Superannuation,,
+FF0091,2026-11-20,Transfer to owner personal account,Owner drawings,-3000.00,Owner Drawings,,
+FF0092,2026-11-20,Grit & Grain Abrasives,"Abrasives, phone order, no invoice",-185.00,Consumables,false,true
+FF0093,2026-11-20,Hobart Rd Signwriting,Van signage,-650.00,Advertising,false,false
+FF0094,2026-11-22,Bluegum Broadband,Home internet (home office),-95.00,Telephone & Internet,true,true
+FF0095,2026-11-26,A. Whitcombe,INV-2111 Floor repair and recoat,1739.32,Sales,true,
+FF0096,2026-11-26,D. Ferraro,"INV-2114 Supply and install hybrid flooring, 32 m2",3873.05,Sales,true,
+FF0097,2026-11-26,Corner Fuel Co,"Diesel, work van (tax invoice)",-153.82,Motor Vehicle Expenses,true,true
+FF0098,2026-11-26,Port Vila Joinery (Vanuatu),"EXP-303 Engineered oak boards, shipped to Vanuatu",10622.92,Export Sales,true,
+FF0099,2026-11-26,Kauri Bay Interiors (NZ),"EXP-306 Spotted gum T&G, export shipment to NZ",8000.16,Export Sales,true,
+FF0100,2026-11-27,Tallowwood Homes,"INV-2106 Supply and install hybrid flooring, 41 m2",3816.76,Sales,true,
+FF0101,2026-11-27,M. & T. Varga,INV-2107 Floor repair and recoat,1389.75,Sales,true,
+FF0102,2026-11-27,Ironbark & Ash Timber Supply,Supplier credit: returned excess boards,567.02,Cost of Goods Sold,true,true
+FF0103,2026-11-28,Starlight Cinemas,Family movie tickets,-64.00,General Expenses,true,true
+FF0104,2026-11-29,Corner Fuel Co,"Diesel, work van (tax invoice)",-153.82,Motor Vehicle Expenses,true,true
+FF0105,2026-11-30,S. Abernathy,"INV-2112 Spotted gum floating floor install, 52 m2",6475.43,Sales,true,
+FF0106,2026-11-30,TapPay Merchant Services,Card terminal merchant fees,-38.15,Merchant Fees,true,true
+FF0107,2026-11-30,Wattle Mutual Bank,Monthly account keeping fee,-15.00,Bank Fees,true,true
+FF0108,2026-11-30,Wattle Mutual Bank,"Interest credit, business savings",7.29,Interest Income,,
+FF0109,2026-11-30,Kerrigan Floor Prep,"Subfloor grinding, subcontract",-1400.00,Subcontractors,false,false
+FF0110,2026-11-30,Northgate Rentals,CN-42 Credit note: credit for scratched floor finish,-768.18,Sales,true,
+FF0111,2026-12-01,Ironbark & Ash Timber Supply,"Spotted gum T&G, order 4554",-4133.88,Cost of Goods Sold,true,true
+FF0112,2026-12-01,Ridgeway Auto Repairs,Van service and brake pads,-753.41,Motor Vehicle Expenses,true,true
+FF0113,2026-12-01,M. & T. Varga,"CN-43 Credit note: refund, cupping in two boards",-817.59,Sales,true,
+FF0114,2026-12-03,Polisher Pro Equipment,Rotary floor buffer,-1650.00,Plant & Equipment,true,true
+FF0115,2026-12-03,J. Mendes (apprentice),"Net wages, fortnight",-1056.14,Wages and Salaries,,
+FF0116,2026-12-03,Ripple Super Clearing House,"Super contribution, J. Mendes, this pay run",-141.35,Superannuation,,
+FF0117,2026-12-03,Ironbark & Ash Timber Supply,"Spotted gum T&G, order 4554",-4133.88,Cost of Goods Sold,true,true
+FF0118,2026-12-04,Benny's Rubbish Removal,Site waste removal,-280.00,Site Costs,false,false
+FF0119,2026-12-05,Cloudnote Software,"Monthly bookkeeping subscription (AU, GST charged)",-55.00,Subscriptions,true,true
+FF0120,2026-12-08,S. Abernathy,INV-2124 Floor repair and recoat,1816.35,Sales,true,
+FF0121,2026-12-09,Coastline Mobile,Mobile phone plan (owner's only phone),-89.00,Telephone & Internet,true,true
+FF0122,2026-12-10,Kestrel Office Interiors,Deposit 30% received before job start,1154.06,Sales,true,
+FF0123,2026-12-11,Corner Fuel Co,"Fuel, work van (pump receipt only)",-120.00,Motor Vehicle Expenses,false,true
+FF0124,2026-12-12,PixelForge Design Inc (US),"Design app subscription, billed in USD, no GST",-45.55,Subscriptions,false,false
+FF0125,2026-12-14,Grit & Grain Abrasives,Supplier refund: returned unused discs,372.74,Consumables,true,true
+FF0126,2026-12-15,Grit & Grain Abrasives,Sanding belts and discs,-200.70,Consumables,true,true
+FF0127,2026-12-15,Lagoon Resort Fiji Ltd,"EXP-307 Spotted gum T&G, export shipment to Fiji",8769.50,Export Sales,true,
+FF0128,2026-12-15,Wattle Mutual Bank,Equipment loan repayment: interest portion,-165.48,Interest Expense,true,true
+FF0129,2026-12-15,Wattle Mutual Bank,Equipment loan repayment: principal portion,-836.74,Equipment Loan,,
+FF0130,2026-12-16,P. Nguyen,"INV-2102 Spotted gum floating floor install, 37 m2",4191.66,Sales,true,
+FF0131,2026-12-16,Silverleaf Property Group,"INV-2121 Supply and install hybrid flooring, 87 m2",6345.39,Sales,true,
+FF0132,2026-12-16,Tallowwood Homes,Supply only: blackbutt boards and underlay to builder,5020.93,Sales,true,
+FF0133,2026-12-17,J. Mendes (apprentice),"Net wages, fortnight",-1096.59,Wages and Salaries,,
+FF0134,2026-12-17,Ripple Super Clearing House,"Super contribution, J. Mendes, this pay run",-148.01,Superannuation,,
+FF0135,2026-12-18,Noumea Habitat SARL (New Caledonia),"EXP-304 Engineered oak boards, shipped to New Caledonia",3124.93,Export Sales,true,
+FF0136,2026-12-18,Fictional Floors tax savings account,Transfer between own accounts,-4000.00,Transfers,,
+FF0137,2026-12-22,Bluegum Broadband,Home internet (home office),-95.00,Telephone & Internet,true,true
+FF0138,2026-12-24,Tallowwood Homes,"INV-2123 Spotted gum floating floor install, 40 m2",7117.09,Sales,true,
+FF0139,2026-12-24,Swiftline Couriers,Delivery of boards to site,-105.64,Freight & Courier,true,true
+FF0140,2026-12-24,BondRite Adhesives,Supplier credit: faulty adhesive batch,339.26,Cost of Goods Sold,true,true
+FF0141,2026-12-25,Swiftline Couriers,Delivery of boards to site,-138.05,Freight & Courier,true,true
+FF0142,2026-12-27,Transfer to owner personal account,Owner drawings,-2000.00,Owner Drawings,,
+FF0143,2026-12-28,S. Abernathy,"INV-2122 Sand and polish existing floorboards, 53 m2",1685.30,Sales,true,
+FF0144,2026-12-29,Quayside Cafe Fitouts,"INV-2109 Sand and polish existing floorboards, 40 m2",3097.11,Sales,true,
+FF0145,2026-12-29,Edgeline Tool Sales,Floor edger sander,-2145.00,Plant & Equipment,true,true
+FF0146,2026-12-29,Quayside Cafe Fitouts,"CN-44 Credit note: overcharge on m2, credit",-897.96,Sales,true,
+FF0147,2026-12-30,Noumea Habitat SARL (New Caledonia),"EXP-301 Engineered oak boards, shipped to New Caledonia",8710.29,Export Sales,true,
+FF0148,2026-12-31,TapPay Merchant Services,Card terminal merchant fees,-91.64,Merchant Fees,true,true
+FF0149,2026-12-31,Wattle Mutual Bank,Monthly account keeping fee,-15.00,Bank Fees,true,true
+FF0150,2026-12-31,J. Mendes (apprentice),"Net wages, fortnight",-1031.53,Wages and Salaries,,
+FF0151,2026-12-31,Ripple Super Clearing House,"Super contribution, J. Mendes, this pay run",-140.96,Superannuation,,
+FF0152,2026-12-31,Southside Hardware Co,Cash purchase: trowels and spreaders,-96.30,Consumables,false,true

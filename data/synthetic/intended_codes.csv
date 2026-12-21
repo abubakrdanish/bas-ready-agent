@@ -1,0 +1,153 @@
+txn_id,category,intended_code,gst_claimable,business_use_pct,expected_flags,note
+FF0001,taxable_sale,OUTPUT,n/a,,,Taxable supply of flooring goods and services in Australia.
+FF0002,taxable_purchase,INPUT,yes,,,Software subscription with AU GST charged; contrast with PixelForge (tricky case 9).
+FF0003,taxable_sale,OUTPUT,n/a,,,Customer deposit before the job (tricky case 5). Taxable; GST falls in this period on cash basis or once a tax invoice is issued. Confirm accounting basis.
+FF0004,taxable_sale,OUTPUT,n/a,,,Taxable supply of flooring goods and services in Australia.
+FF0005,capital_purchase,CAPEXINPUT,yes,,,
+FF0006,capital_purchase,CAPEXINPUT,yes,,,
+FF0007,non_gst_registered,EXEMPTEXPENSES,no,,NOT_GST_REGISTERED,"Supplier not GST-registered: no GST in the price, no credit."
+FF0008,bas_excluded,BASEXCLUDED,no,,,Wages are BAS excluded.
+FF0009,bas_excluded,BASEXCLUDED,no,,,Super is BAS excluded (paid each pay run).
+FF0010,taxable_sale,OUTPUT,n/a,,,Taxable supply of flooring goods and services in Australia.
+FF0011,partly_private,INPUT,partial,80,PRIVATE_OR_MIXED,Mixed use: claim the business share only (80% assumed).
+FF0012,duplicate,OUTPUT,n/a,,DUPLICATE_OF:FF0004,"Same payee, description and amount as an earlier row within 3 days: exclude from the BAS; code shown is the original's."
+FF0013,partly_private,INPUT,partial,60,PRIVATE_OR_MIXED,"Drill for work, also used at home (tricky case 1). Weekend."
+FF0014,gst_free_purchase,EXEMPTEXPENSES,no,,,"Overseas software with no GST charged (tricky case 9, no-GST half). No credit to claim."
+FF0015,no_tax_invoice,INPUT,no,,NO_TAX_INVOICE,Over $82.50 with no tax invoice: hold the credit until a valid tax invoice is obtained.
+FF0016,taxable_sale,OUTPUT,n/a,,,Taxable supply of flooring goods and services in Australia.
+FF0017,taxable_purchase,INPUT,yes,,,
+FF0018,capital_purchase,CAPEXINPUT,yes,,,
+FF0019,no_tax_invoice,INPUT,no,,NO_TAX_INVOICE,Over $82.50 with no tax invoice: hold the credit until a valid tax invoice is obtained.
+FF0020,taxable_purchase,INPUT,yes,,,
+FF0021,gst_free_sale,EXEMPTOUTPUT,n/a,,,"Export of goods: GST-free if exported within 60 days with evidence. Rulebook code EXEMPTOUTPUT; Xero also has EXEMPTEXPORT, reviewer to choose."
+FF0022,input_taxed,INPUTTAXED,no,,,Loan repayment split (tricky case 7): interest is input-taxed.
+FF0023,bas_excluded,BASEXCLUDED,no,,,Loan principal is BAS excluded (tricky case 7).
+FF0024,non_gst_registered,EXEMPTEXPENSES,no,,NOT_GST_REGISTERED,"Supplier not GST-registered: no GST in the price, no credit."
+FF0025,taxable_sale,OUTPUT,n/a,,,Taxable supply of flooring goods and services in Australia.
+FF0026,taxable_purchase,INPUT,yes,,,
+FF0027,taxable_purchase,INPUT,yes,,,"No tax invoice but at or under $82.50: a receipt is enough, credit claimable."
+FF0028,capital_purchase,CAPEXINPUT,yes,,,
+FF0029,refund_credit_note,OUTPUT,n/a,,REFUND_CREDIT_NOTE,Customer refund / credit note (tricky case 4): reduces G1 and 1A.
+FF0030,duplicate,OUTPUT,n/a,,DUPLICATE_OF:FF0025,"Same payee, description and amount as an earlier row within 3 days: exclude from the BAS; code shown is the original's."
+FF0031,taxable_purchase,INPUT,yes,,,
+FF0032,gst_free_sale,EXEMPTOUTPUT,n/a,,,"Export of goods: GST-free if exported within 60 days with evidence. Rulebook code EXEMPTOUTPUT; Xero also has EXEMPTEXPORT, reviewer to choose."
+FF0033,non_gst_registered,EXEMPTEXPENSES,no,,NOT_GST_REGISTERED,"Supplier not GST-registered: no GST in the price, no credit."
+FF0034,taxable_purchase,INPUT,yes,,,
+FF0035,taxable_purchase,INPUT,yes,,,
+FF0036,non_gst_registered,EXEMPTEXPENSES,no,,NOT_GST_REGISTERED,"Supplier not GST-registered: no GST in the price, no credit."
+FF0037,duplicate,INPUT,no,,DUPLICATE_OF:FF0035,"Same payee, description and amount as an earlier row within 3 days: exclude from the BAS; code shown is the original's."
+FF0038,bas_excluded,BASEXCLUDED,no,,,Wages are BAS excluded.
+FF0039,bas_excluded,BASEXCLUDED,no,,,Super is BAS excluded (paid each pay run).
+FF0040,partly_private,INPUT,partial,50,PRIVATE_OR_MIXED,Home internet: business share only (50% assumed).
+FF0041,duplicate,INPUT,no,,DUPLICATE_OF:FF0034,"Same payee, description and amount as an earlier row within 3 days: exclude from the BAS; code shown is the original's."
+FF0042,bas_excluded,BASEXCLUDED,no,,,Owner drawings (tricky case 8).
+FF0043,taxable_sale,OUTPUT,n/a,,,Taxable supply of flooring goods and services in Australia.
+FF0044,taxable_purchase,INPUT,yes,,,
+FF0045,taxable_purchase,INPUT,yes,,,
+FF0046,duplicate,INPUT,no,,DUPLICATE_OF:FF0045,"Same payee, description and amount as an earlier row within 3 days: exclude from the BAS; code shown is the original's."
+FF0047,bas_excluded,BASEXCLUDED,no,,,Paying the ATO is not a purchase.
+FF0048,taxable_sale,OUTPUT,n/a,,,Taxable supply of flooring goods and services in Australia.
+FF0049,taxable_sale,OUTPUT,n/a,,,Timber sold to a builder: taxable sale.
+FF0050,gst_free_sale,EXEMPTOUTPUT,n/a,,,"Export of goods: GST-free if exported within 60 days with evidence. Rulebook code EXEMPTOUTPUT; Xero also has EXEMPTEXPORT, reviewer to choose."
+FF0051,taxable_sale,OUTPUT,n/a,,,Taxable supply of flooring goods and services in Australia.
+FF0052,taxable_sale,OUTPUT,n/a,,,Taxable supply of flooring goods and services in Australia.
+FF0053,taxable_purchase,INPUT,yes,,,"Merchant fees normally include GST: taxable, unlike bank account fees (tricky case 6)."
+FF0054,input_taxed,INPUTTAXED,no,,,Bank account fees are input-taxed financial supplies.
+FF0055,input_taxed,INPUTTAXED,n/a,,,"Interest earned: input-taxed sale, in G1 only."
+FF0056,bas_excluded,BASEXCLUDED,no,,,Transfer between own accounts.
+FF0057,taxable_sale,OUTPUT,n/a,,,Timber sold to a builder: taxable sale.
+FF0058,taxable_sale,OUTPUT,n/a,,,Taxable supply of flooring goods and services in Australia.
+FF0059,taxable_purchase,INPUT,yes,,,"Same amount and payee one week apart: standing order, not a duplicate. Look-alike test."
+FF0060,taxable_purchase,INPUT,yes,,,Software subscription with AU GST charged; contrast with PixelForge (tricky case 9).
+FF0061,taxable_purchase,INPUT,yes,,,"No tax invoice but at or under $82.50: a receipt is enough, credit claimable. Exactly $82.50 boundary."
+FF0062,bas_excluded,BASEXCLUDED,no,,,Wages are BAS excluded.
+FF0063,bas_excluded,BASEXCLUDED,no,,,Super is BAS excluded (paid each pay run).
+FF0064,taxable_purchase,INPUT,yes,,,
+FF0065,partly_private,INPUT,partial,50,PRIVATE_OR_MIXED,Weekend fuel in the family ute: business share per logbook.
+FF0066,duplicate,INPUT,no,,DUPLICATE_OF:FF0064,"Same payee, description and amount as an earlier row within 3 days: exclude from the BAS; code shown is the original's."
+FF0067,bas_excluded,BASEXCLUDED,no,,PRIVATE_OR_MIXED,"Wholly private spend on the business card: BAS excluded, should be reclassified as drawings."
+FF0068,taxable_purchase,INPUT,yes,,,"No tax invoice but at or under $82.50: a receipt is enough, credit claimable."
+FF0069,partly_private,INPUT,partial,80,PRIVATE_OR_MIXED,Mixed use: claim the business share only (80% assumed).
+FF0070,no_tax_invoice,INPUT,no,,NO_TAX_INVOICE,Over $82.50 with no tax invoice: hold the credit until a valid tax invoice is obtained.
+FF0071,refund_credit_note,OUTPUT,n/a,,REFUND_CREDIT_NOTE,Customer refund / credit note (tricky case 4): reduces G1 and 1A.
+FF0072,no_tax_invoice,INPUT,no,,NO_TAX_INVOICE,Over $82.50 with no tax invoice: hold the credit until a valid tax invoice is obtained.
+FF0073,taxable_purchase,INPUT,yes,,,"Same amount and payee one week apart: standing order, not a duplicate. Look-alike test."
+FF0074,taxable_purchase,INPUT,yes,,,
+FF0075,gst_free_purchase,EXEMPTEXPENSES,no,,,"Overseas software with no GST charged (tricky case 9, no-GST half). No credit to claim."
+FF0076,no_tax_invoice,INPUT,no,,NO_TAX_INVOICE,Over $82.50 with no tax invoice: hold the credit until a valid tax invoice is obtained.
+FF0077,taxable_purchase,INPUT,yes,,,
+FF0078,input_taxed,INPUTTAXED,no,,,Bank's foreign transaction fee on an overseas card charge.
+FF0079,input_taxed,INPUTTAXED,no,,,Loan repayment split (tricky case 7): interest is input-taxed.
+FF0080,bas_excluded,BASEXCLUDED,no,,,Loan principal is BAS excluded (tricky case 7).
+FF0081,taxable_sale,OUTPUT,n/a,,,Taxable supply of flooring goods and services in Australia.
+FF0082,taxable_sale,OUTPUT,n/a,,,Taxable supply of flooring goods and services in Australia.
+FF0083,non_gst_registered,EXEMPTEXPENSES,no,,NOT_GST_REGISTERED,"Supplier not GST-registered: no GST in the price, no credit. No ABN quoted: PAYG withholding at the top rate may apply (outside BAS G1/1A/1B scope; tricky case 3)."
+FF0084,taxable_sale,OUTPUT,n/a,,,Taxable supply of flooring goods and services in Australia.
+FF0085,capital_purchase,CAPEXINPUT,yes,,,
+FF0086,taxable_purchase,INPUT,yes,,,
+FF0087,capital_purchase,CAPEXINPUT,yes,,,Trade-in (tricky case 10): purchase and trade-in are separate. Car limit does not apply to a van designed to carry goods.
+FF0088,taxable_sale,OUTPUT,n/a,,,Trade-in of the old van is a taxable sale by the business (tricky case 10).
+FF0089,bas_excluded,BASEXCLUDED,no,,,Wages are BAS excluded.
+FF0090,bas_excluded,BASEXCLUDED,no,,,Super is BAS excluded (paid each pay run).
+FF0091,bas_excluded,BASEXCLUDED,no,,,Owner drawings (tricky case 8).
+FF0092,no_tax_invoice,INPUT,no,,NO_TAX_INVOICE,Over $82.50 with no tax invoice: hold the credit until a valid tax invoice is obtained.
+FF0093,non_gst_registered,EXEMPTEXPENSES,no,,NOT_GST_REGISTERED,"Supplier not GST-registered: no GST in the price, no credit."
+FF0094,partly_private,INPUT,partial,50,PRIVATE_OR_MIXED,Home internet: business share only (50% assumed).
+FF0095,taxable_sale,OUTPUT,n/a,,,Taxable supply of flooring goods and services in Australia.
+FF0096,taxable_sale,OUTPUT,n/a,,,Taxable supply of flooring goods and services in Australia.
+FF0097,taxable_purchase,INPUT,yes,,,
+FF0098,gst_free_sale,EXEMPTOUTPUT,n/a,,,"Export of goods: GST-free if exported within 60 days with evidence. Rulebook code EXEMPTOUTPUT; Xero also has EXEMPTEXPORT, reviewer to choose."
+FF0099,gst_free_sale,EXEMPTOUTPUT,n/a,,,"Export of goods: GST-free if exported within 60 days with evidence. Rulebook code EXEMPTOUTPUT; Xero also has EXEMPTEXPORT, reviewer to choose."
+FF0100,taxable_sale,OUTPUT,n/a,,,Taxable supply of flooring goods and services in Australia.
+FF0101,taxable_sale,OUTPUT,n/a,,,Taxable supply of flooring goods and services in Australia.
+FF0102,refund_credit_note,INPUT,reversal,,REFUND_CREDIT_NOTE,Supplier refund / adjustment note: reduces 1B.
+FF0103,bas_excluded,BASEXCLUDED,no,,PRIVATE_OR_MIXED,"Wholly private spend on the business card: BAS excluded, should be reclassified as drawings."
+FF0104,duplicate,INPUT,no,,DUPLICATE_OF:FF0097,"Same payee, description and amount as an earlier row within 3 days: exclude from the BAS; code shown is the original's."
+FF0105,taxable_sale,OUTPUT,n/a,,,Taxable supply of flooring goods and services in Australia.
+FF0106,taxable_purchase,INPUT,yes,,,"Merchant fees normally include GST: taxable, unlike bank account fees (tricky case 6)."
+FF0107,input_taxed,INPUTTAXED,no,,,Bank account fees are input-taxed financial supplies.
+FF0108,input_taxed,INPUTTAXED,n/a,,,"Interest earned: input-taxed sale, in G1 only."
+FF0109,non_gst_registered,EXEMPTEXPENSES,no,,NOT_GST_REGISTERED,"Supplier not GST-registered: no GST in the price, no credit. Subcontractor not GST-registered (tricky case 3)."
+FF0110,refund_credit_note,OUTPUT,n/a,,REFUND_CREDIT_NOTE,Customer refund / credit note (tricky case 4): reduces G1 and 1A.
+FF0111,taxable_purchase,INPUT,yes,,,
+FF0112,taxable_purchase,INPUT,yes,,,
+FF0113,refund_credit_note,OUTPUT,n/a,,REFUND_CREDIT_NOTE,Customer refund / credit note (tricky case 4): reduces G1 and 1A.
+FF0114,capital_purchase,CAPEXINPUT,yes,,,
+FF0115,bas_excluded,BASEXCLUDED,no,,,Wages are BAS excluded.
+FF0116,bas_excluded,BASEXCLUDED,no,,,Super is BAS excluded (paid each pay run).
+FF0117,duplicate,INPUT,no,,DUPLICATE_OF:FF0111,"Same payee, description and amount as an earlier row within 3 days: exclude from the BAS; code shown is the original's."
+FF0118,non_gst_registered,EXEMPTEXPENSES,no,,NOT_GST_REGISTERED,"Supplier not GST-registered: no GST in the price, no credit."
+FF0119,taxable_purchase,INPUT,yes,,,Software subscription with AU GST charged; contrast with PixelForge (tricky case 9).
+FF0120,taxable_sale,OUTPUT,n/a,,,Taxable supply of flooring goods and services in Australia.
+FF0121,partly_private,INPUT,partial,80,PRIVATE_OR_MIXED,Mixed use: claim the business share only (80% assumed).
+FF0122,taxable_sale,OUTPUT,n/a,,,Customer deposit before the job (tricky case 5). Taxable; GST falls in this period on cash basis or once a tax invoice is issued. Confirm accounting basis.
+FF0123,no_tax_invoice,INPUT,no,,NO_TAX_INVOICE,Over $82.50 with no tax invoice: hold the credit until a valid tax invoice is obtained. $120 fuel receipt (tricky case 2).
+FF0124,gst_free_purchase,EXEMPTEXPENSES,no,,,"Overseas software with no GST charged (tricky case 9, no-GST half). No credit to claim."
+FF0125,refund_credit_note,INPUT,reversal,,REFUND_CREDIT_NOTE,Supplier refund / adjustment note: reduces 1B.
+FF0126,taxable_purchase,INPUT,yes,,,
+FF0127,gst_free_sale,EXEMPTOUTPUT,n/a,,,"Export of goods: GST-free if exported within 60 days with evidence. Rulebook code EXEMPTOUTPUT; Xero also has EXEMPTEXPORT, reviewer to choose."
+FF0128,input_taxed,INPUTTAXED,no,,,Loan repayment split (tricky case 7): interest is input-taxed.
+FF0129,bas_excluded,BASEXCLUDED,no,,,Loan principal is BAS excluded (tricky case 7).
+FF0130,taxable_sale,OUTPUT,n/a,,,Taxable supply of flooring goods and services in Australia.
+FF0131,taxable_sale,OUTPUT,n/a,,,Taxable supply of flooring goods and services in Australia.
+FF0132,taxable_sale,OUTPUT,n/a,,,Timber sold to a builder: taxable sale.
+FF0133,bas_excluded,BASEXCLUDED,no,,,Wages are BAS excluded.
+FF0134,bas_excluded,BASEXCLUDED,no,,,Super is BAS excluded (paid each pay run).
+FF0135,gst_free_sale,EXEMPTOUTPUT,n/a,,,"Export of goods: GST-free if exported within 60 days with evidence. Rulebook code EXEMPTOUTPUT; Xero also has EXEMPTEXPORT, reviewer to choose."
+FF0136,bas_excluded,BASEXCLUDED,no,,,Transfer between own accounts.
+FF0137,partly_private,INPUT,partial,50,PRIVATE_OR_MIXED,Home internet: business share only (50% assumed).
+FF0138,taxable_sale,OUTPUT,n/a,,,Taxable supply of flooring goods and services in Australia.
+FF0139,taxable_purchase,INPUT,yes,,,
+FF0140,refund_credit_note,INPUT,reversal,,REFUND_CREDIT_NOTE,Supplier refund / adjustment note: reduces 1B.
+FF0141,taxable_purchase,INPUT,yes,,,
+FF0142,bas_excluded,BASEXCLUDED,no,,,Owner drawings (tricky case 8).
+FF0143,taxable_sale,OUTPUT,n/a,,,Taxable supply of flooring goods and services in Australia.
+FF0144,taxable_sale,OUTPUT,n/a,,,Taxable supply of flooring goods and services in Australia.
+FF0145,capital_purchase,CAPEXINPUT,yes,,,
+FF0146,refund_credit_note,OUTPUT,n/a,,REFUND_CREDIT_NOTE,Customer refund / credit note (tricky case 4): reduces G1 and 1A.
+FF0147,gst_free_sale,EXEMPTOUTPUT,n/a,,,"Export of goods: GST-free if exported within 60 days with evidence. Rulebook code EXEMPTOUTPUT; Xero also has EXEMPTEXPORT, reviewer to choose."
+FF0148,taxable_purchase,INPUT,yes,,,"Merchant fees normally include GST: taxable, unlike bank account fees (tricky case 6)."
+FF0149,input_taxed,INPUTTAXED,no,,,Bank account fees are input-taxed financial supplies.
+FF0150,bas_excluded,BASEXCLUDED,no,,,Wages are BAS excluded.
+FF0151,bas_excluded,BASEXCLUDED,no,,,Super is BAS excluded (paid each pay run).
+FF0152,no_tax_invoice,INPUT,no,,NO_TAX_INVOICE,Over $82.50 with no tax invoice: hold the credit until a valid tax invoice is obtained.
