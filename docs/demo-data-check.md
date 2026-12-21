@@ -1,0 +1,31 @@
+# Demo data check
+
+Run 2026-12-21 via Xero's official MCP server (@xeroapi/xero-mcp-server@0.0.18), PKCE bearer token with read-only scopes, list tools only. Nothing was written to Xero.
+
+**Organisation:** Demo Company (AU) (country: AU)
+
+## Counts
+
+| Record | Count | Breakdown |
+|---|---|---|
+| Bank transactions | 88 | Reconciled: 72, Unreconciled: 16 |
+| Sales invoices (ACCREC) | 49 | PAID: 30, AUTHORISED: 12, DRAFT: 4, VOIDED: 2, SUBMITTED: 1 |
+| Bills (ACCPAY) | 43 | PAID: 29, AUTHORISED: 11, DRAFT: 1, SUBMITTED: 1, DELETED: 1 |
+| All invoices + bills | 92 | ACCREC: 49, ACCPAY: 43 |
+
+## Tax / GST codes used on line items
+
+| Tax type | Name | Rate | Bank tx lines | Invoice/bill lines |
+|---|---|---|---|---|
+| INPUT | GST on Expenses | 10% | 51 | 28 |
+| OUTPUT | GST on Income | 10% | 0 | 53 |
+| BASEXCLUDED | BAS Excluded | 0.0000% | 44 | 0 |
+| EXEMPTEXPENSES | GST Free Expenses | 0.0000% | 8 | 0 |
+
+Tax rates defined in the org: 11. Defined but not seen on any line: EXEMPTCAPITAL, EXEMPTEXPORT, EXEMPTOUTPUT, CAPEXINPUT, GSTONCAPIMPORTS, GSTONIMPORTS, INPUTTAXED.
+
+## Caveats
+
+- Archived invoices are excluded (the MCP tool passes includeArchived=false).
+- The MCP tool returns invoice line items only when looked up by invoice number; 18 invoice(s)/bill(s) without a number were not included in the tax-code tally.
+- Bank-transaction tax codes come from the line items the tool returns per transaction.

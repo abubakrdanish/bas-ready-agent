@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "xero": {
+      "command": ".venv/bin/python",
+      "args": ["scripts/run_xero_mcp.py"]
+    }
+  }
+}

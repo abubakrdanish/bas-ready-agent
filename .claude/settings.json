@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "deny": [
+      "mcp__xero__create-*",
+      "mcp__xero__update-*",
+      "mcp__xero__delete-*",
+      "mcp__xero__approve-*",
+      "mcp__xero__revert-*"
+    ]
+  }
+}

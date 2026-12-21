@@ -1,0 +1,27 @@
+# bas-ready-agent
+
+FastAPI skeleton plus a read-only connection to Xero through Xero's official MCP server.
+
+## Setup
+
+    python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+    cp .env.example .env    # set XERO_CLIENT_ID (PKCE app, no secret). Never commit .env.
+    .venv/bin/uvicorn app.main:app --reload    # GET /health
+
+## Xero login (PKCE, read-only)
+
+The Xero app's redirect URI must be `http://localhost:8080/callback`.
+
+    .venv/bin/python -m app.xero_auth login    # browser opens; connect only Demo Company (AU)
+    .venv/bin/python -m app.xero_auth status   # token expiry and connected orgs
+
+Tokens are stored in `.xero_tokens.json` (gitignored, mode 600) and refreshed automatically.
+Only read scopes are requested, so Xero refuses writes.
+
+## Scripts
+
+    .venv/bin/python scripts/demo_data_check.py   # summary -> docs/demo-data-check.md
+
+`scripts/run_xero_mcp.py` starts `@xeroapi/xero-mcp-server` with a fresh access token as its
+bearer token. `.mcp.json` uses it for Claude Code, and `.claude/settings.json` denies the
+server's create/update/delete/approve/revert tools.
