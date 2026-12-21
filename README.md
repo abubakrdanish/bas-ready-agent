@@ -21,6 +21,12 @@ Only read scopes are requested, so Xero refuses writes.
 ## Scripts
 
     .venv/bin/python scripts/demo_data_check.py   # summary -> docs/demo-data-check.md
+    .venv/bin/python scripts/snapshot_demo.py     # full data -> data/demo_snapshot/<date>/
+
+The snapshot holds every bank transaction, invoice and bill with line items, tax codes, dates,
+contacts and amounts (plus tax rates and a manifest). It is gitignored. Later work reads from
+the snapshot instead of live Xero, so the demo company's 28-day reset can't change the test set.
+`app/xero_api.py` is the client both use; it implements only GET.
 
 `scripts/run_xero_mcp.py` starts `@xeroapi/xero-mcp-server` with a fresh access token as its
 bearer token. `.mcp.json` uses it for Claude Code, and `.claude/settings.json` denies the

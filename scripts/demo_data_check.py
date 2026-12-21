@@ -23,6 +23,7 @@ from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from app.xero_api import XeroReadOnly  # noqa: E402
 from app.xero_auth import connections  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -97,6 +98,32 @@ def tax_types(blocks: list[str]) -> Counter:
                    if t not in ("undefined", "null"))
 
 
+def invoice_tax_by_id(d: dict) -> tuple[dict, int]:
+    """Tax types per invoice ID. Uses the MCP number lookups, then fetches any invoice the MCP
+    tool could not return line items for (no invoice number) by InvoiceID via the API (GET)."""
+    wanted = {field(b, "Invoice ID"): field(b, "Type") for b in d["invoices"]}
+    by_id: dict[str, tuple[str, Counter]] = {}
+    for b in d["detailed"]:
+        iid = field(b, "Invoice ID")
+        if iid in wanted and iid not in by_id:
+            by_id[iid] = (field(b, "Type"), tax_types([b]))
+    missing = [i for i in wanted if i not in by_id]
+    if missing:
+        api = XeroReadOnly()
+        for iid in missing:
+            inv = api.get(f"Invoices/{iid}")["Invoices"][0]
+            by_id[iid] = (inv["Type"], Counter(li["TaxType"] for li in inv.get("LineItems", [])
+                                               if li.get("TaxType")))
+    return by_id, len(missing)
+
+
+def pct(v: str | None) -> str:
+    try:
+        return f"{float((v or '0').rstrip('%')):g}%"
+    except ValueError:
+        return v or "?"
+
+
 def render(d: dict) -> str:
     org = "\n".join(d["org"])
     org_name = field(org, "Name") or "(unknown)"
@@ -109,11 +136,13 @@ def render(d: dict) -> str:
     status = lambda blocks: Counter(field(b, "Status") for b in blocks)  # noqa: E731
     sales = [b for b in d["invoices"] if field(b, "Type") == "ACCREC"]
     bills = [b for b in d["invoices"] if field(b, "Type") == "ACCPAY"]
-    bank_tax, inv_tax = tax_types(d["bank"]), tax_types(d["detailed"])
+    by_id, fetched = d["inv_tax_by_id"], d["fetched_by_id"]
+    bank_tax = tax_types(d["bank"])
+    sales_tax = sum((c for t, c in by_id.values() if t == "ACCREC"), Counter())
+    bill_tax = sum((c for t, c in by_id.values() if t == "ACCPAY"), Counter())
     rate_names = {field(b, "Tax Type"): (field(b, "Tax Rate"), field(b, "Display Tax Rate"),
                                          field(b, "Status")) for b in d["rates"]}
-    used = bank_tax + inv_tax
-    no_number = len(d["invoices"]) - len(d["detailed"])
+    used = bank_tax + sales_tax + bill_tax
 
     def fmt(c: Counter) -> str:
         return ", ".join(f"{k}: {v}" for k, v in c.most_common()) or "none"
@@ -122,7 +151,8 @@ def render(d: dict) -> str:
         "# Demo data check",
         "",
         f"Run {date.today().isoformat()} via Xero's official MCP server ({MCP_PACKAGE}), "
-        "PKCE bearer token with read-only scopes, list tools only. Nothing was written to Xero.",
+        "PKCE bearer token with read-only scopes, list tools only, plus read-only GET by InvoiceID "
+        "for invoices the MCP tool returns without line items. Nothing was written to Xero.",
         "",
         f"**Organisation:** {org_name} (country: {country})",
         "",
@@ -137,12 +167,13 @@ def render(d: dict) -> str:
         "",
         "## Tax / GST codes used on line items",
         "",
-        "| Tax type | Name | Rate | Bank tx lines | Invoice/bill lines |",
-        "|---|---|---|---|---|",
+        "| Tax type | Name | Rate | Bank tx lines | Sales invoice lines | Bill lines | Total |",
+        "|---|---|---|---|---|---|---|",
     ]
     for t, _ in used.most_common():
         name, rate, _st = rate_names.get(t, ("(not in tax-rate list)", "?", ""))
-        lines.append(f"| {t} | {name} | {rate} | {bank_tax[t]} | {inv_tax[t]} |")
+        lines.append(f"| {t} | {name} | {pct(rate)} | {bank_tax[t]} | {sales_tax[t]} | "
+                     f"{bill_tax[t]} | {used[t]} |")
     unused = [t for t in rate_names if t not in used]
     lines += [
         "",
@@ -153,7 +184,9 @@ def render(d: dict) -> str:
         "",
         "- Archived invoices are excluded (the MCP tool passes includeArchived=false).",
         f"- The MCP tool returns invoice line items only when looked up by invoice number; "
-        f"{no_number} invoice(s)/bill(s) without a number were not included in the tax-code tally.",
+        f"{fetched} invoice(s)/bill(s) without one were fetched by InvoiceID via the Xero API "
+        f"(GET only). All {len(by_id)} of {len(d['invoices'])} invoices/bills are in the tally.",
+        "- Voided and deleted invoices/bills are counted and their lines included in the tally.",
         "- Bank-transaction tax codes come from the line items the tool returns per transaction.",
         "",
     ]
@@ -169,6 +202,7 @@ async def main() -> int:
         print("first connected org is not a Demo Company; aborting", file=sys.stderr)
         return 1
     data = await inventory()
+    data["inv_tax_by_id"], data["fetched_by_id"] = invoice_tax_by_id(data)
     OUT.write_text(render(data))
     print(f"wrote {OUT.relative_to(ROOT)}: {len(data['bank'])} bank tx, "
           f"{len(data['invoices'])} invoices+bills, {len(data['rates'])} tax rates")
