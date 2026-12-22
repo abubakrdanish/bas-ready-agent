@@ -18,8 +18,17 @@ transfers, sales).
 
 ## intended_codes.csv (kept separate, draft only)
 
-`txn_id, category, intended_code, gst_claimable, business_use_pct, expected_flags, note`
+`txn_id, category, intended_code, gst_claimable, business_use_pct, expected_flags, review_flag, note`
 
 These are the generator's intended codes, **not final labels**. They are to be reviewed and corrected
 by hand before anyone scores against them. `gst_claimable` is yes, no, partial, reversal (supplier
 refund) or n/a (sales).
+
+`review_flag`:
+
+- `no_tax_invoice_credit_held_back` (8 rows): purchases over $82.50 with no tax invoice. **Their GST
+  must be excluded from 1B in any calculation** until a valid tax invoice is held.
+- `no_abn_withholding_check` (1 row): subcontractor who quoted no ABN. Check PAYG withholding
+  (outside G1/1A/1B).
+
+Export sales are coded `EXEMPTEXPORT` (GST Free Exports).

@@ -32,7 +32,11 @@ Q_START, Q_END = date(2026, 10, 1), date(2026, 12, 31)
 LEDGER_COLS = ["txn_id", "date", "payee", "description", "amount", "account",
                "has_tax_invoice", "supplier_gst_registered"]
 CODE_COLS = ["txn_id", "category", "intended_code", "gst_claimable", "business_use_pct",
-             "expected_flags", "note"]
+             "expected_flags", "review_flag", "note"]
+# review_flag values. Rows flagged no_tax_invoice_credit_held_back must have their GST left out of
+# 1B in any later calculation, until a valid tax invoice is held.
+HELD_BACK = "no_tax_invoice_credit_held_back"
+NO_ABN = "no_abn_withholding_check"
 
 rng = random.Random(SEED)
 
@@ -77,11 +81,13 @@ rows: list[dict] = []
 
 def add(category: str, d: date, payee: str, desc: str, amount: float, account: str, *,
         code: str, claim: str, tax_inv: bool | None, gst_reg: bool | None,
-        pct: int | str = "", flags: list[str] | None = None, note: str = "") -> dict:
+        pct: int | str = "", flags: list[str] | None = None, note: str = "",
+        review_flag: str = "") -> dict:
     row = {"date": d, "payee": payee, "description": desc, "amount": round(amount, 2),
            "account": account, "has_tax_invoice": tax_inv, "supplier_gst_registered": gst_reg,
            "category": category, "intended_code": code, "gst_claimable": claim,
            "business_use_pct": pct, "flags": list(flags or []), "note": note,
+           "review_flag": review_flag,
            "seq": len(rows)}
     rows.append(row)
     return row
@@ -205,10 +211,10 @@ for i in range(8):
     country = cust.split("(")[-1].rstrip(")") if "(" in cust else "Fiji"
     gst_free_sales.append(sale("gst_free_sale", rand_day(), cust,
                                f"EXP-{301 + i} " + rng.choice(EXP_GOODS).format(c=country),
-                               money(2200, 11800), "Export Sales", code="EXEMPTOUTPUT",
+                               money(2200, 11800), "Export Sales", code="EXEMPTEXPORT",
                                note="Export of goods: GST-free if exported within 60 days with "
-                                    "evidence. Rulebook code EXEMPTOUTPUT; Xero also has "
-                                    "EXEMPTEXPORT, reviewer to choose."))
+                                    "evidence. Coded EXEMPTEXPORT (GST Free Exports), not the "
+                                    "general EXEMPTOUTPUT."))
 
 # ---------------------------------------------------------------- 4. capital purchases
 capital = []
@@ -356,9 +362,9 @@ for d, payee, desc, amt, acct in [
      "Cost of Goods Sold"),
 ]:
     no_invoice.append(purchase("no_tax_invoice", d, payee, desc, amt, acct, tax_inv=False,
-                               claim="no", flags=["NO_TAX_INVOICE"],
+                               claim="no", flags=["NO_TAX_INVOICE"], review_flag=HELD_BACK,
                                note="Over $82.50 with no tax invoice: hold the credit until a "
-                                    "valid tax invoice is obtained."
+                                    "valid tax invoice is obtained. GST excluded from 1B."
                                     + (" $120 fuel receipt (tricky case 2)."
                                        if amt == 120.00 else "")))
 
@@ -384,7 +390,8 @@ for d, payee, desc, amt, acct, extra in [
                             code="EXEMPTEXPENSES", claim="no", tax_inv=False, gst_reg=False,
                             flags=["NOT_GST_REGISTERED"],
                             note="Supplier not GST-registered: no GST in the price, no credit."
-                                 + extra))
+                                 + extra,
+                            review_flag=NO_ABN if "no ABN" in desc else ""))
 
 # ---------------------------------------------------------------- 11. refunds / credit notes
 refunds = []
@@ -454,7 +461,8 @@ def main() -> int:
         w.writerow(CODE_COLS)
         for r in rows:
             w.writerow([r["txn_id"], r["category"], r["intended_code"], r["gst_claimable"],
-                        r["business_use_pct"], ";".join(r["flags"]), r["note"]])
+                        r["business_use_pct"], ";".join(r["flags"]), r["review_flag"],
+                        r["note"]])
 
     cats = Counter(r["category"] for r in rows)
     print(f"{len(rows)} rows, {rows[0]['date']} to {rows[-1]['date']}, seed {SEED}")
@@ -463,6 +471,7 @@ def main() -> int:
     for c, n in cats.most_common():
         print(f"  {c:22} {n}")
     print("  codes:", dict(Counter(r["intended_code"] for r in rows).most_common()))
+    print("  review flags:", dict(Counter(r["review_flag"] for r in rows if r["review_flag"])))
     return 0
 
 
