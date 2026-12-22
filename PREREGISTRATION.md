@@ -226,3 +226,28 @@ alongside. Each hypothesis is reported as supported or not supported, with no pa
 - The SHA-256 of this file is added to `logs/criteria_hashes.log` with the date.
 - The repo is pushed to a public GitHub repository, and the push time is recorded in
   `logs/timestamp_proof.md`, so the commit can be shown to predate the model runs.
+
+## Amendment 1 (pre-run), 2026-12-22
+
+Made before any model has been run on the test set. The text above is unchanged. Where this
+amendment differs, this amendment applies.
+
+### A1.1 New hypothesis H1b: the agent beats copying the Xero code
+
+The demo rows used here are the 145 non-uncertain ones. On 131 of them the existing Xero code
+equals `final_code`: these are the "Xero-correct" rows. On the other 14 it does not: these are the
+"Xero-wrong" rows. Three of the 14 have no Xero code.
+
+| | Hypothesis | Supported if (best model, mean over its valid runs) |
+|---|---|---|
+| H1b | The best model improves on the existing Xero coding | all three hold: (a) code accuracy on the 145 demo rows ≥ 93.3% (the 90.3% copy-Xero baseline + 3.0 points); (b) the model gets `final_code` on at least 7.0 of the 14 Xero-wrong rows; (c) the model gives a different code from `final_code` on at most 3.0 of the 131 Xero-correct rows |
+
+- For (a) and (b), an abstention or missing row counts as not correct, as in 3.1.
+- For (c), an abstention is not counted as breaking a correct code: only a different code counts.
+  Abstentions on Xero-correct rows still lower (a), and they are reported.
+- The best model is chosen as in section 5. H1b adds to H1 and does not replace it.
+
+### A1.2 Confidence in the model output
+
+Each row's output also includes `confidence`, a number from 0 to 1. It is reported descriptively
+(calibration plot, and accuracy by confidence band) and is not part of any hypothesis.
