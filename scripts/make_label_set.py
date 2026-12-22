@@ -100,6 +100,11 @@ def synthetic_rows() -> list[dict]:
 
 
 def main() -> int:
+    if OUT.exists():
+        with OUT.open() as f:
+            if any((r.get("final_code") or "").strip() for r in csv.DictReader(f)):
+                raise SystemExit(f"{OUT.relative_to(ROOT)} already holds labels; refusing to "
+                                 "overwrite. Move it aside first if you really mean to rebuild.")
     folder = Path(sys.argv[1]) if len(sys.argv) > 1 else latest_snapshot()
     rng = random.Random(SEED)
     demo_all, skipped = demo_lines(folder)

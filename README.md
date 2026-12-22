@@ -26,6 +26,12 @@ Only read scopes are requested, so Xero refuses writes.
     .venv/bin/python scripts/make_label_set.py    # synthetic + demo sample -> data/labels/to_label.csv
     .venv/bin/python scripts/check_labels.py      # validate final_code against the org's tax rates
 
+`data/labels/to_label.csv` holds the reviewed labels (302 rows). `label_source` says where each
+label came from: `generator_rule` (synthetic rows labelled by the generator's rules), `xero_demo`
+(the demo company's own Xero code) or `ai_review`. Hard cases (53 rows) were AI-reviewed against ATO
+guidance and are reported separately; not verified by a registered BAS agent.
+`make_label_set.py` refuses to overwrite the file once it holds labels.
+
 The snapshot holds every bank transaction, invoice, bill, credit note and manual journal with
 line items, tax codes, dates, contacts and amounts (plus tax rates and a manifest). Manual journals
 need the `accounting.manualjournals.read` scope: if your token predates it, log in again.
