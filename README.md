@@ -65,5 +65,8 @@ answers are in `expected.csv`, which the model never sees.
 The prompts, tool definitions, harness, rulebook and tax-code list are frozen. Their SHA-256 values
 are in `logs/criteria_hashes.log` (`scripts/log_frozen_hashes.py`). A test-set run
 (`run_agent.py --test-set`) refuses to start if any of them, or the test set, differs from its
-logged hash. Only the Anthropic adapter exists so far. The OpenAI and Google adapters must be added
-and their hashes logged before they are run on the test set.
+logged hash. Anthropic, OpenAI (Responses API) and Google (Gemini generateContent) adapters exist,
+with the same prompt and tool definitions; `run_agent.py --provider anthropic|openai|google` uses the
+preregistered model ID by default. The OpenAI and Google adapters are tested offline only (fake
+servers in `tests/test_adapters_offline.py`); their hashes are logged once they have run on the
+examples, so until then the test-set integrity check fails by design.

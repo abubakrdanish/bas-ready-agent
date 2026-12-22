@@ -57,6 +57,16 @@ def google(model: str, key: str, temp: bool) -> tuple[httpx.Response, httpx.Resp
 CALL = {"anthropic": anthropic, "openai": openai, "google": google}
 
 
+def usage(d: dict) -> dict:
+    """Token counts of the trivial call, for costing against the provider's current price list."""
+    if "usageMetadata" in d:
+        u = d["usageMetadata"]
+        return {"input_tokens": u.get("promptTokenCount", 0),
+                "output_tokens": u.get("candidatesTokenCount", 0) + u.get("thoughtsTokenCount", 0)}
+    u = d.get("usage") or {}
+    return {"input_tokens": u.get("input_tokens", 0), "output_tokens": u.get("output_tokens", 0)}
+
+
 def returned_model(provider: str, d: dict) -> str:
     return d.get("model") or d.get("modelVersion") or d.get("id") or ""
 
@@ -80,6 +90,7 @@ def main() -> int:
             entry["generate_http"] = gen.status_code
             if gen.status_code == 200:
                 entry["model_returned"] = returned_model(provider, gen.json())
+                entry["usage"] = usage(gen.json())
                 entry["result"] = "resolves"
             else:
                 entry["result"] = "failed"
@@ -87,7 +98,8 @@ def main() -> int:
         report["models"].append(entry)
         print(f"{provider:9} {model:18} {entry['result']}"
               + (f" (temperature 0 {entry['temperature_0']}, returned "
-                 f"{entry.get('model_returned', '?')})" if "generate_http" in entry else ""))
+                 f"{entry.get('model_returned', '?')}, tokens {entry.get('usage')})"
+                 if "generate_http" in entry else ""))
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps(report, indent=2))
     return 0 if all(m["result"] == "resolves" for m in report["models"]) else 1
