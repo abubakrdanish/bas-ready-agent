@@ -1,0 +1,35 @@
+{
+  "checked_utc": "2026-12-22T08:31:04+00:00",
+  "models": [
+    {
+      "provider": "nvidia",
+      "model": "z-ai/glm-5.3-flash",
+      "metadata_http": 200,
+      "temperature_0": "accepted",
+      "generate_http": 200,
+      "model_returned": "z-ai/glm-5.3-flash",
+      "usage": {
+        "input_tokens": 16,
+        "output_tokens": 135
+      },
+      "seconds": 6.3,
+      "result": "resolves",
+      "tool_call": {
+        "http": 200,
+        "passed": true,
+        "tool_calls": [
+          [
+            "echo",
+            {
+              "text": "OK"
+            }
+          ]
+        ],
+        "usage": {
+          "input_tokens": 168,
+          "output_tokens": 39
+        }
+      }
+    }
+  ]
+}

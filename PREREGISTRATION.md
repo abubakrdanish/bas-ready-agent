@@ -351,3 +351,72 @@ The NVIDIA adapter, the rate-limit handling and the changed run script are part 
 Their SHA-256 values are logged in `logs/criteria_hashes.log` after they have run on the 10
 made-up example rows (`data/examples/`) and before any test-set call. The test-set integrity
 check refuses to start until then.
+
+## Amendment 3 (pre-run), 2026-12-22
+
+Made before any model has been run on the test set. The text above is unchanged. Where this
+amendment differs from it or from Amendments 1 and 2, this amendment applies.
+
+### A3.1 Kimi K3.1 Pro is replaced by GLM-5.3-Flash
+
+| Provider | Model ID | Served by | Key | Runs |
+|---|---|---|---|---|
+| Z.ai (open weights) | `z-ai/glm-5.3-flash` | NVIDIA API catalog, `https://integrate.api.nvidia.com/v1` | `NVIDIA_API_KEY` | 3 |
+
+It replaces `moonshotai/kimi-k3.1-pro`. The other two models, `claude-opus-5-5` and
+`nvidia/nemotron-3-ultra-550b-a55b`, do not change.
+
+**Why Kimi was dropped.** Kimi did not answer on the NVIDIA endpoint. Every call used the trivial
+prompt "Reply with OK."; no task rows and no test-set rows were sent. No HTTP status or response
+headers came back from any of the five attempts:
+
+| UTC (2026-12-22), approx. | Call | Result |
+|---|---|---|
+| 05:40 | model-ID check, non-streaming | no response within the 300 s timeout |
+| 05:46 | streaming diagnostic | no response within the 120 s read timeout |
+| 05:48 | model-ID check, non-streaming | no response within 301 s |
+| 05:58 | non-streaming | no response within 240 s |
+| 06:03 | non-streaming, 60 s after the previous call | no response within 240 s |
+
+In the same period, on the same key and endpoint, other models answered at once:
+- `nvidia/nemotron-3-ultra-550b-a55b` answered in 0.9 s, and `qwen/qwen4-35b-a3b` in 0.8 s, as a
+  diagnostic only;
+- Nemotron passed the model-ID check and ran the 10 example rows;
+- `claude-opus-5-5` on Anthropic's API also passed.
+
+So the fault was in Kimi's hosting on the endpoint, not the account, the key or the harness.
+`logs/model_id_check.json` (committed in 1a479d6) records the model-ID check attempts.
+
+**Why GLM-5.3-Flash.** It is the first alternative considered in A2.1. It comes from a third
+model family (Z.ai), distinct from Anthropic and NVIDIA. It also has the highest score among the
+candidates on the one tax-specific benchmark found (Vals AI Tax Agent Bench, 31.6%, against 24.9%
+for Kimi K3.1 Pro). The other alternatives in A2.1 are smaller, a preview, or from a family
+already included.
+
+**Checks it passed before this amendment.** These checks were set by the user before GLM was
+run: it must make valid tool calls and get at least 8 of the 10 example rows right, and nothing
+would be tuned if it failed.
+- Model-ID check, 2026-12-22 08:31 UTC (`logs/model_id_check_z-ai-glm-5-3-flash.json`):
+  - it resolves, and returned the model string `z-ai/glm-5.3-flash`;
+  - it accepts temperature 0;
+  - it passed a tool-call probe: given one trivial `echo` tool, it called it with `{"text": "OK"}`.
+- Example run, 10 made-up rows in `data/examples/`, not the test set:
+  - 10/10 codes correct, with 0 tool-call failures, 0 made-up items, 0 missing rows and 0
+    abstentions;
+  - BAS: G1 2860.00, 1A 260.00, 1B 327.50, with 12.18 held back. This matches the hand
+    calculation.
+  - 28.9 s, 7,628 input and 1,640 output tokens.
+- Nothing in the prompt, the tools or the harness was changed for GLM.
+
+### A3.2 What else changes
+
+- **Adapter and settings.** Same as A2.2 for the other NVIDIA model: the Chat Completions
+  adapter, temperature 0 and `max_tokens` 32000.
+- **Code changed.** Only `scripts/run_agent.py`, where the list of allowed models swaps the Kimi
+  ID for the GLM ID. The model-ID check script also gained a tool-call probe; it is not part of
+  the frozen harness.
+- **Hashes.** Every frozen file's hash is logged again in `logs/criteria_hashes.log` before any
+  test-set call.
+
+The rest of Amendment 2 still applies: rate-limit handling (A2.3), cost and time reporting (A2.4)
+and freezing (A2.5).

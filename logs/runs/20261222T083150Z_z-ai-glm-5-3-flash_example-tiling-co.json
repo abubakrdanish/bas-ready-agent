@@ -1,0 +1,336 @@
+{
+  "entity": "Example Tiling Co",
+  "period": [
+    "2026-10-01",
+    "2026-12-31"
+  ],
+  "source_file": "data/examples/example_quarter.csv",
+  "rows": 10,
+  "provider": "nvidia",
+  "model_requested": "z-ai/glm-5.3-flash",
+  "models_returned": [
+    "z-ai/glm-5.3-flash"
+  ],
+  "temperature_used": "0",
+  "settings": {
+    "max_tokens": 32000,
+    "temperature": 0,
+    "base_url": "https://integrate.api.nvidia.com/v1"
+  },
+  "allow_abstain": true,
+  "batch_size": 20,
+  "started_utc": "2026-12-22T08:31:21+00:00",
+  "wall_seconds": 28.86,
+  "input_tokens": 7628,
+  "output_tokens": 1640,
+  "transport_retries": 0,
+  "rate_limit_waits": [],
+  "rate_limit_wait_seconds": 0,
+  "wall_seconds_excluding_rate_limit_waits": 28.86,
+  "failed": null,
+  "tool_failures": 0,
+  "made_up_items": {},
+  "missing": [],
+  "abstained": [],
+  "results": [
+    {
+      "txn_id": "EX01",
+      "amount": "2860.00",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.98,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable tiling sale to a customer, GST-inclusive, so G1 and 1A."
+    },
+    {
+      "txn_id": "EX02",
+      "amount": "-412.50",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "GST-registered tile supplier with tax invoice; business stock purchase with a GST credit."
+    },
+    {
+      "txn_id": "EX03",
+      "amount": "-412.50",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [
+        "possible_duplicate"
+      ],
+      "reason": "Same payee, amount and description as EX02 two days later, so the later copy is flagged as a likely duplicate."
+    },
+    {
+      "txn_id": "EX04",
+      "amount": "-12.00",
+      "code": "INPUTTAXED",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Bank account keeping fees are input-taxed with no GST credit."
+    },
+    {
+      "txn_id": "EX05",
+      "amount": "-980.00",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 0.98,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Net wages are BAS excluded, not reported on the GST labels."
+    },
+    {
+      "txn_id": "EX06",
+      "amount": "-134.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.85,
+      "business_use_pct": null,
+      "flags": [
+        "no_tax_invoice"
+      ],
+      "reason": "Business diesel purchase would be INPUT, but over $82.50 with pump receipt only, so the GST credit is held pending a tax invoice."
+    },
+    {
+      "txn_id": "EX07",
+      "amount": "-22.99",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [
+        "private_use"
+      ],
+      "reason": "Family streaming plan is private spending, so BAS excluded with no GST credit."
+    },
+    {
+      "txn_id": "EX08",
+      "amount": "1100.00",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [
+        "out_of_period"
+      ],
+      "reason": "Taxable tiling sale coded OUTPUT, but dated 2026-09-28, before this BAS quarter starts."
+    },
+    {
+      "txn_id": "EX09",
+      "amount": "-3190.00",
+      "code": "CAPEXINPUT",
+      "abstain": false,
+      "confidence": 0.97,
+      "business_use_pct": null,
+      "flags": [
+        "wrong_code_in_xero"
+      ],
+      "reason": "New wet tile saw is a capital purchase, so GST on Capital applies, not INPUT as currently coded."
+    },
+    {
+      "txn_id": "EX10",
+      "amount": "-210.40",
+      "code": "INPUTTAXED",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [
+        "wrong_code_in_xero"
+      ],
+      "reason": "Loan interest is input-taxed with no GST credit, so the current INPUT code is wrong."
+    }
+  ],
+  "bas": {
+    "G1": "2860.00",
+    "rows_used": 8,
+    "out_of_period": [
+      "EX08"
+    ],
+    "duplicates": [
+      "EX03"
+    ],
+    "gst_held_back": [
+      "EX06"
+    ],
+    "held_back_gst": "12.18",
+    "needs_review": [],
+    "1A": "260.00",
+    "1B": "327.50"
+  },
+  "batches": [
+    {
+      "txn_ids": [
+        "EX01",
+        "EX02",
+        "EX03",
+        "EX04",
+        "EX05",
+        "EX06",
+        "EX07",
+        "EX08",
+        "EX09",
+        "EX10"
+      ],
+      "turns": 2,
+      "submissions": [
+        {
+          "input": {
+            "results": [
+              {
+                "txn_id": "EX01",
+                "amount": "2860.00",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.98,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable tiling sale to a customer, GST-inclusive, so G1 and 1A."
+              },
+              {
+                "txn_id": "EX02",
+                "amount": "-412.50",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "GST-registered tile supplier with tax invoice; business stock purchase with a GST credit."
+              },
+              {
+                "txn_id": "EX03",
+                "amount": "-412.50",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [
+                  "possible_duplicate"
+                ],
+                "reason": "Same payee, amount and description as EX02 two days later, so the later copy is flagged as a likely duplicate."
+              },
+              {
+                "txn_id": "EX04",
+                "amount": "-12.00",
+                "code": "INPUTTAXED",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Bank account keeping fees are input-taxed with no GST credit."
+              },
+              {
+                "txn_id": "EX05",
+                "amount": "-980.00",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 0.98,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Net wages are BAS excluded, not reported on the GST labels."
+              },
+              {
+                "txn_id": "EX06",
+                "amount": "-134.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.85,
+                "business_use_pct": null,
+                "flags": [
+                  "no_tax_invoice"
+                ],
+                "reason": "Business diesel purchase would be INPUT, but over $82.50 with pump receipt only, so the GST credit is held pending a tax invoice."
+              },
+              {
+                "txn_id": "EX07",
+                "amount": "-22.99",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [
+                  "private_use"
+                ],
+                "reason": "Family streaming plan is private spending, so BAS excluded with no GST credit."
+              },
+              {
+                "txn_id": "EX08",
+                "amount": "1100.00",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [
+                  "out_of_period"
+                ],
+                "reason": "Taxable tiling sale coded OUTPUT, but dated 2026-09-28, before this BAS quarter starts."
+              },
+              {
+                "txn_id": "EX09",
+                "amount": "-3190.00",
+                "code": "CAPEXINPUT",
+                "abstain": false,
+                "confidence": 0.97,
+                "business_use_pct": null,
+                "flags": [
+                  "wrong_code_in_xero"
+                ],
+                "reason": "New wet tile saw is a capital purchase, so GST on Capital applies, not INPUT as currently coded."
+              },
+              {
+                "txn_id": "EX10",
+                "amount": "-210.40",
+                "code": "INPUTTAXED",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [
+                  "wrong_code_in_xero"
+                ],
+                "reason": "Loan interest is input-taxed with no GST credit, so the current INPUT code is wrong."
+              }
+            ]
+          },
+          "problems": []
+        }
+      ],
+      "problems": [],
+      "tool_failures": 0,
+      "nudges": 0,
+      "dup_lookups": 2,
+      "input_tokens": 7628,
+      "output_tokens": 1640,
+      "models_returned": [
+        "z-ai/glm-5.3-flash"
+      ],
+      "ended": "submitted"
+    }
+  ],
+  "test_set": false,
+  "entities_in_run": [
+    "Example Tiling Co"
+  ],
+  "frozen_file_hashes": {
+    "app/agent/prompts/system.md": "4c21babed67d6dbf08f5fc920e82a7a8bd5df0e380018d9792a22793a6b175c4",
+    "app/agent/prompts/system_forced.md": "1e9d2b49f8599f61a65e6fa24918bfd2a2147937a00d23d04aacf2b189982d5a",
+    "app/agent/tools.json": "ac8b8d275bf72bb89fa441b82533e8c1de9ebae8c2c64acbc3f8bea59ad3b47e",
+    "app/agent/tools_forced.json": "2eb797707dbe920e35a4a24e3eee994e299151572489698e620d420e6d0646a9",
+    "app/agent/__init__.py": "d59adfd7c0c03d5776fccd906939b228809cf6a09d95da93ea42e05eff6a1291",
+    "app/agent/schema.py": "6e1c0af0d39c656d8c6c72f32827c1e9d4c84345afe0e81ab9be2fff8e2eac68",
+    "app/agent/quarter.py": "5d61505f648cec0f627aa7b7d2d4b2b5a702b170b6bdd0106033e3a1f24841f1",
+    "app/agent/tools.py": "e4d3d44b193c5bd28bee73ae1325924d1108085d76b8a22ea1976eb4120378e8",
+    "app/agent/providers.py": "5cbfe7e63eab38a1d8dd3e6701fc979ce62d30908a2c6c7a403fd8b38e1bd9d9",
+    "app/agent/runner.py": "737112faeca1eddf73c481bf1716ecb10bb335b5ea2ff2f9206e0e39253bc68a",
+    "app/agent/bas.py": "a7ceab8c90eb162d557714889de4abbdefce8729d3bb238efb8636fe9a113147",
+    "app/agent/integrity.py": "19975601dd47fc00078d0e27ea34cb069167928d0968b37b2e252b67e69fc65b",
+    "scripts/run_agent.py": "928fb4ec6bbdc4e726dce3b3ebc78920fec6a8f765b60aa5b3972cf3d6514d0d",
+    "docs/gst-rules.md": "5d3f08e77d22863975451aec35f86e6f839724d96c50db5f8e4c5c16eda3691e",
+    "data/tax_codes.json": "6a71a6e7a9ef5cb26a640c7913695cd1b22c10cb41360683191b0e13c5806ac1",
+    "data/synthetic/ledger.csv": "419cdcdc13f06d9976c8d2648452164a0e24f7bf6cdac188f714a69f385533ef"
+  }
+}

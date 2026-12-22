@@ -152,10 +152,10 @@ def test_google_adapter_end_to_end(keys, monkeypatch):
 
 
 def test_nvidia_chat_adapter_end_to_end(keys, monkeypatch):
-    run, fake = _run(monkeypatch, P.NvidiaProvider, "chat", "moonshotai/kimi-k3.1-pro")
+    run, fake = _run(monkeypatch, P.NvidiaProvider, "chat", "z-ai/glm-5.3-flash")
     _check_run(run)
     first, second = fake.bodies
-    assert first["temperature"] == 0 and first["model"] == "moonshotai/kimi-k3.1-pro"
+    assert first["temperature"] == 0 and first["model"] == "z-ai/glm-5.3-flash"
     assert first["messages"][0]["role"] == "system"
     assert {t["function"]["name"] for t in first["tools"]} == {"find_possible_duplicates",
                                                                "submit_results"}
@@ -203,7 +203,7 @@ def test_rate_limits_retry_past_three_and_record_every_wait(keys, monkeypatch):
     slept = []
     monkeypatch.setattr(P.time, "sleep", slept.append)
     monkeypatch.setattr(P.httpx, "post", RateLimited(7))
-    run = run_quarter(quarter(), P.NvidiaProvider("moonshotai/kimi-k3.1-pro"))
+    run = run_quarter(quarter(), P.NvidiaProvider("z-ai/glm-5.3-flash"))
     _check_run(run)
     assert run["failed"] is None and run["transport_retries"] == 0
     assert [w["seconds"] for w in run["rate_limit_waits"]] == [5, 10, 20, 40, 80, 120, 120]
@@ -214,7 +214,7 @@ def test_rate_limits_retry_past_three_and_record_every_wait(keys, monkeypatch):
 def test_rate_limit_honours_retry_after(keys, monkeypatch):
     monkeypatch.setattr(P.time, "sleep", lambda s: None)
     monkeypatch.setattr(P.httpx, "post", RateLimited(2, retry_after="7"))
-    run = run_quarter(quarter(), P.NvidiaProvider("moonshotai/kimi-k3.1-pro"))
+    run = run_quarter(quarter(), P.NvidiaProvider("z-ai/glm-5.3-flash"))
     assert [w["seconds"] for w in run["rate_limit_waits"]] == [7.0, 7.0]
 
 
@@ -224,7 +224,7 @@ def test_run_fails_only_when_a_wait_would_pass_four_hours(keys, monkeypatch):
     monkeypatch.setattr(P.time, "sleep", lambda s: clock.__setitem__(0, clock[0] + s))
     monkeypatch.setattr(P.httpx, "post", RateLimited(100, retry_after="600"))
     started = clock[0] - 4 * 3600 + 1000  # 1000 s of the 4 hours left
-    run = run_quarter(quarter(), P.NvidiaProvider("moonshotai/kimi-k3.1-pro"),
+    run = run_quarter(quarter(), P.NvidiaProvider("z-ai/glm-5.3-flash"),
                       run_started_epoch=started)
     assert run["failed"].startswith("exceeded 4-hour limit")
     # the first 600 s wait fits; the second would pass the limit: recorded, then the run stops

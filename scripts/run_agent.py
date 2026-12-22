@@ -1,7 +1,7 @@
 """Run the GST coding agent on one or more entity quarters from frozen files; save run records.
 
     .venv/bin/python scripts/run_agent.py --input data/examples/example_quarter.csv \
-        --entity "Example Tiling Co" [--model claude-opus-5-5|moonshotai/kimi-k3.1-pro|...]
+        --entity "Example Tiling Co" [--model claude-opus-5-5|z-ai/glm-5.3-flash|...]
 
     # test set: only for a preregistered evaluation run; checks every frozen hash first.
     # One full run = both entities in one invocation, so the 4-hour limit covers both.
@@ -30,9 +30,9 @@ from app.agent.runner import BATCH_SIZE, run_quarter  # noqa: E402
 from app.agent.schema import ROOT  # noqa: E402
 
 RUNS = ROOT / "logs" / "runs"
-# PREREGISTRATION Amendment 2: the three models and the provider that serves each.
+# PREREGISTRATION Amendments 2 and 3: the three models and the provider that serves each.
 RUN_MODELS = {"claude-opus-5-5": "anthropic",
-              "moonshotai/kimi-k3.1-pro": "nvidia",
+              "z-ai/glm-5.3-flash": "nvidia",
               "nvidia/nemotron-3-ultra-550b-a55b": "nvidia"}
 
 

@@ -65,8 +65,9 @@ answers are in `expected.csv`, which the model never sees.
 The prompts, tool definitions, harness, rulebook and tax-code list are frozen. Their SHA-256 values
 are in `logs/criteria_hashes.log` (`scripts/log_frozen_hashes.py`). A test-set run
 (`run_agent.py --test-set`) refuses to start if any of them, or the test set, differs from its
-logged hash. Models (PREREGISTRATION Amendment 2): `claude-opus-5-5` via Anthropic, and
-`moonshotai/kimi-k3.1-pro` and `nvidia/nemotron-3-ultra-550b-a55b` via NVIDIA's OpenAI-compatible
+logged hash. Models (PREREGISTRATION Amendments 2 and 3): `claude-opus-5-5` via Anthropic, and
+`z-ai/glm-5.3-flash` (Amendment 3, replacing Kimi K3.1 Pro) and
+`nvidia/nemotron-3-ultra-550b-a55b` via NVIDIA's OpenAI-compatible
 API catalog (`NVIDIA_API_KEY`). `run_agent.py --model <id>` picks the provider from the model ID;
 repeat `--entity` to run both quarters as one run under one 4-hour limit. HTTP 429 is retried with
 backoff and no retry cap, and every wait is recorded. The OpenAI Responses and Gemini adapters are
