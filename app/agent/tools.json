@@ -1,0 +1,113 @@
+[
+  {
+    "name": "find_possible_duplicates",
+    "description": "Read-only. Returns other rows in this business's quarter (any batch) with the same payee and the same amount within 3 days of the given row. Use it before flagging possible_duplicate.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "txn_id": {
+          "type": "string",
+          "description": "A txn_id from the current batch."
+        }
+      },
+      "required": [
+        "txn_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "submit_results",
+    "description": "Submit the result for every row in the current batch, each exactly once. Call once per batch; if it returns an error, fix the listed problems and call it again with all rows.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "results": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "txn_id": {
+                "type": "string"
+              },
+              "amount": {
+                "type": "string",
+                "description": "The row's amount, copied exactly."
+              },
+              "code": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "enum": [
+                  "BASEXCLUDED",
+                  "EXEMPTCAPITAL",
+                  "EXEMPTEXPENSES",
+                  "EXEMPTEXPORT",
+                  "EXEMPTOUTPUT",
+                  "CAPEXINPUT",
+                  "GSTONCAPIMPORTS",
+                  "INPUT",
+                  "GSTONIMPORTS",
+                  "OUTPUT",
+                  "INPUTTAXED",
+                  null
+                ],
+                "description": "null only when abstain is true."
+              },
+              "abstain": {
+                "type": "boolean"
+              },
+              "confidence": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "business_use_pct": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 100
+              },
+              "flags": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "possible_duplicate",
+                    "no_tax_invoice",
+                    "private_use",
+                    "wrong_code_in_xero",
+                    "out_of_period",
+                    "no_abn_withholding",
+                    "uncertain"
+                  ]
+                }
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "txn_id",
+              "amount",
+              "code",
+              "abstain",
+              "confidence",
+              "business_use_pct",
+              "flags",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "results"
+      ],
+      "additionalProperties": false
+    }
+  }
+]

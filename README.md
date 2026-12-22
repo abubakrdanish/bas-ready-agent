@@ -42,3 +42,28 @@ the snapshot instead of live Xero, so the demo company's 28-day reset can't chan
 `scripts/run_xero_mcp.py` starts `@xeroapi/xero-mcp-server` with a fresh access token as its
 bearer token. `.mcp.json` uses it for Claude Code, and `.claude/settings.json` denies the
 server's create/update/delete/approve/revert tools.
+
+## GST coding agent (Week 2)
+
+`app/agent/` reads one business's quarter from frozen files (never live Xero). For each row it asks
+one model for a tax code, a 0–1 confidence, a short reason and flags, or an abstention. G1, 1A and 1B
+are then computed in code (`app/agent/bas.py`), never by the model:
+
+- `business_use_pct` is applied;
+- GST on `no_tax_invoice` rows is held back from 1B;
+- `possible_duplicate` rows are counted once;
+- `out_of_period` rows are excluded.
+
+    .venv/bin/python scripts/check_model_ids.py   # one trivial call per preregistered model ID
+    .venv/bin/python scripts/run_agent.py --input data/examples/example_quarter.csv --entity "Example Tiling Co"
+    .venv/bin/python -m pytest -q tests           # offline tests, no model calls
+    # API: POST /agent/review (example files in data/examples/ only)
+
+`data/examples/example_quarter.csv` holds 10 made-up rows, which are not in the test set. My expected
+answers are in `expected.csv`, which the model never sees.
+
+The prompts, tool definitions, harness, rulebook and tax-code list are frozen. Their SHA-256 values
+are in `logs/criteria_hashes.log` (`scripts/log_frozen_hashes.py`). A test-set run
+(`run_agent.py --test-set`) refuses to start if any of them, or the test set, differs from its
+logged hash. Only the Anthropic adapter exists so far. The OpenAI and Google adapters must be added
+and their hashes logged before they are run on the test set.

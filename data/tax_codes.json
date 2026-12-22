@@ -1,0 +1,71 @@
+{
+  "source": "Xero Demo Company (AU) tax rates, snapshot 2026-12-21 (GET only)",
+  "codes": [
+    {
+      "code": "BASEXCLUDED",
+      "name": "BAS Excluded",
+      "rate_percent": 0.0,
+      "status": "ACTIVE"
+    },
+    {
+      "code": "EXEMPTCAPITAL",
+      "name": "GST Free Capital",
+      "rate_percent": 0.0,
+      "status": "ARCHIVED"
+    },
+    {
+      "code": "EXEMPTEXPENSES",
+      "name": "GST Free Expenses",
+      "rate_percent": 0.0,
+      "status": "ACTIVE"
+    },
+    {
+      "code": "EXEMPTEXPORT",
+      "name": "GST Free Exports",
+      "rate_percent": 0.0,
+      "status": "ARCHIVED"
+    },
+    {
+      "code": "EXEMPTOUTPUT",
+      "name": "GST Free Income",
+      "rate_percent": 0.0,
+      "status": "ACTIVE"
+    },
+    {
+      "code": "CAPEXINPUT",
+      "name": "GST on Capital",
+      "rate_percent": 10.0,
+      "status": "ARCHIVED"
+    },
+    {
+      "code": "GSTONCAPIMPORTS",
+      "name": "GST on Capital Imports",
+      "rate_percent": 0.0,
+      "status": "ARCHIVED"
+    },
+    {
+      "code": "INPUT",
+      "name": "GST on Expenses",
+      "rate_percent": 10.0,
+      "status": "ACTIVE"
+    },
+    {
+      "code": "GSTONIMPORTS",
+      "name": "GST on Imports",
+      "rate_percent": 0.0,
+      "status": "ACTIVE"
+    },
+    {
+      "code": "OUTPUT",
+      "name": "GST on Income",
+      "rate_percent": 10.0,
+      "status": "ACTIVE"
+    },
+    {
+      "code": "INPUTTAXED",
+      "name": "Input Taxed",
+      "rate_percent": 0.0,
+      "status": "ARCHIVED"
+    }
+  ]
+}

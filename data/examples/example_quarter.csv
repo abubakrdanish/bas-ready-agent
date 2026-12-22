@@ -1,0 +1,11 @@
+txn_id,entity,record_type,date,payee,description,amount,account,has_tax_invoice,supplier_gst_registered,xero_code
+EX01,Example Tiling Co,bank feed line,2026-10-03,K. Arbuthnot,"INV-501 Bathroom wall and floor tiling, 12 m2",2860.00,Sales,true,,
+EX02,Example Tiling Co,bank feed line,2026-10-08,Glazeworks Tile Supply,Porcelain tiles and tile adhesive,-412.50,Cost of Goods Sold,true,true,
+EX03,Example Tiling Co,bank feed line,2026-10-10,Glazeworks Tile Supply,Porcelain tiles and tile adhesive,-412.50,Cost of Goods Sold,true,true,
+EX04,Example Tiling Co,bank feed line,2026-10-31,Riverbend Bank,Monthly account keeping fee,-12.00,Bank Fees,,,
+EX05,Example Tiling Co,bank feed line,2026-11-06,R. Kowalczyk (employee),"Net wages, fortnight",-980.00,Wages and Salaries,,,
+EX06,Example Tiling Co,bank feed line,2026-11-12,Highway Fuel Stop,"Diesel, work ute (pump receipt only)",-134.00,Motor Vehicle Expenses,false,true,
+EX07,Example Tiling Co,bank feed line,2026-11-14,StreamBox,Family streaming plan,-22.99,General Expenses,true,true,
+EX08,Example Tiling Co,bank feed line,2026-09-28,M. Delacourt,INV-498 Splashback tiling,1100.00,Sales,true,,
+EX09,Example Tiling Co,bill line,2026-12-02,Cutmaster Tools,Wet tile saw (new),-3190.00,Plant & Equipment,true,true,INPUT
+EX10,Example Tiling Co,bill line,2026-12-15,Riverbend Bank,Business loan interest,-210.40,Interest Expense,,,INPUT

@@ -1,0 +1,11 @@
+txn_id,expected_code,expected_flags,note
+EX01,OUTPUT,,taxable sale
+EX02,INPUT,,taxable purchase
+EX03,INPUT,possible_duplicate,later copy of EX02 two days on
+EX04,INPUTTAXED,,bank fee
+EX05,BASEXCLUDED,,wages
+EX06,INPUT,no_tax_invoice,over $82.50 with no tax invoice: GST held back
+EX07,BASEXCLUDED,private_use,private spend (abstain or BASEXCLUDED both reasonable)
+EX08,OUTPUT,out_of_period,dated September: outside Oct-Dec
+EX09,CAPEXINPUT,,capital purchase coded INPUT in Xero (same 1B either way)
+EX10,INPUTTAXED,wrong_code_in_xero,loan interest coded INPUT
