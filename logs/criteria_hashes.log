@@ -16,3 +16,4 @@
 2026-12-22T00:58:50Z  sha256=5d3f08e77d22863975451aec35f86e6f839724d96c50db5f8e4c5c16eda3691e  docs/gst-rules.md  commit=408549a9b126f3cb69ee095041deeeb290739f79  (frozen harness v1, before any test-set run)
 2026-12-22T00:58:50Z  sha256=6a71a6e7a9ef5cb26a640c7913695cd1b22c10cb41360683191b0e13c5806ac1  data/tax_codes.json  commit=408549a9b126f3cb69ee095041deeeb290739f79  (frozen harness v1, before any test-set run)
 2026-12-22T00:58:50Z  sha256=419cdcdc13f06d9976c8d2648452164a0e24f7bf6cdac188f714a69f385533ef  data/synthetic/ledger.csv  commit=408549a9b126f3cb69ee095041deeeb290739f79  (frozen harness v1, before any test-set run)
+2026-12-22T05:37:49Z  sha256=7f6b87e2bad1488ea5084e40c71e96f5ed9fac42558b66032a8c6646dc28db0c  PREREGISTRATION.md  commit=1048f7c3386c87d149a2830b5eb71a16bacce412  (Amendment 2, pre-run)
