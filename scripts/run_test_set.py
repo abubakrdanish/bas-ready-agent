@@ -42,7 +42,7 @@ def slug(s: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
 
-def attempt(model: str, forced: bool, n: int) -> dict:
+def attempt(model: str, forced: bool, n: int, deviation: str | None = None) -> dict:
     d = OUT / slug(model) / ("forced" if forced else "main") / f"attempt{n}"
     d.mkdir(parents=True, exist_ok=False)
     before = set(RUNS.glob("*.json")) if RUNS.exists() else set()
@@ -90,7 +90,7 @@ def attempt(model: str, forced: bool, n: int) -> dict:
                "wall_seconds": round(secs, 1), "exit_code": p.returncode,
                "records": [f.name for f in new], "missing_rows": missing if records else None,
                "status": "failed" if reasons else "valid", "failure_reasons": reasons,
-               "account_error": bool(account)}
+               "account_error": bool(account), "deviation": deviation}
     (d / "attempt.json").write_text(json.dumps(verdict, indent=2))
     return verdict
 
@@ -99,12 +99,23 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)
     ap.add_argument("--forced", action="store_true")
+    ap.add_argument("--deviation", help="run exactly one extra attempt under a logged deviation "
+                    "(logs/deviations.md), e.g. D1; it is marked in attempt.json")
     a = ap.parse_args()
     arm = OUT / slug(a.model) / ("forced" if a.forced else "main")
     done = [json.loads((d / "attempt.json").read_text())
             for d in sorted(arm.glob("attempt*"))] if arm.exists() else []
     valid = sum(v["status"] == "valid" for v in done)
     n = len(done)
+    if a.deviation:
+        if any(v.get("deviation") == a.deviation for v in done):
+            raise SystemExit(f"deviation {a.deviation} attempt already made")
+        v = attempt(a.model, a.forced, n + 1, deviation=a.deviation)
+        print(f"{a.model} {'forced' if a.forced else 'main'} attempt {n + 1} ({a.deviation}): "
+              f"{v['status']} ({v['wall_seconds']}s)"
+              + (" - " + "; ".join(v["failure_reasons"]) if v["failure_reasons"] else ""),
+              flush=True)
+        return 0 if v["status"] == "valid" else 1
     while valid < RUNS_NEEDED and n - valid <= MAX_REPLACEMENTS:
         n += 1
         v = attempt(a.model, a.forced, n)

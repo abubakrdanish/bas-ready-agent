@@ -76,6 +76,8 @@ def load_attempts() -> dict:
             atts = []
             for d in sorted(base.glob("attempt*"), key=lambda p: int(p.name[7:])) \
                     if base.exists() else []:
+                if not (d / "attempt.json").exists():
+                    continue  # attempt still running
                 v = json.loads((d / "attempt.json").read_text())
                 v["dir"] = str(d.relative_to(ROOT))
                 v["records_data"] = [json.loads((d / f).read_text()) for f in v["records"]]
@@ -373,22 +375,29 @@ def main() -> int:
     base = [r for r in labels if r["is_demo"] and not r["uncertain"]]
     baseline = pct(sum(r["xero_or_intended_code"] == r["final_code"] for r in base), len(base))
 
-    scored, attempts_report = {}, []
-    for (m, arm), lst in atts.items():
-        for a in lst:
-            attempts_report.append({k: a[k] for k in ("model", "arm", "attempt", "status",
-                                                      "failure_reasons", "wall_seconds",
-                                                      "missing_rows", "dir")})
-            if a["status"] == "valid" and len(scored.get((m, arm), [])) < 3:
-                scored.setdefault((m, arm), []).append(score_run(a, labels))
-            elif a["status"] != "valid" and a["records_data"]:
-                pass  # failed attempts are reported (attempts table), not scored
-    main_runs = {m: scored.get((m, "main"), []) for m in MODELS}
-    summ = {m: model_summary(runs, labels) for m, runs in main_runs.items() if runs}
-    best, best_notes = pick_best(summ)
-    forced_runs = scored.get((best, "forced"), []) if best else []
-    forced = model_summary(forced_runs, labels) if forced_runs else None
-    v = verdicts(summ, best, forced, main_runs)
+    attempts_report = [{k: a.get(k) for k in ("model", "arm", "attempt", "status",
+                                               "failure_reasons", "wall_seconds",
+                                               "missing_rows", "dir", "deviation")}
+                       for lst in atts.values() for a in lst]
+
+    def analyse(include_deviations: bool):
+        scored = {}
+        for (m, arm), lst in atts.items():
+            for a in lst:
+                if a.get("deviation") and not include_deviations:
+                    continue
+                if a["status"] == "valid" and len(scored.get((m, arm), [])) < 3:
+                    scored.setdefault((m, arm), []).append(score_run(a, labels))
+        main_runs = {m: scored.get((m, "main"), []) for m in MODELS}
+        summ = {m: model_summary(runs, labels) for m, runs in main_runs.items() if runs}
+        best, notes = pick_best(summ)
+        forced_runs = scored.get((best, "forced"), []) if best else []
+        forced = model_summary(forced_runs, labels) if forced_runs else None
+        return scored, summ, best, notes, forced, verdicts(summ, best, forced, main_runs)
+
+    scored, summ, best, best_notes, forced, v = analyse(False)
+    has_dev = any(a.get("deviation") for lst in atts.values() for a in lst)
+    dev = analyse(True) if has_dev else None
 
     def strip(runs):
         return [{k: val for k, val in r.items() if not k.startswith("_")} for r in runs]
@@ -396,9 +405,23 @@ def main() -> int:
                "best_model_notes": best_notes, "summary": summ, "forced_summary": forced,
                "hypotheses": v, "attempts": attempts_report,
                "runs": {f"{m}|{arm}": strip(r) for (m, arm), r in scored.items()}}
+    if dev:
+        d_scored, d_summ, d_best, d_notes, d_forced, d_v = dev
+        metrics["with_deviations"] = {
+            "note": "includes attempts run under logs/deviations.md (D1)",
+            "best_model": d_best, "best_model_notes": d_notes, "summary": d_summ,
+            "forced_summary": d_forced, "hypotheses": d_v,
+            "runs": {f"{m}|{arm}": strip(r) for (m, arm), r in d_scored.items()}}
+    other_forced = {m: model_summary(r, labels) for (m, arm), r in scored.items()
+                    if arm == "forced" and m != best}
+    metrics["exploratory_forced_other_models"] = other_forced
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "metrics.json").write_text(json.dumps(metrics, indent=2, default=str))
     (OUT / "REPORT.md").write_text(report(metrics, summ, scored, labels))
+    print(json.dumps({"with_deviations": {"best": metrics["with_deviations"]["best_model"],
+                      "hypotheses": {k: x.get("supported") for k, x in
+                                     metrics["with_deviations"]["hypotheses"].items()
+                                     if isinstance(x, dict)}}} if dev else {}, indent=1))
     print(json.dumps({"best": best, "hypotheses": {k: x.get("supported") for k, x in v.items()
                                                    if isinstance(x, dict)}}, indent=1))
     return 0
@@ -503,10 +526,12 @@ def report(mx, summ, scored, labels) -> str:
         w(f"| {h} | {verdict} | {nums} |")
     w("")
     w("### All attempts (including failed and replacement runs)\n")
-    w("| Model | Arm | Attempt | Status | Wall s | Missing | Reason |\n|---|---|---|---|---|---|---|")
+    w("| Model | Arm | Attempt | Status | Wall s | Missing | Reason | Deviation |\n"
+      "|---|---|---|---|---|---|---|---|")
     for a in mx["attempts"]:
         w(f"| `{a['model']}` | {a['arm']} | {a['attempt']} | {a['status']} | {a['wall_seconds']} "
-          f"| {a['missing_rows']} | {'; '.join(a['failure_reasons']) or '-'} |")
+          f"| {a['missing_rows']} | {'; '.join(a['failure_reasons']) or '-'} "
+          f"| {a.get('deviation') or '-'} |")
     w("")
     w("### Interpretation notes\n")
     w("- H1b (c): a missing row gives no code, so, like an abstention, it is not counted as "
@@ -537,8 +562,37 @@ def report(mx, summ, scored, labels) -> str:
             if b in bands:
                 w(f"| `{m}` | {b} | {len(bands[b])} | {fmt(pct(sum(bands[b]), len(bands[b])))} |")
     w("")
+    if mx.get("with_deviations"):
+        d = mx["with_deviations"]
+        w("## Deviation D1: Claude with the extra billing-failure replacement run\n")
+        w("See `logs/deviations.md`. Same metrics with the D1 attempt included. The "
+          "preregistered results above are the results of record.\n")
+        w("| Metric | " + " | ".join(f"`{m}`" for m in MODELS if m in d["summary"]) + " |")
+        w("|---" * (1 + len(d["summary"])) + "|")
+        for name, f in rows:
+            try:
+                w(f"| {name} | " + " | ".join(f(d["summary"][m]) for m in MODELS
+                                              if m in d["summary"]) + " |")
+            except (KeyError, TypeError):
+                pass
+        w(f"\nBest model with D1: `{d['best_model']}`"
+          f"{' (' + '; '.join(d['best_model_notes']) + ')' if d['best_model_notes'] else ''}.\n")
+        w("| | Verdict with D1 | Numbers |\n|---|---|---|")
+        for h, x in d["hypotheses"].items():
+            if not isinstance(x, dict):
+                continue
+            verdict = {True: "Supported", False: "Not supported",
+                       None: "Not testable"}[x.get("supported")]
+            nums = "; ".join(f"{k} = {fmt(val, 2) if isinstance(val, float) else val}"
+                             for k, val in x.items() if k != "supported")
+            w(f"| {h} | {verdict} | {nums} |")
+        w("")
     w("## Exploratory (not preregistered)\n")
     w("Nothing in this section was specified before the runs. It is descriptive only.\n")
+    for m, fs in mx.get("exploratory_forced_other_models", {}).items():
+        w(f"**Forced-answer runs of `{m}` (not the best model, so not used for H4):** "
+          f"{fs['valid_runs']} valid; accuracy {fmt(fs['accuracy'])}%; summed |1B error| "
+          f"${fmt(fs['sum_abs_1B'], 2)}; made-up items {fmt(fs['made_up_total'])}.\n")
     for m in MODELS:
         runs = scored.get((m, "main"), [])
         if not runs:
