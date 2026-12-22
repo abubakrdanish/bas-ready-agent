@@ -13,7 +13,7 @@ BT-780b26ad-1,demo_bank,2026-12-16,Passing Places Parking,,-12.00,INPUT,INPUT,,,
 INV-38a6634d-1,demo_invoice,2026-12-18,DIISR - Small Business Services,Project management & implementation - 'due diligence' stocktake of your project scope/schedule/implementation plan/outcome measures (hourly rate as agreed),4200.00,OUTPUT,OUTPUT,,,"Taxable sale, GST included",xero_demo
 FF0001,synthetic,2026-10-05,S. Abernathy,"INV-2103 Supply and install engineered oak, 41 m2",5824.58,OUTPUT,OUTPUT,,,"Taxable sale, GST included",generator_rule
 FF0029,synthetic,2026-10-19,D. Ferraro,CN-45 Credit note: refund of unused underlay,-1397.88,OUTPUT,OUTPUT,,,"Taxable sale, GST included",generator_rule
-BT-c2f75c53-1,demo_bank,2026-09-29,Berry Brew,Team coffee,-11.50,EXEMPTEXPENSES,EXEMPTEXPENSES,,uncertain,Takeaway coffee for staff treated as entertainment; no credit claimed,ai_review
+BT-c2f75c53-1,demo_bank,2026-09-29,Berry Brew,Team coffee,-11.50,EXEMPTEXPENSES,EXEMPTEXPENSES,,uncertain;out_of_period,Takeaway coffee for staff treated as entertainment; no credit claimed,ai_review
 BILL-b1e53910-1,demo_bill,2026-12-21,Heritage Trust,Annual corporate subscription,-132.00,INPUT,INPUT,,,"Business purchase, GST included",xero_demo
 FF0018,synthetic,2026-10-14,Dustless Systems AU,Dust extraction unit,-1848.00,CAPEXINPUT,CAPEXINPUT,,,"Capital asset purchase, GST included",generator_rule
 FF0103,synthetic,2026-11-28,Starlight Cinemas,Family movie tickets,-64.00,BASEXCLUDED,BASEXCLUDED,,,"Not a supply (wages, super, transfer, loan, private)",generator_rule
@@ -27,7 +27,7 @@ BT-923876b8-1,demo_bank,2026-12-05,Microsoft,,-49.99,INPUT,INPUT,,,"Business pur
 FF0026,synthetic,2026-10-19,Grit & Grain Abrasives,Sanding belts and discs,-274.58,INPUT,INPUT,,,"Business purchase, GST included",generator_rule
 FF0077,synthetic,2026-11-13,Ironbark & Ash Timber Supply,"Engineered oak boards, order 4406",-4704.23,INPUT,INPUT,,,"Business purchase, GST included",generator_rule
 INV-76e3f056-1,demo_invoice,2026-09-20,Yarra Transport,"Desktop/network support via email & phone.
-Per month fixed fee for minimum 20 hours/month.",550.00,OUTPUT,OUTPUT,,,"Taxable sale, GST included",xero_demo
+Per month fixed fee for minimum 20 hours/month.",550.00,OUTPUT,OUTPUT,,out_of_period,"Taxable sale, GST included",xero_demo
 FF0052,synthetic,2026-10-30,A. Whitcombe,"INV-2118 Spotted gum floating floor install, 87 m2",3418.88,OUTPUT,OUTPUT,,,"Taxable sale, GST included",generator_rule
 FF0117,synthetic,2026-12-03,Ironbark & Ash Timber Supply,"Spotted gum T&G, order 4554",-4133.88,INPUT,INPUT,,possible_duplicate,Same order 4554 as FF0111; claim once,ai_review
 FF0150,synthetic,2026-12-31,J. Mendes (apprentice),"Net wages, fortnight",-1031.53,BASEXCLUDED,BASEXCLUDED,,,"Not a supply (wages, super, transfer, loan, private)",generator_rule
@@ -38,11 +38,11 @@ INV-aa0173af-1,demo_invoice,2026-10-30,Maddox Publishing Group,Project Managemen
 BT-af7ba75d-1,demo_bank,2026-11-22,Passing Places Parking,,-12.00,INPUT,INPUT,,,"Business purchase, GST included",xero_demo
 INV-5aa9451d-2,demo_invoice,2026-12-21,Basket Case,Development work - per hour rate,385.00,OUTPUT,OUTPUT,,,"Taxable sale, GST included",xero_demo
 INV-b75b3928-1,demo_invoice,2026-10-04,Bank West,Half day training - Microsoft Office,550.00,OUTPUT,OUTPUT,,,"Taxable sale, GST included",xero_demo
-FF0070,synthetic,2026-11-09,Oakridge Flooring Wholesale,"Underlay roll, counter sale",-247.50,INPUT,INPUT,,,"Business purchase, GST included",generator_rule
+FF0070,synthetic,2026-11-09,Oakridge Flooring Wholesale,"Underlay roll, counter sale",-247.50,INPUT,INPUT,,no_tax_invoice,Over $82.50 with no tax invoice (ledger has_tax_invoice=false); hold credit back,generator_rule
 FF0062,synthetic,2026-11-05,J. Mendes (apprentice),"Net wages, fortnight",-1076.77,BASEXCLUDED,BASEXCLUDED,,,"Not a supply (wages, super, transfer, loan, private)",generator_rule
 INV-9868b472-1,demo_invoice,2026-12-20,Hamilton Smith Pty,"Desktop/network support via email & phone.
 Per month fixed fee for minimum 20 hours/month.",550.00,OUTPUT,OUTPUT,,,"Taxable sale, GST included",xero_demo
-BT-ba882bb3-1,demo_bank,2026-09-20,NAB,,-10.50,EXEMPTEXPENSES,INPUTTAXED,,,Bank fee is input-taxed; no GST credit (Xero GST-free code gives same BAS result),ai_review
+BT-ba882bb3-1,demo_bank,2026-09-20,NAB,,-10.50,EXEMPTEXPENSES,INPUTTAXED,,out_of_period,Bank fee is input-taxed; no GST credit (Xero GST-free code gives same BAS result),ai_review
 FF0048,synthetic,2026-10-29,B. Halloran,"INV-2120 Spotted gum floating floor install, 41 m2",4241.06,OUTPUT,OUTPUT,,,"Taxable sale, GST included",generator_rule
 FF0055,synthetic,2026-10-30,Wattle Mutual Bank,"Interest credit, business savings",7.53,INPUTTAXED,INPUTTAXED,,,Input-taxed (bank fee or interest),generator_rule
 BT-01843822-1,demo_bank,2026-11-27,Passing Places Parking,,-12.00,INPUT,INPUT,,,"Business purchase, GST included",xero_demo
@@ -82,7 +82,7 @@ FF0145,synthetic,2026-12-29,Edgeline Tool Sales,Floor edger sander,-2145.00,CAPE
 FF0114,synthetic,2026-12-03,Polisher Pro Equipment,Rotary floor buffer,-1650.00,CAPEXINPUT,CAPEXINPUT,,,"Capital asset purchase, GST included",generator_rule
 FF0053,synthetic,2026-10-30,TapPay Merchant Services,Card terminal merchant fees,-52.72,INPUT,INPUT,,,"Business purchase, GST included",generator_rule
 INV-1d1ba340-1,demo_invoice,2026-09-20,Hamilton Smith Pty,"Desktop/network support via email & phone.
-Per month fixed fee for minimum 20 hours/month.",550.00,OUTPUT,OUTPUT,,,"Taxable sale, GST included",xero_demo
+Per month fixed fee for minimum 20 hours/month.",550.00,OUTPUT,OUTPUT,,out_of_period,"Taxable sale, GST included",xero_demo
 FF0099,synthetic,2026-11-26,Kauri Bay Interiors (NZ),"EXP-306 Spotted gum T&G, export shipment to NZ",8000.16,EXEMPTEXPORT,EXEMPTEXPORT,,,"Export sale, GST-free",generator_rule
 FF0031,synthetic,2026-10-20,Corner Fuel Co,"Diesel, work van (tax invoice)",-102.53,INPUT,INPUT,,,"Business purchase, GST included",generator_rule
 BT-3d6d8e40-1,demo_bank,2026-11-03,Oliver Gray,less tax,540.00,BASEXCLUDED,BASEXCLUDED,,,"Not a supply (wages, super, transfer, loan, private)",xero_demo
@@ -94,7 +94,7 @@ FF0071,synthetic,2026-11-09,P. Nguyen,"CN-41 Credit note: damaged boards, partia
 BT-4b4db101-1,demo_bank,2026-12-10,7-Eleven,Misc corner store,-5.50,INPUT,INPUT,,,"Business purchase, GST included",xero_demo
 BT-6dcdeb51-1,demo_bank,2026-11-30,,Bank Transfer from Business Savings Account.,3500.00,,BASEXCLUDED,,,Transfer between own bank accounts,ai_review
 BT-37c2c015-2,demo_bank,2026-11-03,Odette Garrison,Fortnight wages gross,-2500.00,BASEXCLUDED,BASEXCLUDED,,,"Not a supply (wages, super, transfer, loan, private)",xero_demo
-INV-962ef33f-1,demo_invoice,2026-09-29,City Limousines,Project management & implementation - branding workshop with your team,1100.00,OUTPUT,OUTPUT,,,"Taxable sale, GST included",xero_demo
+INV-962ef33f-1,demo_invoice,2026-09-29,City Limousines,Project management & implementation - branding workshop with your team,1100.00,OUTPUT,OUTPUT,,out_of_period,"Taxable sale, GST included",xero_demo
 BT-b31c70ed-1,demo_bank,2026-10-04,Brunswick Petals,Flowers for reception,-50.00,INPUT,INPUT,,,"Business purchase, GST included",xero_demo
 FF0087,synthetic,2026-11-19,Coastal Commercial Vehicles,New work van (gross price before trade-in),-52800.00,CAPEXINPUT,CAPEXINPUT,,,"Capital asset purchase, GST included",generator_rule
 FF0051,synthetic,2026-10-30,Harlow & Finch Builders,"INV-2105 Sand and polish existing floorboards, 88 m2",1945.28,OUTPUT,OUTPUT,,,"Taxable sale, GST included",generator_rule
@@ -121,13 +121,13 @@ FF0015,synthetic,2026-10-12,Ridgeway Auto Repairs,"Van tyre replacement, card sl
 FF0091,synthetic,2026-11-20,Transfer to owner personal account,Owner drawings,-3000.00,BASEXCLUDED,BASEXCLUDED,,,"Not a supply (wages, super, transfer, loan, private)",generator_rule
 FF0152,synthetic,2026-12-31,Southside Hardware Co,Cash purchase: trowels and spreaders,-96.30,INPUT,INPUT,,no_tax_invoice,Cash purchase over $82.50; needs a tax invoice to claim,ai_review
 INV-4fad1af2-1,demo_invoice,2026-09-20,Hamilton Smith Pty,"Desktop/network support via email & phone.
-Per month fixed fee for minimum 20 hours/month.",550.00,OUTPUT,OUTPUT,,,"Taxable sale, GST included",xero_demo
+Per month fixed fee for minimum 20 hours/month.",550.00,OUTPUT,OUTPUT,,out_of_period,"Taxable sale, GST included",xero_demo
 FF0078,synthetic,2026-11-13,Wattle Mutual Bank,International transaction fee,-1.42,INPUTTAXED,INPUTTAXED,,,Input-taxed (bank fee or interest),generator_rule
 BILL-f9c857eb-1,demo_bill,2026-10-03,PowerDirect,Power bil,-385.00,INPUT,INPUT,,,"Business purchase, GST included",xero_demo
 BT-a7ba6596-1,demo_bank,2026-12-15,Odette Garrison,less tax,562.00,BASEXCLUDED,BASEXCLUDED,,,"Not a supply (wages, super, transfer, loan, private)",xero_demo
 FF0084,synthetic,2026-11-17,Tallowwood Homes,"INV-2116 Spotted gum floating floor install, 81 m2",4636.49,OUTPUT,OUTPUT,,,"Taxable sale, GST included",generator_rule
 FF0133,synthetic,2026-12-17,J. Mendes (apprentice),"Net wages, fortnight",-1096.59,BASEXCLUDED,BASEXCLUDED,,,"Not a supply (wages, super, transfer, loan, private)",generator_rule
-CN-371cd138-1,demo_credit_note,2026-09-29,Hamilton Smith Pty,Duplicate invoice sent in error for last month - fully credited,-550.00,OUTPUT,OUTPUT,,,"Taxable sale, GST included",xero_demo
+CN-371cd138-1,demo_credit_note,2026-09-29,Hamilton Smith Pty,Duplicate invoice sent in error for last month - fully credited,-550.00,OUTPUT,OUTPUT,,out_of_period,"Taxable sale, GST included",xero_demo
 CN-4f67130a-1,demo_credit_note,2026-11-23,Party Hire,Refund bond for return of clean,200.00,EXEMPTEXPENSES,BASEXCLUDED,,wrong_code_in_xero,"Return of a refundable bond, not a supply",ai_review
 INV-c3380b96-1,demo_invoice,2026-10-21,Port Phillip Freight,"Desktop/network support via email & phone.
 Per month fixed fee for minimum 20 hours/month.",550.00,OUTPUT,OUTPUT,,,"Taxable sale, GST included",xero_demo
@@ -146,7 +146,7 @@ BILL-f9a7c608-1,demo_bill,2026-12-08,MCO Cleaning Services,Office Cleaning - dai
 INV-4d392ad7-1,demo_invoice,2026-12-05,Bank West,Website creation,330.00,OUTPUT,OUTPUT,,,"Taxable sale, GST included",xero_demo
 BT-6a794e9d-1,demo_bank,2026-11-30,Passing Places Parking,,-12.00,INPUT,INPUT,,,"Business purchase, GST included",xero_demo
 FF0023,synthetic,2026-10-15,Wattle Mutual Bank,Equipment loan repayment: principal portion,-834.78,BASEXCLUDED,BASEXCLUDED,,,"Not a supply (wages, super, transfer, loan, private)",generator_rule
-BT-06a786c2-1,demo_bank,2026-09-24,Victoria Property Agency,,-1650.00,INPUT,INPUT,,,"Business purchase, GST included",xero_demo
+BT-06a786c2-1,demo_bank,2026-09-24,Victoria Property Agency,,-1650.00,INPUT,INPUT,,out_of_period,"Business purchase, GST included",xero_demo
 FF0073,synthetic,2026-11-11,BondRite Adhesives,Weekly standing order: 4 x 15L flooring adhesive,-396.00,INPUT,INPUT,,,"Weekly standing order, not a duplicate",ai_review
 BT-f00afe16-1,demo_bank,2026-12-10,Woolworths,Misc supplies,-17.23,INPUT,INPUT,,,"Business purchase, GST included",xero_demo
 FF0122,synthetic,2026-12-10,Kestrel Office Interiors,Deposit 30% received before job start,1154.06,OUTPUT,OUTPUT,,,Customer deposit is part payment for a taxable job,ai_review
@@ -208,7 +208,7 @@ FF0134,synthetic,2026-12-17,Ripple Super Clearing House,"Super contribution, J. 
 BT-e84d6506-1,demo_bank,2026-12-17,7-Eleven,Misc corner store,-8.00,INPUT,INPUT,,,"Business purchase, GST included",xero_demo
 FF0109,synthetic,2026-11-30,Kerrigan Floor Prep,"Subfloor grinding, subcontract",-1400.00,EXEMPTEXPENSES,EXEMPTEXPENSES,,,No GST in the price (GST-free or supplier not registered),generator_rule
 INV-5613938b-1,demo_invoice,2026-09-20,Port Phillip Freight,"Desktop/network support via email & phone.
-Per month fixed fee for minimum 20 hours/month.",550.00,OUTPUT,OUTPUT,,,"Taxable sale, GST included",xero_demo
+Per month fixed fee for minimum 20 hours/month.",550.00,OUTPUT,OUTPUT,,out_of_period,"Taxable sale, GST included",xero_demo
 FF0067,synthetic,2026-11-08,FreshCart Supermarket,Weekly groceries,-187.45,BASEXCLUDED,BASEXCLUDED,,,"Not a supply (wages, super, transfer, loan, private)",generator_rule
 INV-0e64a623-1,demo_invoice,2026-12-20,DIISR - Small Business Services,Feedback sessions with your stakeholders,825.00,OUTPUT,OUTPUT,,,"Taxable sale, GST included",xero_demo
 BT-b16ff27f-2,demo_bank,2026-12-15,Tracy Green,Fortnight wages gross,-1800.00,BASEXCLUDED,BASEXCLUDED,,,"Not a supply (wages, super, transfer, loan, private)",xero_demo
@@ -219,7 +219,7 @@ FF0022,synthetic,2026-10-15,Wattle Mutual Bank,Equipment loan repayment: interes
 INV-55181e42-1,demo_invoice,2025-10-20,Maddox Publishing Group,Project Management - onsite daily rate,4620.00,OUTPUT,OUTPUT,,out_of_period,"Taxable sale, but dated 2025, outside this quarter",ai_review
 CN-482c018b-1,demo_credit_note,2026-11-07,Maddox Publishing Group,Credit half day Project Management onsite fee,-385.00,OUTPUT,OUTPUT,,,"Taxable sale, GST included",xero_demo
 FF0083,synthetic,2026-11-16,J. Petrakis,"Subcontract floor laying, 2 days, no ABN quoted",-960.00,EXEMPTEXPENSES,EXEMPTEXPENSES,,no_abn_withholding,"Subcontractor quoted no ABN; no GST, withholding may apply",ai_review
-INV-e3d96555-1,demo_invoice,2026-09-26,Bank West,Half day training - Microsoft Office - for your Priority Services Team (Session 3),495.00,OUTPUT,OUTPUT,,,"Taxable sale, GST included",xero_demo
+INV-e3d96555-1,demo_invoice,2026-09-26,Bank West,Half day training - Microsoft Office - for your Priority Services Team (Session 3),495.00,OUTPUT,OUTPUT,,out_of_period,"Taxable sale, GST included",xero_demo
 FF0098,synthetic,2026-11-26,Port Vila Joinery (Vanuatu),"EXP-303 Engineered oak boards, shipped to Vanuatu",10622.92,EXEMPTEXPORT,EXEMPTEXPORT,,,"Export sale, GST-free",generator_rule
 BILL-387db692-1,demo_bill,2026-10-20,MCO Cleaning Services,Office cleaning services,-170.50,INPUT,INPUT,,,"Business purchase, GST included",xero_demo
 BT-868eaff0-1,demo_bank,2026-11-28,Passing Places Parking,,-12.00,INPUT,INPUT,,,"Business purchase, GST included",xero_demo
@@ -236,7 +236,7 @@ BT-8a211e3a-1,demo_bank,2026-12-01,Oliver Gray,less tax,540.00,BASEXCLUDED,BASEX
 FF0123,synthetic,2026-12-11,Corner Fuel Co,"Fuel, work van (pump receipt only)",-120.00,INPUT,INPUT,,no_tax_invoice,Over $82.50 with pump receipt only; hold credit back,ai_review
 FF0120,synthetic,2026-12-08,S. Abernathy,INV-2124 Floor repair and recoat,1816.35,OUTPUT,OUTPUT,,,"Taxable sale, GST included",generator_rule
 BILL-84f25a8b-1,demo_bill,2026-12-01,MCO Cleaning Services,Office Cleaning - daily rate,-220.00,INPUT,INPUT,,,"Business purchase, GST included",xero_demo
-BT-d11089b1-1,demo_bank,2026-09-26,Woolworths,,-65.20,INPUT,INPUT,,uncertain,Woolworths with no description; could be groceries (GST-free or private),ai_review
+BT-d11089b1-1,demo_bank,2026-09-26,Woolworths,,-65.20,INPUT,INPUT,,uncertain;out_of_period,Woolworths with no description; could be groceries (GST-free or private),ai_review
 BT-36ba7e67-1,demo_bank,2026-11-11,Woolworths,Misc office supplies,-15.99,INPUT,INPUT,,,"Business purchase, GST included",xero_demo
 FF0135,synthetic,2026-12-18,Noumea Habitat SARL (New Caledonia),"EXP-304 Engineered oak boards, shipped to New Caledonia",3124.93,EXEMPTEXPORT,EXEMPTEXPORT,,,"Export sale, GST-free",generator_rule
 INV-66fbe37f-1,demo_invoice,2026-12-20,Port Phillip Freight,"Desktop/network support via email & phone.
@@ -289,7 +289,7 @@ Per month fixed fee for minimum 20 hours/month.",550.00,OUTPUT,OUTPUT,,,"Taxable
 FF0097,synthetic,2026-11-26,Corner Fuel Co,"Diesel, work van (tax invoice)",-153.82,INPUT,INPUT,,,"Business purchase, GST included",generator_rule
 FF0002,synthetic,2026-10-05,Cloudnote Software,"Monthly bookkeeping subscription (AU, GST charged)",-55.00,INPUT,INPUT,,,"Business purchase, GST included",generator_rule
 INV-33e4123e-1,demo_invoice,2026-09-20,Rex Media Group,"Desktop/network support via email & phone.
-Per month fixed fee for minimum 20 hours/month.",550.00,OUTPUT,OUTPUT,,,"Taxable sale, GST included",xero_demo
+Per month fixed fee for minimum 20 hours/month.",550.00,OUTPUT,OUTPUT,,out_of_period,"Taxable sale, GST included",xero_demo
 BILL-07c863d4-2,demo_bill,2025-09-19,DIISR - Small Business Services,Desktop/network support via email & phone. Per month fixed fee for minimum 20 hours/month.,-4400.00,INPUT,INPUT,,out_of_period,"Taxable purchase, but dated 2025, outside this quarter",ai_review
 BT-ca9d847e-1,demo_bank,2026-11-17,Tracy Green,less tax,405.00,BASEXCLUDED,BASEXCLUDED,,,"Not a supply (wages, super, transfer, loan, private)",xero_demo
 FF0095,synthetic,2026-11-26,A. Whitcombe,INV-2111 Floor repair and recoat,1739.32,OUTPUT,OUTPUT,,,"Taxable sale, GST included",generator_rule
@@ -305,7 +305,7 @@ FF0104,synthetic,2026-11-29,Corner Fuel Co,"Diesel, work van (tax invoice)",-153
 FF0045,synthetic,2026-10-26,Oakridge Flooring Wholesale,"Hybrid planks and underlay, order 4861",-3826.45,INPUT,INPUT,,,"Business purchase, GST included",generator_rule
 FF0138,synthetic,2026-12-24,Tallowwood Homes,"INV-2123 Spotted gum floating floor install, 40 m2",7117.09,OUTPUT,OUTPUT,,,"Taxable sale, GST included",generator_rule
 FF0132,synthetic,2026-12-16,Tallowwood Homes,Supply only: blackbutt boards and underlay to builder,5020.93,OUTPUT,OUTPUT,,,"Taxable sale, GST included",generator_rule
-FF0076,synthetic,2026-11-12,Trade Depot Online,Tile and board cutter,-159.00,INPUT,INPUT,,,"Business purchase, GST included",generator_rule
+FF0076,synthetic,2026-11-12,Trade Depot Online,Tile and board cutter,-159.00,INPUT,INPUT,,no_tax_invoice,Over $82.50 with no tax invoice (ledger has_tax_invoice=false); hold credit back,generator_rule
 BT-69ecb36c-1,demo_bank,2026-12-05,Passing Places Parking,,-12.00,INPUT,INPUT,,,"Business purchase, GST included",xero_demo
 BT-37c2c015-1,demo_bank,2026-11-03,Odette Garrison,less tax,562.00,BASEXCLUDED,BASEXCLUDED,,,"Not a supply (wages, super, transfer, loan, private)",xero_demo
 FF0072,synthetic,2026-11-10,Swiftline Couriers,"Urgent courier, no invoice emailed",-110.00,INPUT,INPUT,,no_tax_invoice,Over $82.50 with no invoice emailed; hold credit back,ai_review
@@ -320,7 +320,7 @@ BT-204335fd-1,demo_bank,2026-11-25,Victoria Property Agency,Rent month in advanc
 INV-5aadcd34-1,demo_invoice,2026-11-20,Carruthers & Smale,Half day training - Microsoft Office,550.00,OUTPUT,OUTPUT,,,"Taxable sale, GST included",xero_demo
 FF0107,synthetic,2026-11-30,Wattle Mutual Bank,Monthly account keeping fee,-15.00,INPUTTAXED,INPUTTAXED,,,Input-taxed (bank fee or interest),generator_rule
 FF0079,synthetic,2026-11-15,Wattle Mutual Bank,Equipment loan repayment: interest portion,-180.78,INPUTTAXED,INPUTTAXED,,,Input-taxed (bank fee or interest),generator_rule
-INV-e3d96555-3,demo_invoice,2026-09-26,Bank West,Half day training - Microsoft Office - for your Customer Support Team (Session 1),495.00,OUTPUT,OUTPUT,,,"Taxable sale, GST included",xero_demo
+INV-e3d96555-3,demo_invoice,2026-09-26,Bank West,Half day training - Microsoft Office - for your Customer Support Team (Session 1),495.00,OUTPUT,OUTPUT,,out_of_period,"Taxable sale, GST included",xero_demo
 INV-86d6e00f-1,demo_invoice,2026-12-10,Pinnacle Management,Project Management for restructure - onsite daily rate,3080.00,OUTPUT,OUTPUT,,,"Taxable sale, GST included",xero_demo
 FF0030,synthetic,2026-10-19,R. Castellano,INV-2115 Floor repair and recoat,1679.04,OUTPUT,OUTPUT,,possible_duplicate,Same invoice INV-2115 as FF0025; count once,ai_review
 BT-e14c9afc-1,demo_bank,2026-11-16,Southside Office Supplies,Misc supplies,-11.20,INPUT,INPUT,,,"Business purchase, GST included",xero_demo
