@@ -35,7 +35,15 @@ replacement for a billing failure. Its `attempt.json` is marked `"deviation": "D
 2. **With D1:** Claude on 3 runs, the extra attempt included, with the best model and the
    verdicts recomputed. This version is labelled as a deviation.
 
-**Forced-answer arm.** The user asked for Claude's forced-answer arm to run as well. Section 5
-runs that arm (3 runs) only for the best model. If Claude turns out not to be the best model,
-its forced runs are reported as exploratory and are not used for H4. Account errors are not
-retried in either arm.
+**Order and forced-answer arm** (updated 2026-12-22, at the user's instruction, before any
+forced run):
+1. GLM's main runs finish.
+2. Nemotron's 3 main runs.
+3. Claude's extra main attempt (D1).
+4. The main runs are scored, and the best model is picked by the preregistered rule (section 5
+   and section 6 ties, A2.4). That pick uses the preregistered analysis, in which Claude has its
+   2 valid runs and the D1 attempt is left out.
+5. The forced-answer arm (3 runs, section 5) runs on the best model only. Claude's forced arm
+   runs only if Claude is that model.
+
+Account errors are not retried in either arm.
