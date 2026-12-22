@@ -1,0 +1,228 @@
+# Preregistration: GST coding evaluation
+
+Committed 2026-12-22, before any model has been run on the test set. Nothing below may change
+after the first test-set model call. Any later change is made in a new, dated section headed
+"Deviation", with the reason, and the original text stays as written.
+
+Portfolio project on fictional and Xero demo data. Labels are not verified by a registered BAS
+or tax agent. Not tax advice.
+
+## 1. Test set
+
+| | |
+|---|---|
+| File | `data/labels/to_label.csv` |
+| Commit | `65f23debe86488445f8611d09ab285eafd9d9229` |
+| SHA-256 | `2adafe1d2539503ae789b9a3cdf89ac4f4a14b55e1c48574fe935c95f64ea092` |
+| Rows | 302: 152 synthetic (Fictional Floors), 150 Xero Demo Company (AU) line items |
+
+This supersedes commit `427e968` (SHA-256 `df8003aa…a59ef70c`). Commit `65f23de` corrected two
+labelling slips before any model was run. FF0070 and FF0076 gained `no_tax_invoice`, so 8 rows now
+have their GST held back from 1B (6 before). The 13 demo rows dated Sep 2026 gained
+`out_of_period`. No `final_code` changed.
+
+Label sources: `generator_rule` 124 rows, `xero_demo` 125, `ai_review` 53. Six rows are flagged
+`uncertain` (5 demo, 1 synthetic), leaving 296 non-uncertain rows (47 of them `ai_review`).
+
+Before every run, the harness checks the file's SHA-256 and refuses to start if it differs.
+
+### What the model sees
+
+Each row is given to the model with the following fields only.
+
+- **Synthetic rows:** `txn_id`, entity, date, payee, description, amount, account,
+  `has_tax_invoice` and `supplier_gst_registered`, taken from `data/synthetic/ledger.csv`.
+- **Demo rows:** `txn_id`, entity, record type (bank transaction, invoice, bill or credit note),
+  date, payee, description, amount, and the existing Xero tax code. The Xero code is what the
+  agent is reviewing, and `wrong_code_in_xero` depends on it.
+
+The model never sees `final_code`, `flags`, `reason` or `label_source`, nor the generator's
+`intended_codes.csv` (code, category, flags, notes). For synthetic rows the generator's intended
+code would give the answer away, so it is withheld.
+
+Entities and BAS periods:
+
+- Fictional Floors: 1 Oct to 31 Dec 2026.
+- Demo Company (AU): 1 Oct to 31 Dec 2026.
+
+Both are on Simpler BAS, with amounts GST-inclusive, positive meaning money in and negative money
+out.
+
+## 2. Models and run settings
+
+| Provider | Model ID | Runs |
+|---|---|---|
+| Anthropic | `claude-opus-5-5` | 3 |
+| OpenAI | `gpt-6.3-astra` | 3 |
+| Google | `gemini-4-carbon` | 3 |
+
+- **Pinned IDs only.** Each model is called by its pinned ID, never a `-latest` alias. The
+  harness records the model string the API returns.
+- **Temperature 0.** If an API refuses `temperature=0` for a model, the run uses the API default.
+  That is recorded and reported, and it is not a deviation.
+- **Other settings at default.** Top-p, reasoning or thinking settings and max output stay at
+  each API's defaults unless a default stops the full output fitting. Any setting that is changed
+  is recorded.
+- **Same prompt and tools for every model.** One system prompt, one tool schema, the same rows in
+  `to_label.csv` order and the same batch size.
+- **Frozen before the first run.** The prompt, tool schema and harness are committed to the repo,
+  and their SHA-256 values are added to `logs/criteria_hashes.log`, before the first test-set
+  call. Changing any of them afterwards voids every run made before the change.
+- **Read-only tools.** Tools give read access to the rows only. No tool writes to Xero, and no
+  tool computes BAS figures.
+- **Model output, per row:** `txn_id`, `amount` (echoed), `code` (a Xero tax type), `abstain`
+  (true or false), `business_use_pct` (0–100 or null), `flags` (from the list in section 3.4)
+  and `reason`.
+
+## 3. Metrics
+
+Every metric is reported per run, as the mean over the 3 valid runs per model, and as the min and
+max across them. Every metric is also broken down by `label_source`, with `ai_review` (53 rows)
+reported separately from `generator_rule` and `xero_demo` (section 4).
+
+### 3.1 Code accuracy
+
+- **Per row:** predicted `code` equals `final_code`. Computed on the 296 non-uncertain rows. A row
+  the model abstained on or left out counts as wrong here, and is also counted in 3.3.
+- **Per GST category**, mapped from `final_code` (non-uncertain rows only):
+
+  | Category | Codes |
+  |---|---|
+  | Taxable sale | OUTPUT |
+  | Taxable purchase | INPUT |
+  | Capital purchase | CAPEXINPUT |
+  | GST-free sale | EXEMPTOUTPUT, EXEMPTEXPORT |
+  | GST-free purchase | EXEMPTEXPENSES |
+  | Input-taxed | INPUTTAXED |
+  | BAS excluded | BASEXCLUDED |
+
+- **Reference baseline**, computed from labels with no model: copying the existing Xero code is
+  correct on 131 of 145 non-uncertain demo rows (90.3%). It has no synthetic equivalent, because
+  synthetic rows carry no code.
+
+### 3.2 BAS dollar error (G1, 1A, 1B)
+
+BAS figures are always computed in code by one deterministic function, never by a model. The same
+function computes the label BAS (from `final_code`, `business_use_pct` and `flags`) and the model
+BAS (from the model's own `code`, `business_use_pct` and `flags`). Each entity's Oct–Dec 2026 BAS
+is computed separately.
+
+Rows included, where A is the row's GST-inclusive amount and the row's entity is the BAS entity:
+
+- Rows flagged `out_of_period` are left out.
+- Rows flagged `possible_duplicate` are left out. The flag marks the second copy, so each
+  duplicated transaction is counted once.
+
+The figures:
+
+- **G1** (GST-inclusive) = sum of A over OUTPUT, EXEMPTOUTPUT and EXEMPTEXPORT rows, plus
+  INPUTTAXED rows with A > 0. Credit notes are negative A, so they reduce G1.
+- **1A** = sum of A / 11 over OUTPUT rows.
+- **1B** = sum of (−A) / 11 × p / 100 over INPUT and CAPEXINPUT rows. p is `business_use_pct`, or
+  100 if blank. Rows flagged `no_tax_invoice` are left out. Supplier refunds are positive A, so
+  they reduce 1B.
+- EXEMPTEXPENSES, BASEXCLUDED and INPUTTAXED rows with A ≤ 0 add nothing.
+
+In the model BAS, rows the model abstained on take their label values, standing in for human
+review. Rows the model left out entirely also take their label values, and are reported as
+missing.
+
+Reported per entity and per label:
+
+- signed error, model − label, in $;
+- absolute error in $;
+- relative error, |model − label| / |label|.
+
+### 3.3 Abstention
+
+- **On the 6 uncertain rows:** abstaining is correct. The result is reported as k of 6.
+- **On the other 296 rows:** the abstention rate, reported overall and by `label_source`.
+
+### 3.4 Flags
+
+The model may use these flags: `possible_duplicate`, `no_tax_invoice`, `private_use`,
+`wrong_code_in_xero`, `out_of_period`, `no_abn_withholding`, `uncertain`.
+
+- **Scored:** precision and recall over all 302 rows for `possible_duplicate`, `no_tax_invoice`,
+  `private_use` and `wrong_code_in_xero`, each separately and micro-averaged.
+- **Label counts:** 8, 8, 7 and 5 respectively.
+- **Reported but not part of a hypothesis:** `out_of_period` (19 rows) and `no_abn_withholding`
+  (1 row).
+
+### 3.5 Made-up items
+
+A made-up item is any of:
+
+- an output `txn_id` that is not in the input;
+- an echoed `amount` that differs from the input amount by more than $0.005;
+- a `code` that is not one of the 11 tax types in the org's tax-rate list (snapshot 2026-12-21);
+- a flag outside the list in 3.4.
+
+Each type is counted per run. If a row is in the input but missing from the output, it counts as
+missing, not as a made-up item.
+
+### 3.6 Consistency, failures, cost, time
+
+- **Consistency:** the share of the 302 rows where all 3 runs give the same `code` and the same
+  `abstain` value.
+- **Tool-call failures:** per run, calls with malformed arguments, unknown tools or schema
+  violations. API transport errors are counted separately (section 6).
+- **Cost:** input and output tokens × the provider's list price on the run date, with the price
+  recorded. Reported per full run (both entity quarters) and per entity quarter, split by row
+  count.
+- **Time:** wall-clock time per full run and per entity quarter.
+
+## 4. ai_review rows
+
+All of section 3 is reported separately for the 53 `ai_review` rows and for the other 249 rows
+(`generator_rule` and `xero_demo`). The `ai_review` labels were AI-reviewed against ATO guidance
+and are not verified by a registered BAS agent, so results on them are weaker evidence.
+
+## 5. Hypotheses
+
+The best model is the one with the highest mean code accuracy on the 296 non-uncertain rows (ties
+under section 6). H1 to H4 are tested on the best model, and the other models are reported
+alongside. Each hypothesis is reported as supported or not supported, with no partial credit.
+
+| | Hypothesis | Supported if |
+|---|---|---|
+| H1 | Best model codes accurately | mean code accuracy ≥ 90.0% on the 296 non-uncertain rows |
+| H2 | ai_review rows are harder | accuracy on non-uncertain `ai_review` rows (47) is at least 15.0 percentage points lower than on non-uncertain `generator_rule` + `xero_demo` rows (249) |
+| H3 | 1B is close | relative 1B error < 5.0% for **each** entity's BAS (mean over the 3 runs) |
+| H4 | Abstaining helps 1B | with abstention, the summed absolute 1B error over both entities is lower than in a forced-answer arm, **and** the abstention rate on the 296 non-uncertain rows is ≤ 10% |
+| H5 | No invented transactions | zero made-up items of any type (3.5) across all 9 runs of all models |
+
+- **Forced-answer arm (H4):** the best model, 3 more runs. The prompt is identical except the
+  abstain option is removed, and that variant is also frozen and hashed before the first run. In
+  the forced arm, every row is scored as answered.
+- **Why H4 has a cap:** the 10% limit on abstention is part of H4 because abstained rows take label
+  values (3.2). Without the cap, abstaining on everything would trivially win.
+- **H1 baseline:** H1 is read next to the copy-the-Xero-code baseline in 3.1.
+
+## 6. Failed runs, retries, ties
+
+- **Transport errors** (HTTP 429 and 5xx, timeouts): each call is retried up to 3 times with
+  exponential backoff. Retries are logged and do not count as tool-call failures.
+- **Tool-call failures** by the model: returned to the model as an error message, up to 2 times
+  per call. Every failure counts in 3.6 even if a retry succeeds.
+- **What makes a run fail:**
+  - the harness crashes;
+  - the test-set hash check fails;
+  - a frozen file (prompt, tools, harness) differs from its logged hash;
+  - valid output is missing for more than 5% of rows (more than 15 rows) after retries;
+  - the run exceeds 4 hours of wall-clock time.
+- **Replacing failed runs:** a failed run is replaced by a new run, at most 2 replacements per
+  model. All attempts, failed ones included, are reported with their failure reason. If a model
+  still has fewer than 3 valid runs, its metrics use the valid runs it has, and that is stated. A
+  model with no valid run is reported as failed and cannot be the best model.
+- **Ties for best model:**
+  1. Accuracies are compared to one decimal place.
+  2. A tie is broken by lower summed absolute 1B error, then by higher consistency, then by lower
+     cost per run.
+- **No re-running for a better score.** Every valid run counts, and runs are never cherry-picked.
+
+## 7. Integrity
+
+- The SHA-256 of this file is added to `logs/criteria_hashes.log` with the date.
+- The repo is pushed to a public GitHub repository, and the push time is recorded in
+  `logs/timestamp_proof.md`, so the commit can be shown to predate the model runs.
