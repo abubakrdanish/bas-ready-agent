@@ -20,9 +20,11 @@ from dotenv import load_dotenv
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "logs" / "model_id_check.json"
 PROMPT = "Reply with OK."
+# PREREGISTRATION Amendment 2
 MODELS = [("anthropic", "claude-opus-5-5", "ANTHROPIC_API_KEY"),
-          ("openai", "gpt-6.3-astra", "OPENAI_API_KEY"),
-          ("google", "gemini-4-carbon", "GEMINI_API_KEY")]
+          ("nvidia", "moonshotai/kimi-k3.1-pro", "NVIDIA_API_KEY"),
+          ("nvidia", "nvidia/nemotron-3-ultra-550b-a55b", "NVIDIA_API_KEY")]
+NVIDIA = "https://integrate.api.nvidia.com/v1"
 
 
 def anthropic(model: str, key: str, temp: bool) -> tuple[httpx.Response, httpx.Response]:
@@ -54,7 +56,26 @@ def google(model: str, key: str, temp: bool) -> tuple[httpx.Response, httpx.Resp
     return meta, httpx.post(f"{base}:generateContent", headers=h, json=body, timeout=120)
 
 
-CALL = {"anthropic": anthropic, "openai": openai, "google": google}
+class _Meta:
+    """Stand-in metadata response: NVIDIA's catalog is checked through the model list."""
+
+    def __init__(self, status_code: int):
+        self.status_code = status_code
+
+
+def nvidia(model: str, key: str, temp: bool):
+    h = {"Authorization": f"Bearer {key}"}
+    lst = httpx.get(f"{NVIDIA}/models", headers=h, timeout=60)
+    listed = lst.status_code == 200 and model in {m["id"] for m in lst.json().get("data", [])}
+    body = {"model": model, "max_tokens": 1024, "stream": False,
+            "messages": [{"role": "user", "content": PROMPT}]}
+    if temp:
+        body["temperature"] = 0
+    return _Meta(200 if listed else 404), httpx.post(f"{NVIDIA}/chat/completions", headers=h,
+                                                     json=body, timeout=300)
+
+
+CALL = {"anthropic": anthropic, "openai": openai, "google": google, "nvidia": nvidia}
 
 
 def usage(d: dict) -> dict:
@@ -64,7 +85,8 @@ def usage(d: dict) -> dict:
         return {"input_tokens": u.get("promptTokenCount", 0),
                 "output_tokens": u.get("candidatesTokenCount", 0) + u.get("thoughtsTokenCount", 0)}
     u = d.get("usage") or {}
-    return {"input_tokens": u.get("input_tokens", 0), "output_tokens": u.get("output_tokens", 0)}
+    return {"input_tokens": u.get("input_tokens", u.get("prompt_tokens", 0)),
+            "output_tokens": u.get("output_tokens", u.get("completion_tokens", 0))}
 
 
 def returned_model(provider: str, d: dict) -> str:
@@ -96,7 +118,7 @@ def main() -> int:
                 entry["result"] = "failed"
                 entry["error"] = gen.text[:300]
         report["models"].append(entry)
-        print(f"{provider:9} {model:18} {entry['result']}"
+        print(f"{provider:9} {model:34} {entry['result']}"
               + (f" (temperature 0 {entry['temperature_0']}, returned "
                  f"{entry.get('model_returned', '?')}, tokens {entry.get('usage')})"
                  if "generate_http" in entry else ""))

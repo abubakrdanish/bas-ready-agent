@@ -58,6 +58,23 @@ class FakeServer:
         return {"model": "gpt-test-returned", "status": "completed", "output": out,
                 "usage": {"input_tokens": 100, "output_tokens": 50}}
 
+    # --- OpenAI-compatible Chat Completions (NVIDIA)
+    def chat(self, b):
+        rows = _rows_from_text(b["messages"][1]["content"])
+        if len(b["messages"]) == 2:
+            msg = {"role": "assistant", "content": None, "reasoning_content": "thinking",
+                   "tool_calls": [{"id": "tc_1", "type": "function", "function": {
+                       "name": "find_possible_duplicates",
+                       "arguments": json_dumps({"txn_id": rows[0]["txn_id"]})}}]}
+        else:
+            msg = {"role": "assistant", "content": "",
+                   "tool_calls": [{"id": "tc_2", "type": "function", "function": {
+                       "name": "submit_results",
+                       "arguments": json_dumps({"results": _answers(rows)})}}]}
+        return {"model": "chat-test-returned",
+                "choices": [{"message": msg, "finish_reason": "tool_calls"}],
+                "usage": {"prompt_tokens": 100, "completion_tokens": 50}}
+
     # --- Google generateContent
     def google(self, b):
         rows = _rows_from_text(b["contents"][0]["parts"][0]["text"])
@@ -82,7 +99,7 @@ def json_dumps(o):
 
 @pytest.fixture
 def keys(monkeypatch):
-    for k in ("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "GEMINI_API_KEY"):
+    for k in ("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "GEMINI_API_KEY", "NVIDIA_API_KEY"):
         monkeypatch.setenv(k, "dummy-offline")
     monkeypatch.setattr(P, "load_dotenv", lambda *a, **k: None)
 
@@ -134,8 +151,24 @@ def test_google_adapter_end_to_end(keys, monkeypatch):
     assert "id" not in fr and "output" in fr["response"]
 
 
+def test_nvidia_chat_adapter_end_to_end(keys, monkeypatch):
+    run, fake = _run(monkeypatch, P.NvidiaProvider, "chat", "moonshotai/kimi-k3.1-pro")
+    _check_run(run)
+    first, second = fake.bodies
+    assert first["temperature"] == 0 and first["model"] == "moonshotai/kimi-k3.1-pro"
+    assert first["messages"][0]["role"] == "system"
+    assert {t["function"]["name"] for t in first["tools"]} == {"find_possible_duplicates",
+                                                               "submit_results"}
+    asst, tool = second["messages"][2], second["messages"][3]
+    assert asst["role"] == "assistant" and asst["tool_calls"][0]["id"] == "tc_1"
+    assert asst["reasoning_content"] == "thinking"
+    assert tool == {"role": "tool", "tool_call_id": "tc_1", "content": tool["content"]}
+    assert '"matches"' in tool["content"]
+
+
 @pytest.mark.parametrize("cls,kind,model", [(P.OpenAIProvider, "openai", "gpt-6.3-astra"),
-                                            (P.GoogleProvider, "google", "gemini-4-carbon")])
+                                            (P.GoogleProvider, "google", "gemini-4-carbon"),
+                                            (P.NvidiaProvider, "chat", "nvidia/nemotron-3-ultra-550b-a55b")])
 def test_temperature_rejected_falls_back_to_api_default(keys, monkeypatch, cls, kind, model):
     run, fake = _run(monkeypatch, cls, kind, model, reject_temperature=True)
     _check_run(run)
@@ -143,6 +176,57 @@ def test_temperature_rejected_falls_back_to_api_default(keys, monkeypatch, cls, 
     assert not fake._has_temp(fake.bodies[-1])
 
 
-def test_make_provider_knows_all_three(keys):
-    for name in ("anthropic", "openai", "google"):
+def test_run_path_is_anthropic_and_nvidia_only(keys):
+    for name in ("anthropic", "nvidia"):
         assert P.make_provider(name, "m").name == name
+    for name in ("openai", "google"):  # code kept, not selectable (Amendment 2)
+        with pytest.raises(ValueError):
+            P.make_provider(name, "m")
+
+
+class RateLimited(FakeServer):
+    """Answers 429 for the first `n` calls, then behaves like the chat server."""
+
+    def __init__(self, n, retry_after=None):
+        super().__init__("chat")
+        self.n, self.retry_after = n, retry_after
+
+    def __call__(self, url, headers=None, json=None, timeout=None):  # noqa: A002
+        if self.n > 0:
+            self.n -= 1
+            h = {"retry-after": self.retry_after} if self.retry_after else {}
+            return httpx.Response(429, headers=h, request=httpx.Request("POST", url))
+        return super().__call__(url, headers, json, timeout)
+
+
+def test_rate_limits_retry_past_three_and_record_every_wait(keys, monkeypatch):
+    slept = []
+    monkeypatch.setattr(P.time, "sleep", slept.append)
+    monkeypatch.setattr(P.httpx, "post", RateLimited(7))
+    run = run_quarter(quarter(), P.NvidiaProvider("moonshotai/kimi-k3.1-pro"))
+    _check_run(run)
+    assert run["failed"] is None and run["transport_retries"] == 0
+    assert [w["seconds"] for w in run["rate_limit_waits"]] == [5, 10, 20, 40, 80, 120, 120]
+    assert slept == [5, 10, 20, 40, 80, 120, 120]
+    assert run["rate_limit_wait_seconds"] == 395
+
+
+def test_rate_limit_honours_retry_after(keys, monkeypatch):
+    monkeypatch.setattr(P.time, "sleep", lambda s: None)
+    monkeypatch.setattr(P.httpx, "post", RateLimited(2, retry_after="7"))
+    run = run_quarter(quarter(), P.NvidiaProvider("moonshotai/kimi-k3.1-pro"))
+    assert [w["seconds"] for w in run["rate_limit_waits"]] == [7.0, 7.0]
+
+
+def test_run_fails_only_when_a_wait_would_pass_four_hours(keys, monkeypatch):
+    clock = [1_000_000.0]  # fake wall clock, moved only by sleep (time.time is shared)
+    monkeypatch.setattr(P.time, "time", lambda: clock[0])
+    monkeypatch.setattr(P.time, "sleep", lambda s: clock.__setitem__(0, clock[0] + s))
+    monkeypatch.setattr(P.httpx, "post", RateLimited(100, retry_after="600"))
+    started = clock[0] - 4 * 3600 + 1000  # 1000 s of the 4 hours left
+    run = run_quarter(quarter(), P.NvidiaProvider("moonshotai/kimi-k3.1-pro"),
+                      run_started_epoch=started)
+    assert run["failed"].startswith("exceeded 4-hour limit")
+    # the first 600 s wait fits; the second would pass the limit: recorded, then the run stops
+    assert len(run["rate_limit_waits"]) == 2
+    assert len(run["missing"]) == 10 and set(run["bas"]["needs_review"]) >= set(run["missing"])

@@ -23,6 +23,7 @@ def health() -> dict:
             os.getenv("XERO_CLIENT_ID") and os.getenv("XERO_CLIENT_SECRET")
         ),
         "anthropic_key_configured": bool(os.getenv("ANTHROPIC_API_KEY")),
+        "nvidia_key_configured": bool(os.getenv("NVIDIA_API_KEY")),
     }
 
 

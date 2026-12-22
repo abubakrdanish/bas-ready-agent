@@ -251,3 +251,103 @@ equals `final_code`: these are the "Xero-correct" rows. On the other 14 it does 
 
 Each row's output also includes `confidence`, a number from 0 to 1. It is reported descriptively
 (calibration plot, and accuracy by confidence band) and is not part of any hypothesis.
+
+## Amendment 2 (pre-run), 2026-12-22
+
+Made before any model has been run on the test set: no test-set row has been sent to any model,
+and no generation call has been made with any model listed here. The text above is unchanged.
+Where this amendment differs from it or from Amendment 1, this amendment applies.
+
+### A2.1 Models
+
+| Provider | Model ID | Served by | Key | Runs |
+|---|---|---|---|---|
+| Anthropic | `claude-opus-5-5` | Anthropic Messages API | `ANTHROPIC_API_KEY` | 3 |
+| Moonshot AI (open weights) | `moonshotai/kimi-k3.1-pro` | NVIDIA API catalog (build.nvidia.com), `https://integrate.api.nvidia.com/v1` | `NVIDIA_API_KEY` | 3 |
+| NVIDIA (open weights) | `nvidia/nemotron-3-ultra-550b-a55b` | NVIDIA API catalog, same endpoint | `NVIDIA_API_KEY` | 3 |
+
+`gpt-6.3-astra` and `gemini-4-carbon` are dropped. Their adapters stay in the code but cannot be
+selected for a run.
+
+**Why.** The comparison is now one closed frontier model against the two strongest open-weight
+models served by NVIDIA's hosted, OpenAI-compatible API, and no longer against other closed
+models.
+
+**How the two open models were chosen.** On 2026-12-22 the NVIDIA catalog (`GET /v1/models`, a
+metadata request with no generation) listed 33 models. Embedding, retrieval, safety-guard, PII,
+translation, video and code-completion models were set aside, which left the general chat
+models. The rules were: (1) tool or function calling must be supported; (2) the strongest
+available, judged by published agentic and tool-use results and by model size and tier; (3)
+two different model families.
+
+- `moonshotai/kimi-k3.1-pro`: the catalog metadata marks `supports_tools: true`. It is the
+  flagship ("Pro") tier of the Kimi family. Its published results on agentic and tool-use
+  benchmarks are at or near the top among open-weight models: for example, Terminal-Bench 4.1
+  59.7% and HLE with tools 70.0%, against 37.0% and 55.3% for GLM-5.3-Flash. Most of these figures
+  are the vendor's own.
+- `nvidia/nemotron-3-ultra-550b-a55b`: NVIDIA's model page lists function calling as supported.
+  The catalog's list entry has no capability fields, so it is silent on this. It is the largest
+  open model in the catalog (a 550B-parameter mixture of experts with 55B active per token) and
+  the top tier of the Nemotron family, which NVIDIA describes as built for agentic reasoning. The
+  same page marks structured output as unsupported. That does not matter here: the agent returns
+  its output through a tool call, and the harness checks it in code (section 3.5).
+- Considered and not chosen:
+  - `z-ai/glm-5.3-flash` and `minimaxai/minimax-m3.1-flash`: "Flash" (smaller) tiers.
+    GLM-5.3-Flash trails Kimi K3.1 Pro on the agentic benchmarks where both are scored. It does
+    score higher on one tax benchmark (Vals AI Tax Agent Bench: 31.6% vs 24.9%; the test setup is
+    not documented as identical). That is recorded here and was outweighed by the size and tier
+    rule.
+  - `qwen/qwen4-35b-a3b`: tool support is listed, but the model is small (about 3B active
+    parameters).
+  - `stepfun-ai/step-5-preview`: a preview, not a stable pinned model.
+  - `thinkingmachines/inkling-2-mini` and `thinkingmachines/inkling-2-small`: small tiers.
+  - `nvidia/nemotron-3.5-super-vl-120b-a12b` and `nvidia/nemotron-3.5-lightning-30b-a3b`:
+    smaller than Nemotron 3 Ultra, and from the same family.
+- This choice rests on published results and model tier. It is not a verified ranking.
+
+### A2.2 Adapter and settings
+
+- **Adapter.** NVIDIA's endpoint follows OpenAI's Chat Completions format, not the Responses API.
+  Both NVIDIA models use one OpenAI-style Chat Completions adapter pointed at NVIDIA's base URL.
+  It gets the same system prompt, the same tool definitions (the same JSON Schema, wrapped in the
+  Chat Completions `function` format), the same rows and the same batch size as Claude. Tool
+  calls, tool results and any reasoning text the endpoint returns are sent back to the model on
+  the next turn.
+- **Output limit.** `max_tokens` is set to 32000 for both NVIDIA models, because the endpoint
+  otherwise applies its own output cap, which may not fit a 20-row submission plus reasoning.
+  Claude stays at 16000. Both values are recorded in every run record.
+- **Other settings.** Temperature 0, or the API default if 0 is refused (section 2). Reasoning or
+  thinking settings stay at the endpoint defaults.
+
+### A2.3 Rate limits (replaces the HTTP 429 part of section 6)
+
+- **429 handling.** On HTTP 429 the harness waits and retries the same call, with no cap on
+  retries. It waits as long as the `Retry-After` header says; with no header it backs off for 5,
+  10, 20, 40, 80, then 120 seconds, staying at 120.
+- **Every wait is recorded** in the run record: time, seconds, how many 429s in a row, and the
+  header value.
+- **Not failures.** Rate-limit retries do not count as tool-call failures or transport errors.
+- **When a rate-limited run fails.** Only when it passes the 4-hour limit of section 6. If a wait
+  would carry the run past 4 hours, the run stops there and is a failed run.
+- **What the 4 hours cover.** A full run covers both entity quarters in one invocation, so the
+  limit applies to the whole run.
+- **Other errors.** 5xx errors and timeouts keep the section 6 rule: up to 3 retries with
+  exponential backoff.
+
+### A2.4 Cost and time (adds to 3.6)
+
+- **Time.** Time is reported as total wall-clock time and as wall-clock time minus recorded
+  rate-limit waits. Rate limits depend on the account, not on the model, so time comparisons
+  between models use the second figure.
+- **Cost.** NVIDIA's hosted catalog endpoint may carry no per-token list price for the account
+  used (trial credits). In that case cost is reported as input and output tokens, plus the price
+  actually charged, which may be $0, and the price basis is stated.
+- **Ties.** In the section 6 tie-break, "lower cost per run" becomes "lower total tokens per run"
+  whenever a model has no per-token price.
+
+### A2.5 Freezing
+
+The NVIDIA adapter, the rate-limit handling and the changed run script are part of the harness.
+Their SHA-256 values are logged in `logs/criteria_hashes.log` after they have run on the 10
+made-up example rows (`data/examples/`) and before any test-set call. The test-set integrity
+check refuses to start until then.

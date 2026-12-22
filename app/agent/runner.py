@@ -16,7 +16,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from app.agent.bas import compute_bas
-from app.agent.providers import Provider
+from app.agent.providers import Provider, RunDeadlineExceeded
 from app.agent.quarter import Quarter
 from app.agent.schema import ROOT, tax_codes
 from app.agent.tools import (MADE_UP_TYPES, find_possible_duplicates, problems_message,
@@ -28,6 +28,7 @@ BATCH_SIZE = 20
 MAX_TOOL_RETRIES = 2
 MAX_NUDGES = 2
 MAX_TURNS = 30
+RUN_LIMIT_S = 4 * 3600  # PREREGISTRATION section 6: a run over 4 hours of wall-clock time fails
 
 
 def render_system_prompt(q: Quarter, allow_abstain: bool) -> str:
@@ -116,15 +117,30 @@ def run_batch(provider: Provider, system: str, tools: list[dict], quarter_rows: 
 
 
 def run_quarter(q: Quarter, provider: Provider, *, allow_abstain: bool = True,
-                batch_size: int = BATCH_SIZE) -> dict:
+                batch_size: int = BATCH_SIZE, run_started_epoch: float | None = None) -> dict:
+    """run_started_epoch: when the whole run began (a full test-set run covers two entity
+    quarters); the 4-hour limit counts from it. Defaults to now."""
     system = render_system_prompt(q, allow_abstain)
     tools = tool_definitions(allow_abstain)
     rows = list(q.rows)
     started = datetime.now(timezone.utc)
+    run_start = run_started_epoch if run_started_epoch is not None else time.time()
+    provider.deadline = run_start + RUN_LIMIT_S
+    waits_before = len(provider.rate_limit_waits)
     t0 = time.monotonic()
-    batches = [run_batch(provider, system, tools, rows, rows[i:i + batch_size], allow_abstain)
-               for i in range(0, len(rows), batch_size)]
+    batches, failed = [], None
+    for i in range(0, len(rows), batch_size):
+        try:
+            batches.append(run_batch(provider, system, tools, rows, rows[i:i + batch_size],
+                                     allow_abstain))
+        except RunDeadlineExceeded as e:
+            failed = f"exceeded 4-hour limit: {e}"
+            break
+        if time.time() > provider.deadline:
+            failed = "exceeded 4-hour limit"
+            break
     seconds = time.monotonic() - t0
+    waits = provider.rate_limit_waits[waits_before:]
 
     results = {}
     for b in batches:
@@ -145,6 +161,11 @@ def run_quarter(q: Quarter, provider: Provider, *, allow_abstain: bool = True,
         "input_tokens": sum(b["input_tokens"] for b in batches),
         "output_tokens": sum(b["output_tokens"] for b in batches),
         "transport_retries": provider.transport_retries,
+        "rate_limit_waits": waits,
+        "rate_limit_wait_seconds": round(sum(w["seconds"] for w in waits), 2),
+        "wall_seconds_excluding_rate_limit_waits": round(
+            seconds - sum(w["seconds"] for w in waits), 2),
+        "failed": failed,
         "tool_failures": sum(b["tool_failures"] for b in batches),
         "made_up_items": dict(Counter(p["type"] for p in problems if p["type"] in MADE_UP_TYPES)),
         "missing": missing,

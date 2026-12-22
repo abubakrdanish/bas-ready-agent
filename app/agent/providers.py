@@ -5,12 +5,18 @@ Neutral message format used by the runner:
   {"role": "assistant", "tool_calls": [ToolCall], "text": str, "raw": provider content}
   {"role": "tool", "results": [{"id": str, "content": str, "is_error": bool}]}
 
-Transport errors (429, 5xx, timeouts, connection errors) are retried up to 3 times with
-exponential backoff (PREREGISTRATION section 6) and counted in `transport_retries`.
+5xx, timeouts and connection errors are retried up to 3 times with exponential backoff
+(PREREGISTRATION section 6) and counted in `transport_retries`. HTTP 429 (rate limit) is retried
+with backoff and no retry cap; every wait is recorded in `rate_limit_waits`, and a wait that would
+pass the run's 4-hour deadline raises RunDeadlineExceeded (Amendment 2).
 Temperature 0 is requested; if the API rejects the temperature setting for a model, the call is
 repeated without it and `temperature_used` records "api_default" (section 2).
 
-All three adapters get the same system prompt and the same tool definitions (tools.json, written in
+Run path (PREREGISTRATION Amendment 2): Anthropic Messages, and NVIDIA's OpenAI-compatible Chat
+Completions endpoint via ChatCompletionsProvider. The OpenAI Responses and Google adapters below
+are kept but are not in PROVIDERS.
+
+Every adapter gets the same system prompt and the same tool definitions (tools.json, written in
 Anthropic's name/description/input_schema form and converted mechanically for the other APIs; the
 JSON Schema itself is passed unchanged). OpenAI uses the Responses API with store=false (reasoning
 items are replayed with their encrypted content); Google uses generateContent with
@@ -21,6 +27,7 @@ from __future__ import annotations
 import json
 import os
 import time
+from datetime import datetime, timezone
 from dataclasses import dataclass, field
 from typing import Callable
 
@@ -31,6 +38,8 @@ from app.agent.schema import ROOT
 
 MAX_TRANSPORT_RETRIES = 3
 TIMEOUT_S = 300
+RATE_LIMIT_BASE_S = 5     # 429 backoff: 5, 10, 20, 40, 80, 120, 120, ... seconds
+RATE_LIMIT_MAX_S = 120
 
 
 @dataclass
@@ -58,30 +67,65 @@ class Provider:
     temperature_used: str = "0"
     transport_retries: int = 0
     settings: dict = field(default_factory=dict)
+    rate_limit_waits: list = field(default_factory=list)
+    deadline: float | None = None  # epoch seconds; set by the runner (4-hour run limit)
 
     def complete(self, system: str, messages: list[dict], tools: list[dict]) -> Response:
         raise NotImplementedError
 
 
+class RunDeadlineExceeded(RuntimeError):
+    """A rate-limit wait would carry the run past its 4-hour limit (Amendment 2, A2.3)."""
+
+
+def _retry_after(r: httpx.Response) -> float | None:
+    v = r.headers.get("retry-after")
+    try:
+        return float(v) if v is not None else None
+    except ValueError:
+        return None
+
+
+def _sleep(p: Provider, seconds: float) -> None:
+    if p.deadline is not None and time.time() + seconds > p.deadline:
+        raise RunDeadlineExceeded(f"waiting {seconds:.0f}s would pass the run's 4-hour limit")
+    time.sleep(seconds)
+
+
 def _post_with_retries(p: Provider, url: str, headers: dict, body: dict) -> httpx.Response:
-    for attempt in range(MAX_TRANSPORT_RETRIES + 1):
+    """429: wait and retry with backoff, with no retry cap; every wait is recorded, and only the
+    run's 4-hour deadline stops it. 5xx and timeouts: up to MAX_TRANSPORT_RETRIES retries."""
+    attempt = 0       # 5xx / transport attempts
+    rate_limited = 0  # consecutive 429s for this call
+    while True:
         try:
             r = httpx.post(url, headers=headers, json=body, timeout=TIMEOUT_S)
         except (httpx.TimeoutException, httpx.TransportError):
             if attempt == MAX_TRANSPORT_RETRIES:
                 raise
             p.transport_retries += 1
-            time.sleep(2 ** (attempt + 1))
+            attempt += 1
+            _sleep(p, 2 ** attempt)
             continue
-        if r.status_code == 429 or r.status_code >= 500:
+        if r.status_code == 429:
+            wait = _retry_after(r)
+            wait = wait if wait is not None else min(RATE_LIMIT_BASE_S * 2 ** rate_limited,
+                                                     RATE_LIMIT_MAX_S)
+            rate_limited += 1
+            p.rate_limit_waits.append({"utc": datetime.now(timezone.utc).isoformat(
+                timespec="seconds"), "seconds": round(wait, 2), "consecutive": rate_limited,
+                "retry_after_header": r.headers.get("retry-after")})
+            _sleep(p, wait)
+            continue
+        if r.status_code >= 500:
             if attempt == MAX_TRANSPORT_RETRIES:
                 r.raise_for_status()
             p.transport_retries += 1
-            wait = r.headers.get("retry-after")
-            time.sleep(float(wait) if wait and wait.replace(".", "").isdigit() else 2 ** (attempt + 1))
+            attempt += 1
+            wait = _retry_after(r)
+            _sleep(p, wait if wait is not None else 2 ** attempt)
             continue
         return r
-    raise RuntimeError("unreachable")
 
 
 def _post_temp_fallback(p: Provider, url: str, headers: dict, body: dict, set_temp, drop_temp
@@ -218,6 +262,82 @@ class OpenAIProvider(Provider):
                             if d.get("incomplete_details") else ""))
 
 
+class ChatCompletionsProvider(Provider):
+    """OpenAI-compatible Chat Completions (POST {base_url}/chat/completions). Used for NVIDIA."""
+
+    def __init__(self, name: str, model: str, base_url: str, key_env: str,
+                 max_tokens: int = 32000):
+        super().__init__(name=name, model=model,
+                         settings={"max_tokens": max_tokens, "temperature": 0,
+                                   "base_url": base_url})
+        self._url = base_url.rstrip("/") + "/chat/completions"
+        self._key = _key(key_env)
+
+    @staticmethod
+    def tools(tools: list[dict]) -> list[dict]:
+        return [{"type": "function", "function": {"name": t["name"],
+                 "description": t["description"], "parameters": t["input_schema"]}}
+                for t in tools]
+
+    @staticmethod
+    def _messages(system: str, messages: list[dict]) -> list[dict]:
+        out: list[dict] = [{"role": "system", "content": system}]
+        for m in messages:
+            if m["role"] == "user":
+                out.append({"role": "user", "content": m["text"]})
+            elif m["role"] == "assistant":
+                raw = m["raw"]
+                msg = {"role": "assistant", "content": raw.get("content") or ""}
+                for k in ("tool_calls", "reasoning_content", "reasoning"):
+                    if raw.get(k):
+                        msg[k] = raw[k]
+                out.append(msg)
+            else:
+                out += [{"role": "tool", "tool_call_id": r["id"],
+                         "content": ("ERROR: " if r["is_error"] else "") + r["content"]}
+                        for r in m["results"]]
+        return out
+
+    def complete(self, system: str, messages: list[dict], tools: list[dict]) -> Response:
+        headers = {"Authorization": f"Bearer {self._key}", "content-type": "application/json",
+                   "accept": "application/json"}
+        body = {"model": self.model, "messages": self._messages(system, messages),
+                "tools": self.tools(tools), "max_tokens": self.settings["max_tokens"],
+                "stream": False}
+        r = _post_temp_fallback(self, self._url, headers, body,
+                                lambda b: b.__setitem__("temperature", 0),
+                                lambda b: b.pop("temperature", None))
+        d = r.json()
+        choice = (d.get("choices") or [{}])[0]
+        msg = choice.get("message") or {}
+        calls = []
+        for i, tc in enumerate(msg.get("tool_calls") or []):
+            fn = tc.get("function") or {}
+            raw_args = fn.get("arguments")
+            if isinstance(raw_args, dict):
+                args = raw_args
+            else:
+                try:
+                    args = json.loads(raw_args or "{}")
+                except json.JSONDecodeError:
+                    args = {"_unparseable_arguments": raw_args}
+            calls.append(ToolCall(tc.get("id") or f"call_{i}", fn.get("name", ""), args))
+        u = d.get("usage") or {}
+        return Response(tool_calls=calls, text=msg.get("content") or "", raw=msg,
+                        input_tokens=u.get("prompt_tokens", 0),
+                        output_tokens=u.get("completion_tokens", 0),
+                        model_returned=d.get("model", ""),
+                        stop_reason=choice.get("finish_reason") or "")
+
+
+NVIDIA_BASE_URL = "https://integrate.api.nvidia.com/v1"
+
+
+class NvidiaProvider(ChatCompletionsProvider):
+    def __init__(self, model: str):
+        super().__init__("nvidia", model, NVIDIA_BASE_URL, "NVIDIA_API_KEY")
+
+
 class GoogleProvider(Provider):
     BASE = "https://generativelanguage.googleapis.com/v1beta/models"
 
@@ -296,8 +416,10 @@ class ScriptedProvider(Provider):
         return self._script(system, messages, tools)
 
 
-PROVIDERS = {"anthropic": AnthropicProvider, "openai": OpenAIProvider,
-             "google": GoogleProvider}
+# Run path (Amendment 2): Anthropic and NVIDIA only. The OpenAI Responses and Google adapters are
+# kept in the code but are not selectable for runs.
+PROVIDERS = {"anthropic": AnthropicProvider, "nvidia": NvidiaProvider}
+NOT_IN_RUN_PATH = {"openai": OpenAIProvider, "google": GoogleProvider}
 
 
 def make_provider(name: str, model: str) -> Provider:
