@@ -32,6 +32,10 @@ RUNS_NEEDED = 3
 MAX_REPLACEMENTS = 2
 MAX_MISSING = 15
 TOTAL_ROWS = 302
+# Billing / quota errors: an attempt failing on one of these is recorded as failed (section 6),
+# and no further attempt is started, so replacements are not used up on an account problem.
+ACCOUNT_ERRORS = ["credit balance is too low", "insufficient credit", "insufficient_quota",
+                  "quota exceeded", "payment required", "http 402"]
 
 
 def slug(s: str) -> str:
@@ -76,13 +80,17 @@ def attempt(model: str, forced: bool, n: int) -> dict:
     for r in records:
         if r.get("failed"):
             reasons.append(f"{r['entity']}: {r['failed']}")
+    account = [m for m in ACCOUNT_ERRORS if m in p.stderr.lower()]
+    if account:
+        reasons.append("account error (no retry can fix it): " + ", ".join(account))
     if secs > 4 * 3600:
         reasons.append(f"wall clock {secs:.0f}s > 4 hours")
     verdict = {"model": model, "arm": "forced" if forced else "main", "attempt": n,
                "started_utc": started.isoformat(timespec="seconds"),
                "wall_seconds": round(secs, 1), "exit_code": p.returncode,
                "records": [f.name for f in new], "missing_rows": missing if records else None,
-               "status": "failed" if reasons else "valid", "failure_reasons": reasons}
+               "status": "failed" if reasons else "valid", "failure_reasons": reasons,
+               "account_error": bool(account)}
     (d / "attempt.json").write_text(json.dumps(verdict, indent=2))
     return verdict
 
@@ -92,19 +100,24 @@ def main() -> int:
     ap.add_argument("--model", required=True)
     ap.add_argument("--forced", action="store_true")
     a = ap.parse_args()
-    valid = 0
-    for n in range(1, RUNS_NEEDED + MAX_REPLACEMENTS + 1):
-        if valid == RUNS_NEEDED:
-            break
+    arm = OUT / slug(a.model) / ("forced" if a.forced else "main")
+    done = [json.loads((d / "attempt.json").read_text())
+            for d in sorted(arm.glob("attempt*"))] if arm.exists() else []
+    valid = sum(v["status"] == "valid" for v in done)
+    n = len(done)
+    while valid < RUNS_NEEDED and n - valid <= MAX_REPLACEMENTS:
+        n += 1
         v = attempt(a.model, a.forced, n)
         print(f"{a.model} {'forced' if a.forced else 'main'} attempt {n}: {v['status']} "
-              f"({v['wall_seconds']}s){' - ' + '; '.join(v['failure_reasons']) if v['failure_reasons'] else ''}",
+              f"({v['wall_seconds']}s)"
+              + (" - " + "; ".join(v["failure_reasons"]) if v["failure_reasons"] else ""),
               flush=True)
         valid += v["status"] == "valid"
-        failed = n - valid
-        if failed > MAX_REPLACEMENTS:
-            print("replacement limit reached", flush=True)
+        if v.get("account_error"):
+            print("account error: stopping without starting another attempt", flush=True)
             break
+    if n - valid > MAX_REPLACEMENTS:
+        print("replacement limit reached", flush=True)
     print(f"{a.model}: {valid} valid run(s)", flush=True)
     return 0 if valid == RUNS_NEEDED else 1
 

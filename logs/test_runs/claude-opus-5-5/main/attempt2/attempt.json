@@ -1,0 +1,15 @@
+{
+  "model": "claude-opus-5-5",
+  "arm": "main",
+  "attempt": 2,
+  "started_utc": "2026-12-22T08:44:58+00:00",
+  "wall_seconds": 432.8,
+  "exit_code": 0,
+  "records": [
+    "20261222T084838Z_claude-opus-5-5_fictional-floors.json",
+    "20261222T085211Z_claude-opus-5-5_demo-company-au.json"
+  ],
+  "missing_rows": 0,
+  "status": "valid",
+  "failure_reasons": []
+}

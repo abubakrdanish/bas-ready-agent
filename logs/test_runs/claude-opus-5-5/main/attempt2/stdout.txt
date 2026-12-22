@@ -1,0 +1,310 @@
+Fictional Floors: 152 rows, anthropic claude-opus-5-5 (returned ['claude-opus-5-5'], temperature api_default), 219.46s (0s rate-limit waits), 119410+26792 tokens
+  tool failures 0, transport retries 0, rate-limit waits 0, made-up items 0, missing 0, abstained 0
+  FF0089   BASEXCLUDED    0.97 -                              Net wages are BAS excluded.
+  FF0024   EXEMPTEXPENSES 0.80 no_tax_invoice                 Supplier isn't GST-registered, so there's no GST in the price and no c
+  FF0113   OUTPUT         0.92 -                              Credit note refunding a taxable flooring sale reduces G1 and 1A.
+  FF0004   OUTPUT         0.93 -                              Taxable flooring repair sale; this is the earlier copy, FF0012 is the 
+  FF0039   BASEXCLUDED    0.97 -                              Superannuation contributions are BAS excluded.
+  FF0001   OUTPUT         0.97 -                              Taxable supply and install of flooring.
+  FF0029   OUTPUT         0.92 -                              Credit note to a customer for a taxable sale reduces G1 and 1A.
+  FF0018   CAPEXINPUT     0.88 -                              Plant and equipment bought from a GST-registered supplier, with a tax 
+  FF0103   BASEXCLUDED    0.88 private_use                    Family movie tickets are private spending, so no GST credit.
+  FF0050   EXEMPTEXPORT   0.88 -                              Goods shipped to an overseas customer in NZ are a GST-free export.
+  FF0005   CAPEXINPUT     0.92 -                              New sanding machine is a capital purchase with GST, and a tax invoice 
+  FF0026   INPUT          0.96 -                              Consumables from a GST-registered supplier, with a tax invoice.
+  FF0077   INPUT          0.96 -                              Timber stock from a GST-registered supplier, with a tax invoice.
+  FF0052   OUTPUT         0.97 -                              Taxable flooring install sale.
+  FF0117   INPUT          0.90 possible_duplicate             Taxable timber purchase, but it looks like a later copy of FF0111 (sam
+  FF0150   BASEXCLUDED    0.97 -                              Net wages are BAS excluded.
+  FF0046   INPUT          0.90 possible_duplicate             Taxable stock purchase, but it looks like a later copy of FF0045 (same
+  FF0070   INPUT          0.90 no_tax_invoice                 Taxable stock purchase over $82.50 with no tax invoice held.
+  FF0062   BASEXCLUDED    0.97 -                              Net wages are BAS excluded.
+  FF0048   OUTPUT         0.97 -                              Taxable flooring install sale.
+  FF0055   INPUTTAXED     0.85 -                              Interest earned is an input-taxed financial supply per the rulebook.
+  FF0139   INPUT          0.95 -                              Business freight from GST-registered supplier with tax invoice.
+  FF0108   INPUTTAXED     0.85 -                              Interest earned is an input-taxed financial supply per the rulebook.
+  FF0008   BASEXCLUDED    0.97 -                              Wages are BAS excluded.
+  FF0042   BASEXCLUDED    0.97 -                              Owner drawings transfer is BAS excluded.
+  FF0119   INPUT          0.95 -                              Australian subscription with GST charged and tax invoice.
+  FF0075   EXEMPTEXPENSES 0.85 -                              Overseas software with no GST charged is a GST-free expense.
+  FF0112   INPUT          0.93 -                              Van repairs from GST-registered supplier with tax invoice.
+  FF0090   BASEXCLUDED    0.97 -                              Superannuation is BAS excluded.
+  FF0013   INPUT          0.80 uncertain                      Tool purchase with tax invoice; check whether the drill is also used p
+  FF0110   OUTPUT         0.90 -                              Customer credit note for a taxable sale reduces G1 and 1A.
+  FF0121   INPUT          0.80 private_use,uncertain          Owner's only phone is mixed use; claim only the estimated business sha
+  FF0100   OUTPUT         0.96 -                              Taxable sale of flooring supply and install.
+  FF0059   INPUT          0.95 -                              Adhesive stock from GST-registered supplier with tax invoice; weekly s
+  FF0027   INPUT          0.90 -                              Under $82.50 so a receipt suffices; GST-registered supplier.
+  FF0115   BASEXCLUDED    0.97 -                              Wages are BAS excluded.
+  FF0129   BASEXCLUDED    0.96 -                              Loan principal repayment is BAS excluded.
+  FF0145   CAPEXINPUT     0.90 -                              Capital equipment purchase with tax invoice from GST-registered suppli
+  FF0114   CAPEXINPUT     0.90 -                              Capital equipment purchase with tax invoice from GST-registered suppli
+  FF0053   INPUT          0.85 -                              Merchant fees from GST-registered provider with tax invoice are taxabl
+  FF0099   EXEMPTOUTPUT   0.85 -                              Export sale of timber to NZ customer is GST-free; rulebook maps GST-fr
+  FF0031   INPUT          0.95 -                              Work van diesel from GST-registered supplier with tax invoice.
+  FF0143   OUTPUT         0.95 -                              Taxable flooring sand and polish service.
+  FF0038   BASEXCLUDED    0.97 -                              Wages are BAS excluded.
+  FF0049   OUTPUT         0.95 -                              Taxable supply of timber boards to a builder.
+  FF0028   CAPEXINPUT     0.85 -                              Business laptop is a capital purchase with tax invoice from GST-regist
+  FF0071   OUTPUT         0.90 -                              Customer credit note for damaged boards reduces taxable sales (G1/1A).
+  FF0087   CAPEXINPUT     0.85 -                              New work van is a capital purchase with tax invoice; trade-in should b
+  FF0051   OUTPUT         0.95 -                              Taxable flooring sand and polish service.
+  FF0016   OUTPUT         0.95 -                              Taxable floating floor install.
+  FF0006   CAPEXINPUT     0.85 -                              Compressor and nail gun kit is plant and equipment with tax invoice.
+  FF0035   INPUT          0.90 -                              Work van diesel with tax invoice; this is the original of a same-day m
+  FF0019   INPUT          0.90 no_tax_invoice                 Trading stock from GST-registered supplier but over $82.50 with no tax
+  FF0047   BASEXCLUDED    0.97 -                              Payment of BAS liability to ATO is BAS excluded.
+  FF0012   OUTPUT         0.85 possible_duplicate             Taxable repair service, but same invoice INV-2110 and amount already r
+  FF0151   BASEXCLUDED    0.97 -                              Superannuation contributions are BAS excluded.
+  FF0131   OUTPUT         0.95 -                              Taxable supply and install of hybrid flooring.
+  FF0106   INPUT          0.85 -                              Merchant terminal fees from GST-registered provider with tax invoice a
+  FF0044   INPUT          0.95 -                              Flooring stock with tax invoice from GST-registered supplier.
+  FF0014   EXEMPTEXPENSES 0.90 -                              Overseas software subscription with no GST charged, so no credit to cl
+  FF0015   INPUT          0.90 no_tax_invoice                 Van tyres are a taxable business expense, but the $460 purchase has on
+  FF0091   BASEXCLUDED    0.98 -                              Owner drawings are a transfer to the owner and stay off the BAS.
+  FF0152   INPUT          0.90 no_tax_invoice                 Taxable consumables from a GST-registered supplier, but over $82.50 wi
+  FF0078   INPUTTAXED     0.75 uncertain                      The rulebook treats bank fees as input-taxed financial supplies with n
+  FF0084   OUTPUT         0.97 -                              Payment from a customer for a domestic floor install is a taxable sale
+  FF0133   BASEXCLUDED    0.98 -                              Wages are BAS excluded.
+  FF0033   EXEMPTEXPENSES 0.80 uncertain                      The subcontractor is not GST-registered so the price has no GST to cla
+  FF0021   EXEMPTOUTPUT   0.80 -                              Goods exported to Fiji are a GST-free sale, which the rulebook codes E
+  FF0060   INPUT          0.95 -                              Australian software subscription with GST charged, under $82.50, so a 
+  FF0032   EXEMPTOUTPUT   0.80 -                              Export shipment to Fiji is a GST-free sale (G1 only).
+  FF0023   BASEXCLUDED    0.97 -                              Loan principal repayments are BAS excluded.
+  FF0073   INPUT          0.95 -                              Adhesive stock from a GST-registered supplier, with a tax invoice held
+  FF0122   OUTPUT         0.85 -                              A customer deposit for a taxable flooring job is a taxable sale once r
+  FF0061   INPUT          0.92 -                              Taxable consumables at the $82.50 threshold, so a receipt is enough an
+  FF0136   BASEXCLUDED    0.98 -                              Transfer between the business's own accounts.
+  FF0094   INPUT          0.75 private_use,uncertain          Home internet is mixed use, so only the business share can be claimed;
+  FF0147   EXEMPTOUTPUT   0.80 -                              Goods exported to New Caledonia are a GST-free sale (G1 only).
+  FF0137   INPUT          0.75 private_use,uncertain          Next month's home internet bill (not a duplicate), mixed use, so only 
+  FF0063   BASEXCLUDED    0.98 -                              Superannuation contributions are BAS excluded.
+  FF0056   BASEXCLUDED    0.98 -                              Transfer between the business's own accounts.
+  FF0054   INPUTTAXED     0.85 -                              Bank account keeping fee is an input-taxed financial supply under the 
+  FF0093   EXEMPTEXPENSES 0.80 no_tax_invoice,uncertain       Supplier not GST-registered so no GST in price; no tax invoice held an
+  FF0007   EXEMPTEXPENSES 0.80 no_tax_invoice,uncertain       Cleaner not GST-registered so no GST credit; no tax invoice and ABN st
+  FF0085   CAPEXINPUT     0.90 -                              New trailer is a capital purchase from a GST-registered supplier with 
+  FF0140   INPUT          0.85 -                              Supplier refund for faulty stock reduces GST credits (1B) on the origi
+  FF0064   INPUT          0.90 -                              Stock purchase with tax invoice; this is the earlier copy of order 469
+  FF0086   INPUT          0.95 -                              Sanding consumables from GST-registered supplier with tax invoice.
+  FF0010   OUTPUT         0.95 -                              Customer payment for flooring install is a taxable sale.
+  FF0020   INPUT          0.95 -                              Timber stock purchase with tax invoice from GST-registered supplier.
+  FF0141   INPUT          0.90 -                              Business freight with tax invoice from GST-registered courier.
+  FF0128   INPUTTAXED     0.85 -                              Loan interest is input-taxed per the rulebook; no GST credit.
+  FF0088   OUTPUT         0.80 uncertain                      Trade-in of business van is a taxable sale; the new van purchase shoul
+  FF0011   INPUT          0.75 private_use,uncertain          Owner's only phone is mixed use; claim only the business share (estima
+  FF0144   OUTPUT         0.95 -                              Customer payment for sand and polish is a taxable sale.
+  FF0058   OUTPUT         0.95 -                              Customer payment for sand and polish is a taxable sale.
+  FF0068   INPUT          0.90 -                              Small consumables purchase under $82.50 from GST-registered supplier; 
+  FF0130   OUTPUT         0.95 -                              Customer payment for floor install is a taxable sale.
+  FF0134   BASEXCLUDED    0.95 -                              Superannuation contributions are BAS excluded.
+  FF0109   EXEMPTEXPENSES 0.75 no_tax_invoice,uncertain       Subcontractor not GST-registered so no GST credit; confirm an ABN was 
+  FF0067   BASEXCLUDED    0.90 private_use                    Weekly groceries are private spending, not a business purchase.
+  FF0124   EXEMPTEXPENSES 0.90 -                              Overseas software subscription with no GST charged, so it is GST-free 
+  FF0105   OUTPUT         0.95 -                              Domestic flooring supply and install is a taxable sale.
+  FF0022   INPUTTAXED     0.85 -                              Loan interest is an input-taxed financial supply, so no GST credit.
+  FF0083   EXEMPTEXPENSES 0.85 no_abn_withholding,no_tax_invoice Subcontractor is not GST-registered and quoted no ABN, so no GST credi
+  FF0098   EXEMPTOUTPUT   0.70 uncertain                      Goods exported to Vanuatu are a GST-free sale (the rulebook maps this 
+  FF0036   EXEMPTEXPENSES 0.85 no_tax_invoice                 Supplier is not GST-registered, so there is no GST in the price and no
+  FF0080   BASEXCLUDED    0.95 -                              Loan principal repayment is BAS excluded.
+  FF0081   OUTPUT         0.95 -                              Sand and polish service to a builder is a taxable sale.
+  FF0148   INPUT          0.85 -                              Merchant terminal fees from a GST-registered provider with a tax invoi
+  FF0123   INPUT          0.85 no_tax_invoice                 Work van fuel is a taxable purchase, but it is over $82.50 with only a
+  FF0120   OUTPUT         0.95 -                              Floor repair and recoat is a taxable sale.
+  FF0135   EXEMPTOUTPUT   0.70 uncertain                      Goods exported to New Caledonia are a GST-free sale (the rulebook maps
+  FF0125   INPUT          0.85 -                              Refund from a GST-registered supplier for returned consumables reduces
+  FF0092   INPUT          0.85 no_tax_invoice                 Abrasives from a GST-registered supplier are a taxable purchase, but i
+  FF0074   INPUT          0.95 -                              Flooring materials from a GST-registered supplier with a tax invoice.
+  FF0009   BASEXCLUDED    0.95 -                              Superannuation contributions are BAS excluded.
+  FF0017   INPUT          0.95 -                              Flooring stock from a GST-registered wholesaler with a tax invoice.
+  FF0149   INPUTTAXED     0.85 -                              Bank account keeping fee is an input-taxed financial supply, so no cre
+  FF0003   OUTPUT         0.80 -                              Customer deposit as part payment for a taxable flooring job is reporte
+  FF0116   BASEXCLUDED    0.95 -                              Superannuation contributions are BAS excluded.
+  FF0101   OUTPUT         0.95 -                              Taxable flooring repair sale.
+  FF0118   EXEMPTEXPENSES 0.80 no_tax_invoice                 Supplier not GST-registered, so no GST in the price and no credit can 
+  FF0066   INPUT          0.95 -                              Stock bought from a GST-registered supplier, with a tax invoice.
+  FF0041   INPUT          0.80 possible_duplicate             Work van fuel; same payee and amount as FF0034 one day earlier, so pos
+  FF0146   OUTPUT         0.90 -                              Customer credit note for an overcharge; it reduces taxable sales and G
+  FF0127   EXEMPTEXPORT   0.85 -                              Goods exported to a customer overseas are a GST-free export sale.
+  FF0097   INPUT          0.95 -                              Work van fuel, with a tax invoice (original of a possible duplicate pa
+  FF0002   INPUT          0.95 -                              Australian software subscription with GST charged.
+  FF0095   OUTPUT         0.95 -                              Taxable flooring repair sale.
+  FF0057   OUTPUT         0.95 -                              Taxable sale of timber to a builder.
+  FF0025   OUTPUT         0.95 -                              Taxable flooring repair sale.
+  FF0069   INPUT          0.75 private_use,uncertain          The owner's only phone is mixed use, so claim only the business share 
+  FF0034   INPUT          0.95 -                              Work van fuel, with a tax invoice (original of a possible duplicate pa
+  FF0082   OUTPUT         0.95 -                              Taxable flooring repair sale.
+  FF0104   INPUT          0.80 possible_duplicate             Work van fuel; same payee and amount as FF0097 three days earlier, so 
+  FF0045   INPUT          0.95 -                              Stock bought from a GST-registered supplier, with a tax invoice.
+  FF0138   OUTPUT         0.95 -                              Taxable floor installation sale.
+  FF0132   OUTPUT         0.95 -                              Taxable sale of timber to a builder.
+  FF0076   INPUT          0.90 no_tax_invoice                 Tool from a GST-registered supplier; over $82.50 with no tax invoice h
+  FF0072   INPUT          0.90 no_tax_invoice                 Courier from a GST-registered supplier; over $82.50 with no tax invoic
+  FF0111   INPUT          0.95 -                              Timber stock from GST-registered supplier with tax invoice; this is th
+  FF0102   INPUT          0.90 -                              Supplier refund for returned stock reduces GST credits (1B) under INPU
+  FF0096   OUTPUT         0.95 -                              Taxable flooring supply and install sale.
+  FF0126   INPUT          0.95 -                              Business consumables from GST-registered supplier with tax invoice.
+  FF0107   INPUTTAXED     0.85 -                              Bank account keeping fees are input-taxed financial supplies, no GST c
+  FF0079   INPUTTAXED     0.90 -                              Loan interest is an input-taxed financial supply, no GST credit.
+  FF0030   OUTPUT         0.85 possible_duplicate             Taxable sale, but same invoice INV-2115, amount and date as FF0025, so
+  FF0037   INPUT          0.85 possible_duplicate             Work van diesel with tax invoice, but same payee, amount and date as F
+  FF0043   OUTPUT         0.95 -                              Taxable sand and polish sale.
+  FF0040   INPUT          0.75 private_use,uncertain          Home internet is mixed use, so claim only the estimated business share
+  FF0142   BASEXCLUDED    0.98 -                              Owner drawings transfer is not reported on the BAS.
+  FF0065   INPUT          0.65 private_use,uncertain          Fuel with tax invoice, but a Sunday ute fill-up may be private; busine
+  BAS: G1 172745.94  1A 9863.71  1B 9329.61  (held back 156.16 on 8 rows; excluded 7 duplicates, 0 out of period; 0 need review)
+  -> logs/runs/20261222T084838Z_claude-opus-5-5_fictional-floors.json
+Demo Company (AU): 150 rows, anthropic claude-opus-5-5 (returned ['claude-opus-5-5'], temperature api_default), 213.18s (0s rate-limit waits), 118032+26192 tokens
+  tool failures 0, transport retries 0, rate-limit waits 0, made-up items 0, missing 0, abstained 5
+  BT-2793c990-1 INPUT          0.85 -                              Business parking includes GST; recurring parking on different dates ra
+  BILL-29b8e09d-1 INPUT          0.80 -                              Commercial premises rent from a property manager is a taxable purchase
+  INV-4edbf6d5-1 OUTPUT         0.90 wrong_code_in_xero             Courier charge on a sales invoice is taxable income, not a purchase co
+  BT-8a211e3a-2 BASEXCLUDED    0.97 -                              Wages are BAS excluded.
+  BILL-e9cb9ecb-1 INPUT          0.90 -                              Electricity bill includes GST.
+  BT-780b26ad-1 INPUT          0.85 -                              Business parking includes GST; recurring parking on different dates ra
+  INV-38a6634d-1 OUTPUT         0.95 -                              Consulting services sold in Australia are taxable sales.
+  BT-c2f75c53-1 INPUT          0.75 out_of_period,wrong_code_in_xero Prepared coffee is taxable, not GST-free, and the date falls before th
+  BILL-b1e53910-1 INPUT          0.75 -                              Corporate subscription priced with GST is a taxable purchase.
+  BT-6f2eb7db-1 BASEXCLUDED    0.97 -                              Wages are BAS excluded.
+  CN-3bffc09b-1 OUTPUT         0.93 -                              Customer credit note reduces taxable sales and GST on sales.
+  BT-06bd517e-2 BASEXCLUDED    0.90 -                              PAYG tax withheld from wages is a payroll item and BAS excluded for GS
+  BT-923876b8-1 INPUT          0.70 uncertain                      Microsoft charges Australian GST on subscriptions, but check the recei
+  INV-76e3f056-1 OUTPUT         0.90 out_of_period                  IT support fee is a taxable sale, but it is dated before the quarter.
+  BT-a3169a26-1 INPUT          0.55 uncertain                      An unspecified corner-store purchase may be GST-free food or private, 
+  BILL-dba2f021-1 INPUT          0.90 -                              Electricity bill includes GST; the amount differs from the prior month
+  INV-aa0173af-1 OUTPUT         0.95 -                              Project management services are taxable sales.
+  BT-af7ba75d-1 INPUT          0.85 -                              Business parking includes GST; recurring parking on different dates ra
+  INV-5aa9451d-2 OUTPUT         0.95 -                              Development services are taxable sales.
+  INV-b75b3928-1 OUTPUT         0.95 -                              Training services are taxable sales.
+  INV-9868b472-1 OUTPUT         0.95 -                              Taxable sale of IT support services to an Australian customer.
+  BT-ba882bb3-1 INPUTTAXED     0.70 out_of_period,wrong_code_in_xero,uncertain Small NAB debit looks like a bank fee, which the rulebook codes input-
+  BT-01843822-1 INPUT          0.85 -                              Business parking under $82.50; looks like regular recurring parking ra
+  BILL-86102312-1 INPUT          0.92 -                              Internet service from a local provider includes GST.
+  BT-61f93c86-1 INPUT          0.85 -                              Business parking under $82.50; looks like regular recurring parking ra
+  BILL-7dae876a-1 BASEXCLUDED    0.80 wrong_code_in_xero             A refundable security bond is not a payment for a supply, so it stays 
+  BT-a7ba6596-2 BASEXCLUDED    0.97 -                              Wages are BAS excluded.
+  BT-5fd888db-1 BASEXCLUDED    0.95 -                              PAYG tax withheld from wages is BAS excluded for GST.
+  BILL-07c863d4-3 INPUT          0.85 out_of_period                  Stationery is a taxable business purchase, but the bill is dated 2025-
+  BT-57dd8e40-1 BASEXCLUDED    0.95 -                              PAYG tax withheld from wages is BAS excluded for GST.
+  BILL-a3bc62ef-1 INPUT          0.88 -                              Service of the company car is a taxable business expense.
+  BILL-935fc854-1 INPUT          0.90 -                              Xero subscription billed with Australian GST.
+  BILL-65dc4bc9-1 INPUT          0.85 -                              Room hire for business use is a taxable purchase.
+  BT-b16ff27f-1 BASEXCLUDED    0.95 -                              PAYG tax withheld from wages is BAS excluded for GST.
+  BT-5978fde7-1 INPUT          0.85 -                              Business parking under $82.50; looks like regular recurring parking ra
+  BILL-c12aff7e-1 CAPEXINPUT     0.80 uncertain                      Laptop for a staff member is a capital purchase with GST; Xero has INP
+  BILL-166f0588-1 INPUT          0.90 -                              Building security share is a taxable business expense.
+  BT-75c8230f-2 BASEXCLUDED    0.97 -                              Wages are BAS excluded.
+  CN-7df8949c-1 INPUT          0.88 -                              Supplier credit note for an item not supplied reduces the GST credit c
+  INV-1d1ba340-1 OUTPUT         0.90 out_of_period                  Taxable support-fee sale, but the invoice is dated 2026-09-20, outside
+  BT-3d6d8e40-1 BASEXCLUDED    0.75 uncertain                      Payroll 'less tax' (PAYG withholding) line for an employee is a wages 
+  BT-4b4db101-1 INPUT          0.70 uncertain                      Small corner-store purchase under $82.50, receipt is enough; items unk
+  BT-6dcdeb51-1 BASEXCLUDED    0.95 -                              Transfer between the business's own accounts is BAS excluded.
+  BT-37c2c015-2 BASEXCLUDED    0.95 -                              Wages are BAS excluded.
+  INV-962ef33f-1 OUTPUT         0.90 out_of_period                  Taxable service sale, but dated 29 Sep 2026, before the quarter.
+  BT-b31c70ed-1 INPUT          0.85 -                              Flowers for reception are a business expense with GST; under $82.50 so
+  INV-4b9afceb-1 OUTPUT         0.95 -                              Taxable sale of development services.
+  INV-3fcb9847-1 OUTPUT         0.95 -                              Taxable sale of support services.
+  BT-06cfdf79-1 INPUT          0.85 -                              Business parking includes GST; under $82.50 so a receipt is enough.
+  BILL-827df103-2 INPUT          0.60 out_of_period,uncertain        Bill dated Nov 2025 is outside the quarter, and it's unclear whether t
+  BT-6950422b-1 INPUTTAXED     0.85 wrong_code_in_xero             Under the rulebook, interest earned is an input-taxed sale, not BAS ex
+  BT-2cb7ab09-1 ABSTAIN        0.50 wrong_code_in_xero             Looks like a loan repayment, so INPUT is wrong, but the split between 
+  INV-4fad1af2-1 OUTPUT         0.90 out_of_period                  Taxable sale of support services, but dated 20 Sep 2026, before the qu
+  BILL-f9c857eb-1 INPUT          0.85 -                              Electricity bill is a taxable business expense.
+  BT-a7ba6596-1 BASEXCLUDED    0.75 uncertain                      Payroll 'less tax' (PAYG withholding) line is a wages item and BAS exc
+  CN-371cd138-1 OUTPUT         0.90 out_of_period                  Credit note reversing a taxable sale reduces G1/1A, but it's dated 29 
+  CN-4f67130a-1 BASEXCLUDED    0.65 uncertain                      Getting a security bond back isn't a payment for a supply, so it's BAS
+  INV-c3380b96-1 OUTPUT         0.95 -                              Taxable sale of support services.
+  BT-dd4515c0-1 INPUT          0.70 uncertain                      Small corner-store purchase under $82.50, receipt is enough; items unk
+  INV-ab63738a-1 OUTPUT         0.95 -                              Taxable sale of support services.
+  BT-b8f55de1-1 INPUT          0.85 -                              Small parking expense from a GST-registered operator. Similar $12 char
+  INV-a9f765e6-1 OUTPUT         0.95 -                              Taxable sale of IT support services.
+  BILL-54585f46-1 INPUT          0.90 -                              Business purchase of advertising design services.
+  BILL-f9a7c608-1 INPUT          0.92 -                              Office cleaning is a taxable business expense.
+  INV-4d392ad7-1 OUTPUT         0.95 -                              Taxable sale of website creation services.
+  BT-6a794e9d-1 INPUT          0.85 -                              Small parking expense. Matching $12 charges on nearby days look like r
+  BT-06a786c2-1 INPUT          0.70 out_of_period,uncertain        Looks like commercial rent (taxable), but it is dated before the quart
+  BT-f00afe16-1 INPUT          0.60 uncertain                      Supermarket 'misc supplies' under $82.50. It may include GST-free food
+  BT-6f2eb7db-2 BASEXCLUDED    0.85 -                              Tax withheld from wages is a payroll item and goes outside GST.
+  BT-7fd77099-1 BASEXCLUDED    0.85 -                              Tax withheld from wages is a payroll item and goes outside GST.
+  INV-f571c38b-1 OUTPUT         0.93 -                              Taxable sale of project management services.
+  BT-f9797db4-1 INPUTTAXED     0.75 wrong_code_in_xero             Under the rulebook, bank fees are input-taxed, not GST-free expenses.
+  INV-a6894ca0-1 OUTPUT         0.95 -                              Taxable sale of website redesign consulting.
+  BILL-766d1289-1 INPUT          0.92 -                              Internet service is a taxable business expense.
+  BILL-b0344791-1 INPUT          0.90 -                              Company car park rental is a taxable business expense.
+  BILL-bfbb7c45-1 INPUT          0.85 -                              Professional association subscription billed with GST.
+  BT-7fd77099-2 BASEXCLUDED    0.95 -                              Wages are BAS excluded.
+  BT-34440b5b-1 BASEXCLUDED    0.85 -                              Transfer between the business's own accounts is BAS excluded.
+  BT-bc248953-1 INPUT          0.85 -                              Supplier refund on a taxable purchase reduces the GST credits (1B).
+  BT-4b98bb06-1 INPUTTAXED     0.75 wrong_code_in_xero             Under the rulebook, bank account fees are input-taxed, not GST-free ex
+  BILL-625ffe1b-1 INPUT          0.90 -                              Document destruction service is a taxable business expense.
+  BILL-6ed1420c-1 INPUT          0.92 -                              Electricity bill is a taxable business expense.
+  BILL-c011f4e5-1 INPUT          0.92 -                              Office cleaning is a taxable business expense; no duplicate found.
+  BT-7c25ec61-1 INPUT          0.90 -                              Fuel for company car is taxable; under $82.50 so a receipt is enough.
+  BT-e84d6506-1 INPUT          0.60 uncertain                      Small corner-store purchase, likely taxable, but the vague description
+  INV-5613938b-1 OUTPUT         0.90 out_of_period                  Taxable IT support sale dated before the quarter (Sept 2026).
+  INV-0e64a623-1 OUTPUT         0.90 -                              Taxable consulting service sale.
+  BT-b16ff27f-2 BASEXCLUDED    0.97 -                              Wages are BAS excluded.
+  BILL-00c9511b-1 INPUT          0.92 -                              Internet service is a taxable business expense.
+  INV-55181e42-1 OUTPUT         0.85 out_of_period                  Taxable project management sale, but dated October 2025, a year before
+  CN-482c018b-1 OUTPUT         0.90 -                              Credit note on a taxable sale reduces G1 and 1A under OUTPUT.
+  INV-e3d96555-1 OUTPUT         0.90 out_of_period                  Taxable training sale dated before the quarter (Sept 2026).
+  BILL-387db692-1 INPUT          0.92 -                              Monthly office cleaning is taxable; the matching Nov bill is a month a
+  BT-868eaff0-1 INPUT          0.85 -                              Parking is a taxable business expense under $82.50.
+  BT-e4834726-2 BASEXCLUDED    0.97 -                              Wages are BAS excluded.
+  INV-9271afac-1 OUTPUT         0.90 -                              Sale of goods is a taxable sale.
+  BILL-4ad1ec01-1 INPUT          0.92 -                              Monthly office cleaning is taxable; no duplicate within 3 days.
+  BT-0c7ef702-1 INPUT          0.88 -                              Office magazine subscription is a taxable business expense.
+  INV-7be9956d-1 OUTPUT         0.92 -                              Taxable project management service sale.
+  BT-8a211e3a-1 ABSTAIN        0.50 uncertain                      Money in from an individual described only as 'less tax'; unclear whet
+  BILL-84f25a8b-1 INPUT          0.92 -                              Office cleaning from a supplier billing via bill is a taxable business
+  BT-d11089b1-1 ABSTAIN        0.50 out_of_period,uncertain        Dated before the quarter, and with no description it is unclear whethe
+  BT-36ba7e67-1 INPUT          0.85 -                              Office supplies under $82.50, so a receipt is enough to claim the GST 
+  INV-66fbe37f-1 OUTPUT         0.95 -                              IT support fee charged to an Australian customer is a taxable sale.
+  BT-28a7472f-1 INPUT          0.88 -                              Business parking under $82.50; regular recurring charge, and the later
+  BT-bc907f33-1 INPUT          0.50 private_use,uncertain          A baby gift for an employee's son could be a creditable staff gift or 
+  BT-9fcc9378-1 BASEXCLUDED    0.80 uncertain                      Wage tax (PAYG withholding) entry is outside GST; check why it shows a
+  BT-91b557e3-1 BASEXCLUDED    0.80 uncertain                      Wage tax (PAYG withholding) entry is outside GST; check why it shows a
+  BT-2f430567-1 INPUT          0.85 -                              Business parking under $82.50; nearby same-amount rows look like a reg
+  BT-4b91e22b-2 BASEXCLUDED    0.95 -                              Wages are BAS excluded.
+  INV-e4a0afbd-1 OUTPUT         0.95 -                              Project management services charged to an Australian customer are a ta
+  BILL-947f3029-1 INPUT          0.92 -                              Office cleaning is a taxable business expense; it is two weeks after t
+  BT-61592c8a-1 INPUT          0.85 -                              Office supplies under $82.50, so a receipt is enough to claim the GST 
+  BT-551143d6-1 BASEXCLUDED    0.80 uncertain                      Wage tax (PAYG withholding) entry is outside GST; check why it shows a
+  CN-43c678ee-1 OUTPUT         0.90 -                              A credit note to a customer for a taxable sale reduces G1 and 1A under
+  BT-0619f8e7-1 INPUT          0.85 -                              Commercial office rent from an agency is a taxable purchase.
+  INV-f020625c-1 OUTPUT         0.95 -                              IT support fee charged to an Australian customer is a taxable sale.
+  BILL-69fc971e-1 INPUT          0.90 -                              Photocopier repair and parts are a taxable business expense.
+  BT-4b91e22b-1 BASEXCLUDED    0.80 uncertain                      Wage tax (PAYG withholding) entry is outside GST; check why it shows a
+  BT-e5109837-1 INPUTTAXED     0.80 wrong_code_in_xero             The rulebook treats bank account fees as input-taxed, not GST-free, so
+  BT-5fd888db-2 BASEXCLUDED    0.97 -                              Wages are BAS excluded.
+  INV-552b51cb-1 OUTPUT         0.93 -                              Domestic sale of goods is a taxable sale.
+  BILL-ed0f2587-1 CAPEXINPUT     0.75 uncertain                      Office furniture is a capital purchase with GST; Xero has it as INPUT,
+  BT-740f1f3c-1 INPUT          0.88 -                              Small business branding expense with GST, under $82.50 so a receipt is
+  INV-4edbf6d5-2 OUTPUT         0.93 -                              Domestic sale of goods is a taxable sale.
+  INV-8694c9c5-1 OUTPUT         0.93 -                              Domestic sale is a taxable sale.
+  BILL-827df103-1 INPUT          0.85 out_of_period                  Training is a taxable business purchase, but the bill is dated 2025-11
+  INV-64cd559e-1 OUTPUT         0.94 -                              Monthly IT support fee is a taxable sale; no duplicate was found withi
+  BILL-673dd7cc-1 CAPEXINPUT     0.65 uncertain                      Laptop for employee Oliver is a business capital asset with GST; confi
+  BILL-de5d9c29-1 INPUT          0.90 -                              Phone call charges are a taxable business expense.
+  BILL-07c863d4-1 INPUT          0.85 out_of_period                  Training is a taxable purchase, but the bill is dated 2025-09-19, outs
+  INV-bcd8a71f-1 OUTPUT         0.94 -                              Monthly IT support fee is a taxable sale.
+  INV-33e4123e-1 OUTPUT         0.90 out_of_period                  Taxable IT support sale, but it is dated 2026-09-20, before this quart
+  BILL-07c863d4-2 INPUT          0.80 out_of_period                  Taxable service purchase, but the bill is dated 2025-09-19, outside th
+  BT-ca9d847e-1 ABSTAIN        0.50 uncertain                      Money in from an individual marked 'less tax' looks payroll-related, b
+  BILL-7dae876a-2 EXEMPTEXPENSES 0.50 uncertain                      Hire for a client function is likely entertainment, where GST credits 
+  CN-50e98404-1 OUTPUT         0.90 -                              Credit note on a taxable sale reduces G1 and 1A.
+  BT-4fcc9450-1 INPUT          0.88 -                              Fuel for the company car is a taxable business purchase under $82.50.
+  BT-69ecb36c-1 INPUT          0.80 -                              Parking is a taxable business expense under $82.50.
+  BT-37c2c015-1 ABSTAIN        0.50 uncertain                      Money in from an individual marked 'less tax' looks payroll-related, b
+  INV-aca4990e-1 OUTPUT         0.95 -                              Domestic sale of development services is a taxable sale.
+  BILL-8b0ccb6a-1 INPUT          0.90 -                              Office cleaning is a taxable business expense.
+  CN-b356e488-1 OUTPUT         0.90 -                              Credit note to a customer for an overcharge reduces taxable sales and 
+  BT-204335fd-1 INPUT          0.90 -                              Commercial office rent is a taxable purchase.
+  INV-5aadcd34-1 OUTPUT         0.95 -                              Training services sold in Australia are a taxable sale.
+  INV-e3d96555-3 OUTPUT         0.90 out_of_period                  Taxable training sale, but dated 26 Sep 2026, which is before this BAS
+  INV-86d6e00f-1 OUTPUT         0.95 -                              Project management services are a taxable sale.
+  BT-e14c9afc-1 INPUT          0.85 -                              Small office supplies purchase is taxable and under $82.50, so a recei
+  BILL-88e77f0f-1 INPUT          0.75 -                              Business books are taxable purchases in Australia; no code was set in 
+  BT-551143d6-2 BASEXCLUDED    0.97 -                              Wages are BAS excluded.
+  BAS: G1 43461.25  1A 3942.20  1B 2177.85  (held back 0.00 on 0 rows; excluded 0 duplicates, 19 out of period; 4 need review)
+  -> logs/runs/20261222T085211Z_claude-opus-5-5_demo-company-au.json

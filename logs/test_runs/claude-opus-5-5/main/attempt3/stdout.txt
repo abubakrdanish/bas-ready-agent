@@ -1,0 +1,156 @@
+Fictional Floors: 152 rows, anthropic claude-opus-5-5 (returned ['claude-opus-5-5'], temperature api_default), 214.84s (0s rate-limit waits), 118026+26761 tokens
+  tool failures 0, transport retries 0, rate-limit waits 0, made-up items 0, missing 0, abstained 0
+  FF0089   BASEXCLUDED    0.97 -                              Net wages are BAS excluded.
+  FF0024   EXEMPTEXPENSES 0.80 no_tax_invoice                 Supplier isn't GST-registered, so there's no GST in the price and no c
+  FF0113   OUTPUT         0.92 -                              Credit note refund on a taxable flooring sale; reduces G1 and 1A.
+  FF0004   OUTPUT         0.90 uncertain                      Taxable repair sale; this is the earlier copy, and the later copy FF00
+  FF0039   BASEXCLUDED    0.97 -                              Superannuation contributions are BAS excluded.
+  FF0001   OUTPUT         0.96 -                              Taxable sale: supply and install of flooring.
+  FF0029   OUTPUT         0.92 -                              Credit note refund on a taxable sale; reduces G1 and 1A.
+  FF0018   CAPEXINPUT     0.88 -                              Capital equipment bought from a GST-registered supplier, with a tax in
+  FF0103   BASEXCLUDED    0.90 private_use                    Family movie tickets are private spending, so no GST credit.
+  FF0050   EXEMPTEXPORT   0.85 -                              Goods shipped to an NZ customer are a GST-free export.
+  FF0005   CAPEXINPUT     0.92 -                              New sanding machine is a capital purchase with a tax invoice held.
+  FF0026   INPUT          0.95 -                              Business consumables from a GST-registered supplier, with a tax invoic
+  FF0077   INPUT          0.95 -                              Timber stock bought with a tax invoice.
+  FF0052   OUTPUT         0.96 -                              Taxable flooring install sale.
+  FF0117   INPUT          0.85 possible_duplicate             Taxable stock purchase, but it repeats FF0111 (same order 4554 and amo
+  FF0150   BASEXCLUDED    0.97 -                              Net wages are BAS excluded.
+  FF0046   INPUT          0.85 possible_duplicate             Taxable stock purchase, but it repeats FF0045 (same order 4861, amount
+  FF0070   INPUT          0.85 no_tax_invoice                 Taxable stock purchase over $82.50 with no tax invoice; credit held ba
+  FF0062   BASEXCLUDED    0.97 -                              Net wages are BAS excluded.
+  FF0048   OUTPUT         0.96 -                              Taxable flooring install sale.
+  FF0055   INPUTTAXED     0.85 -                              Interest earned is an input-taxed sale under the rulebook.
+  FF0139   INPUT          0.95 -                              Courier delivery from a GST-registered supplier, tax invoice held.
+  FF0108   INPUTTAXED     0.85 -                              Interest earned is an input-taxed sale under the rulebook.
+  FF0008   BASEXCLUDED    0.97 -                              Wages are BAS excluded.
+  FF0042   BASEXCLUDED    0.97 -                              Owner drawings transfer is BAS excluded.
+  FF0119   INPUT          0.95 -                              Australian software subscription with GST charged and tax invoice held
+  FF0075   EXEMPTEXPENSES 0.85 -                              Overseas software subscription with no GST charged is a GST-free expen
+  FF0112   INPUT          0.95 -                              Van repairs from a GST-registered supplier, tax invoice held.
+  FF0090   BASEXCLUDED    0.97 -                              Superannuation is BAS excluded.
+  FF0013   INPUT          0.85 -                              Tool purchase from a GST-registered supplier with tax invoice; no priv
+  FF0110   OUTPUT         0.90 -                              Customer credit note for damaged floor reduces taxable sales (G1/1A).
+  FF0121   INPUT          0.80 private_use                    Owner's only phone is mixed use; claim only the business share.
+  FF0100   OUTPUT         0.97 -                              Flooring supply and install is a taxable sale.
+  FF0059   INPUT          0.95 -                              Adhesive stock from a GST-registered supplier; weekly standing order, 
+  FF0027   INPUT          0.90 -                              Consumables under $82.50, so a receipt is enough without a tax invoice
+  FF0115   BASEXCLUDED    0.97 -                              Wages are BAS excluded.
+  FF0129   BASEXCLUDED    0.95 -                              Loan principal repayment is BAS excluded.
+  FF0145   CAPEXINPUT     0.90 -                              Floor edger sander is a capital purchase with GST and tax invoice.
+  FF0114   CAPEXINPUT     0.90 -                              Rotary floor buffer is a capital purchase with GST and tax invoice.
+  FF0053   INPUT          0.85 -                              Merchant terminal fees from a GST-registered provider with tax invoice
+  FF0099   EXEMPTOUTPUT   0.80 -                              Export sale of goods to NZ is GST-free; the rulebook maps GST-free sal
+  FF0031   INPUT          0.95 -                              Diesel for the work van from a GST-registered supplier, with a tax inv
+  FF0143   OUTPUT         0.95 -                              Taxable flooring service sale.
+  FF0038   BASEXCLUDED    0.97 -                              Wages are BAS excluded.
+  FF0049   OUTPUT         0.95 -                              Taxable supply of timber to a builder.
+  FF0028   CAPEXINPUT     0.85 -                              Laptop bought as business equipment (a capital purchase), with a tax i
+  FF0071   OUTPUT         0.90 -                              Credit note to a customer for damaged boards; it reduces G1 and 1A.
+  FF0087   CAPEXINPUT     0.85 uncertain                      New work van at the gross price is a capital purchase; check the trade
+  FF0051   OUTPUT         0.95 -                              Taxable flooring service sale.
+  FF0016   OUTPUT         0.95 -                              Taxable flooring install sale.
+  FF0006   CAPEXINPUT     0.85 -                              Plant and equipment bought from a GST-registered supplier, with a tax 
+  FF0035   INPUT          0.90 -                              Diesel for the work van with a tax invoice; this is the original, and 
+  FF0019   INPUT          0.90 no_tax_invoice                 Stock from a GST-registered supplier, over $82.50 with no tax invoice 
+  FF0047   BASEXCLUDED    0.97 -                              Paying a BAS liability to the ATO is BAS excluded.
+  FF0012   OUTPUT         0.85 possible_duplicate             Taxable sale, but INV-2110 was already received in FF0004 on 2026-10-0
+  FF0151   BASEXCLUDED    0.97 -                              Super contributions are BAS excluded.
+  FF0131   OUTPUT         0.95 -                              Taxable supply and install sale.
+  FF0106   INPUT          0.85 -                              Merchant fees from a GST-registered provider, with a tax invoice, are 
+  FF0044   INPUT          0.95 -                              Flooring stock from a GST-registered supplier, with a tax invoice.
+  FF0014   EXEMPTEXPENSES 0.90 -                              Overseas software subscription with no GST charged.
+  FF0015   INPUT          0.90 no_tax_invoice                 Van tyres are a taxable business expense, but over $82.50 with only a 
+  FF0091   BASEXCLUDED    0.98 -                              Owner drawings are BAS excluded.
+  FF0152   INPUT          0.90 no_tax_invoice                 Taxable tools from a GST-registered supplier, but over $82.50 with no 
+  FF0078   INPUTTAXED     0.80 -                              A bank's international transaction fee is a financial supply, so it is
+  FF0084   OUTPUT         0.97 -                              Local flooring supply and install is a taxable sale.
+  FF0133   BASEXCLUDED    0.98 -                              Wages are BAS excluded.
+  FF0033   EXEMPTEXPENSES 0.80 uncertain                      The subcontractor is not GST-registered, so there is no GST to claim; 
+  FF0021   EXEMPTEXPORT   0.88 -                              Goods shipped to Fiji are a GST-free export (G1 only).
+  FF0060   INPUT          0.95 -                              Australian software subscription with GST charged, under $82.50.
+  FF0032   EXEMPTEXPORT   0.88 -                              Timber shipped to Fiji is a GST-free export.
+  FF0023   BASEXCLUDED    0.97 -                              Loan principal repayment is BAS excluded.
+  FF0073   INPUT          0.95 -                              Adhesive stock from a GST-registered supplier, with a tax invoice.
+  FF0122   OUTPUT         0.85 -                              Customer deposit for a taxable flooring job is taxable income.
+  FF0061   INPUT          0.92 -                              A taxable consumable at exactly $82.50, so a receipt is enough.
+  FF0136   BASEXCLUDED    0.98 -                              Transfer between own accounts is BAS excluded.
+  FF0094   INPUT          0.75 private_use,uncertain          Home internet is mixed-use, so claim only the business share; 50% is a
+  FF0147   EXEMPTEXPORT   0.88 -                              Goods shipped to New Caledonia are a GST-free export.
+  FF0137   INPUT          0.75 private_use,uncertain          Monthly home internet bill (not a duplicate) for mixed use; claim the 
+  FF0063   BASEXCLUDED    0.98 -                              Superannuation is BAS excluded.
+  FF0056   BASEXCLUDED    0.98 -                              Transfer between own accounts is BAS excluded.
+  FF0054   INPUTTAXED     0.85 -                              The rulebook treats bank account fees as input-taxed, so no GST credit
+  FF0093   EXEMPTEXPENSES 0.85 no_tax_invoice                 The supplier isn't GST-registered, so there is no GST in the price and
+  FF0007   EXEMPTEXPENSES 0.85 no_tax_invoice                 The cleaner isn't GST-registered, so there is no GST to claim; there i
+  FF0085   CAPEXINPUT     0.90 -                              New trailer bought as business equipment from a GST-registered supplie
+  FF0140   INPUT          0.85 -                              Supplier credit for faulty stock, which reduces GST credits on purchas
+  FF0064   INPUT          0.90 -                              Flooring stock bought with a tax invoice; this is the original, and FF
+  FF0086   INPUT          0.95 -                              Business consumables from a GST-registered supplier, with a tax invoic
+  FF0010   OUTPUT         0.95 -                              Payment for a flooring install, which is a taxable sale.
+  FF0020   INPUT          0.95 -                              Timber stock bought with a tax invoice from a GST-registered supplier.
+  FF0141   INPUT          0.90 -                              Business freight from a GST-registered supplier, with a tax invoice.
+  FF0128   INPUTTAXED     0.85 -                              Loan interest is input-taxed under the rulebook, so no GST credit.
+  FF0088   OUTPUT         0.85 -                              A trade-in of a business van is a taxable sale of the old asset.
+  FF0011   INPUT          0.75 private_use,uncertain          This is the owner's only phone, so use is mixed; claim only the busine
+  FF0144   OUTPUT         0.95 -                              Payment for floor sanding and polishing, which is a taxable sale.
+  FF0058   OUTPUT         0.95 -                              Payment for floor sanding and polishing, which is a taxable sale.
+  FF0068   INPUT          0.90 -                              Small business purchase under $82.50, so a receipt is enough without a
+  FF0130   OUTPUT         0.95 -                              Payment for a flooring install, which is a taxable sale.
+  FF0134   BASEXCLUDED    0.95 -                              Superannuation contributions are BAS excluded.
+  FF0109   EXEMPTEXPENSES 0.80 no_tax_invoice,uncertain       Subcontractor isn't GST-registered, so no credit; check whether they q
+  FF0067   BASEXCLUDED    0.85 private_use                    Weekly groceries are private spending, so they're BAS excluded with no
+  FF0124   EXEMPTEXPENSES 0.85 -                              Overseas software subscription with no GST charged is a GST-free expen
+  FF0105   OUTPUT         0.95 -                              Customer payment for a flooring install is a taxable sale.
+  FF0022   INPUTTAXED     0.85 -                              Loan interest is an input-taxed financial supply, so there is no GST c
+  FF0083   EXEMPTEXPENSES 0.75 no_abn_withholding,no_tax_invoice,uncertain Subcontractor is not GST-registered and quoted no ABN, so there is no 
+  FF0098   EXEMPTOUTPUT   0.75 uncertain                      Goods shipped overseas are a GST-free export sale; the rulebook maps t
+  FF0036   EXEMPTEXPENSES 0.80 no_tax_invoice                 Supplier is not GST-registered, so there is no GST in the price and no
+  FF0080   BASEXCLUDED    0.95 -                              Loan principal repayment is BAS excluded.
+  FF0081   OUTPUT         0.95 -                              Sand and polish service for a builder is a taxable sale.
+  FF0148   INPUT          0.85 -                              Card terminal merchant fees from a GST-registered provider with a tax 
+  FF0123   INPUT          0.85 no_tax_invoice                 Work van fuel is a taxable purchase, but it is over $82.50 with only a
+  FF0120   OUTPUT         0.95 -                              Floor repair and recoat for a customer is a taxable sale.
+  FF0135   EXEMPTOUTPUT   0.75 uncertain                      Goods shipped to New Caledonia are a GST-free export sale; the ruleboo
+  FF0125   INPUT          0.85 -                              Refund from a GST-registered supplier for returned discs reduces GST c
+  FF0092   INPUT          0.85 no_tax_invoice                 Abrasives from a GST-registered supplier are a taxable purchase, but t
+  FF0074   INPUT          0.95 -                              Flooring primer from a GST-registered supplier with a tax invoice is a
+  FF0009   BASEXCLUDED    0.95 -                              Superannuation contributions are BAS excluded.
+  FF0017   INPUT          0.95 -                              Flooring stock from a GST-registered wholesaler with a tax invoice is 
+  FF0149   INPUTTAXED     0.85 -                              Bank account keeping fees are input-taxed financial supplies with no G
+  FF0003   OUTPUT         0.80 -                              A customer deposit that part-pays a flooring job is counted as a taxab
+  FF0116   BASEXCLUDED    0.95 -                              Superannuation contributions are BAS excluded.
+  FF0101   OUTPUT         0.95 -                              Customer payment for floor repair and recoat, a taxable sale.
+  FF0118   EXEMPTEXPENSES 0.85 no_tax_invoice                 Supplier is not GST-registered, so there is no GST in the price and no
+  FF0066   INPUT          0.95 -                              Flooring stock from a GST-registered supplier, with a tax invoice held
+  FF0041   INPUT          0.80 possible_duplicate             Work van diesel with a tax invoice; same payee and amount as FF0034 on
+  FF0146   OUTPUT         0.90 -                              Credit note to a customer for an overcharge, which reduces taxable sal
+  FF0127   EXEMPTEXPORT   0.75 -                              Goods exported to Fiji are a GST-free export sale (G1 only).
+  FF0097   INPUT          0.90 -                              Work van diesel from a GST-registered supplier, with a tax invoice; ea
+  FF0002   INPUT          0.95 -                              Australian software subscription with GST charged.
+  FF0095   OUTPUT         0.95 -                              Customer payment for floor repair and recoat, a taxable sale.
+  FF0057   OUTPUT         0.95 -                              Supply of timber boards to a builder, a taxable sale.
+  FF0025   OUTPUT         0.95 -                              Customer payment for floor repair and recoat, a taxable sale.
+  FF0069   INPUT          0.80 private_use,uncertain          Owner's only phone is mixed use, so claim only the business share; the
+  FF0034   INPUT          0.90 -                              Work van diesel from a GST-registered supplier, with a tax invoice; ea
+  FF0082   OUTPUT         0.95 -                              Customer payment for floor repair and recoat, a taxable sale.
+  FF0104   INPUT          0.80 possible_duplicate             Work van diesel; same payee and amount as FF0097 three days earlier.
+  FF0045   INPUT          0.95 -                              Flooring stock from a GST-registered supplier, with a tax invoice held
+  FF0138   OUTPUT         0.95 -                              Flooring supply and install, a taxable sale.
+  FF0132   OUTPUT         0.95 -                              Supply of timber boards to a builder, a taxable sale.
+  FF0076   INPUT          0.90 no_tax_invoice                 Business tool from a GST-registered supplier, but it is over $82.50 an
+  FF0072   INPUT          0.90 no_tax_invoice                 Courier from a GST-registered supplier, but it is over $82.50 and no t
+  FF0111   INPUT          0.93 -                              Timber stock from GST-registered supplier with tax invoice; this is th
+  FF0102   INPUT          0.90 -                              Supplier refund for returned stock; INPUT on a positive amount reduces
+  FF0096   OUTPUT         0.95 -                              Taxable flooring supply and install sale.
+  FF0126   INPUT          0.95 -                              Business consumables from GST-registered supplier with tax invoice.
+  FF0107   INPUTTAXED     0.85 -                              Bank account fee is an input-taxed financial supply under the rulebook
+  FF0079   INPUTTAXED     0.88 -                              Loan interest is input-taxed; no GST credit.
+  FF0030   OUTPUT         0.85 possible_duplicate             Taxable sale, but it looks like a second copy of FF0025 (same invoice 
+  FF0037   INPUT          0.85 possible_duplicate             Work van diesel with tax invoice, but it looks like a second copy of F
+  FF0043   OUTPUT         0.95 -                              Taxable sand and polish sale.
+  FF0040   INPUT          0.75 private_use,uncertain          Home internet is mixed use, so only the business share is claimable; 5
+  FF0142   BASEXCLUDED    0.97 -                              Owner drawings transfer is not reported on the BAS.
+  FF0065   INPUT          0.65 private_use,uncertain          Fuel bought on a Sunday may be private; confirm business use of the ut
+  BAS: G1 172745.94  1A 9863.71  1B 9328.80  (held back 156.16 on 8 rows; excluded 7 duplicates, 0 out of period; 0 need review)
+  -> logs/runs/20261222T085546Z_claude-opus-5-5_fictional-floors.json

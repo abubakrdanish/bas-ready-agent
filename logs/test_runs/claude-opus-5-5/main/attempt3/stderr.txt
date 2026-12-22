@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "/Users/abubakar/Code/bas-ready-agent/scripts/run_agent.py", line 105, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/Users/abubakar/Code/bas-ready-agent/scripts/run_agent.py", line 66, in main
+    run = run_quarter(q, provider, allow_abstain=not a.forced, batch_size=a.batch_size,
+                      run_started_epoch=run_started)
+  File "/Users/abubakar/Code/bas-ready-agent/app/agent/runner.py", line 134, in run_quarter
+    batches.append(run_batch(provider, system, tools, rows, rows[i:i + batch_size],
+                   ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                             allow_abstain))
+                             ^^^^^^^^^^^^^^
+  File "/Users/abubakar/Code/bas-ready-agent/app/agent/runner.py", line 62, in run_batch
+    resp = provider.complete(system, messages, tools)
+  File "/Users/abubakar/Code/bas-ready-agent/app/agent/providers.py", line 182, in complete
+    r = _post_temp_fallback(self, self.URL, headers, body,
+                            lambda b: b.__setitem__("temperature", 0),
+                            lambda b: b.pop("temperature", None))
+  File "/Users/abubakar/Code/bas-ready-agent/app/agent/providers.py", line 143, in _post_temp_fallback
+    raise RuntimeError(f"{p.name} HTTP {r.status_code}: {r.text[:500]}")
+RuntimeError: anthropic HTTP 400: {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011CiGV4sbUHA89HykagyzFA"}

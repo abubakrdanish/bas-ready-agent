@@ -1,0 +1,15 @@
+{
+  "model": "claude-opus-5-5",
+  "arm": "main",
+  "attempt": 4,
+  "started_utc": "2026-12-22T08:55:46+00:00",
+  "wall_seconds": 0.6,
+  "exit_code": 1,
+  "records": [],
+  "missing_rows": null,
+  "status": "failed",
+  "failure_reasons": [
+    "run_agent exit code 1",
+    "run records for [], expected ['Fictional Floors', 'Demo Company (AU)']"
+  ]
+}
