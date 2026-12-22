@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import os
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -103,7 +104,15 @@ def main() -> int:
         if not key:
             entry["result"] = f"skipped: {env} not set"
         else:
-            meta, gen = CALL[provider](model, key, temp=True)
+            t0 = time.time()
+            try:
+                meta, gen = CALL[provider](model, key, temp=True)
+            except httpx.HTTPError as e:  # e.g. no response within the timeout
+                entry["result"] = "failed"
+                entry["error"] = f"{type(e).__name__} after {time.time() - t0:.0f}s"
+                report["models"].append(entry)
+                print(f"{provider:9} {model:34} failed ({entry['error']})")
+                continue
             entry["metadata_http"] = meta.status_code
             entry["temperature_0"] = "accepted"
             if gen.status_code == 400 and "temperature" in gen.text.lower():
@@ -113,6 +122,7 @@ def main() -> int:
             if gen.status_code == 200:
                 entry["model_returned"] = returned_model(provider, gen.json())
                 entry["usage"] = usage(gen.json())
+                entry["seconds"] = round(time.time() - t0, 1)
                 entry["result"] = "resolves"
             else:
                 entry["result"] = "failed"
