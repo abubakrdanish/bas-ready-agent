@@ -1,0 +1,20 @@
+{
+  "model": "z-ai/glm-5.3-flash",
+  "arm": "forced",
+  "attempt": 1,
+  "started_utc": "2026-12-23T00:33:49+00:00",
+  "wall_seconds": 684.4,
+  "exit_code": 1,
+  "records": [
+    "20261223T064027Z_z-ai-glm-5-3-flash_fictional-floors_forced.json"
+  ],
+  "missing_rows": 72,
+  "status": "failed",
+  "failure_reasons": [
+    "run_agent exit code 1",
+    "run records for ['Fictional Floors'], expected ['Fictional Floors', 'Demo Company (AU)']",
+    "Fictional Floors: exceeded 4-hour limit: waiting 2s would pass the run's 4-hour limit"
+  ],
+  "account_error": false,
+  "deviation": null
+}

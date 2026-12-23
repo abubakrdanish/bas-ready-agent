@@ -56,3 +56,12 @@ Not a deviation: the preregistered replacement rule handled it. Recorded here be
 - The Mac woke at 21:40 UTC. The run's 4-hour limit is measured in wall-clock time from run start, so the next backoff wait failed with "exceeded 4-hour limit". Attempt 3 was recorded as failed, with its Fictional Floors partial output saved.
 - Attempt 4 (the first preregistered replacement) started at 21:40 UTC. It was also interrupted by sleep, but it finished valid. Its recorded `wall_seconds` count awake time only.
 - Nemotron's preregistered set is attempts 1, 2 and 4. Nothing was changed in the code, prompt or rules.
+
+## Note N2 (2026-12-23): GLM forced attempts 1–2 failed on machine sleep and network loss
+
+Not a deviation: the preregistered replacement rule handled it.
+
+- Forced attempt 1 started 2026-12-23 00:33:49 UTC. The Mac slept while the run was in progress, and the run failed at 06:40 UTC with "exceeded 4-hour limit". It had about 684 s of awake time, and only its Fictional Floors partial output was saved.
+- Forced attempt 2 started at 06:40 UTC. The Mac was going in and out of sleep then (`pmset -g log`). After about 317 s of awake time the TLS handshake to NVIDIA timed out (`httpx.ConnectTimeout`), the transport retries ran out, and run_agent exited with no records. stderr.txt is saved.
+- Forced attempts 3, 4 and 5 (08:12–10:14 UTC, Mac on AC power with the lid open) were all valid. These three are the forced arm.
+- Nothing was changed in the code, prompt or rules.

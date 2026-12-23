@@ -1,0 +1,17 @@
+{
+  "model": "z-ai/glm-5.3-flash",
+  "arm": "forced",
+  "attempt": 3,
+  "started_utc": "2026-12-23T08:12:09+00:00",
+  "wall_seconds": 2968.2,
+  "exit_code": 0,
+  "records": [
+    "20261223T083946Z_z-ai-glm-5-3-flash_fictional-floors_forced.json",
+    "20261223T090137Z_z-ai-glm-5-3-flash_demo-company-au_forced.json"
+  ],
+  "missing_rows": 0,
+  "status": "valid",
+  "failure_reasons": [],
+  "account_error": false,
+  "deviation": null
+}

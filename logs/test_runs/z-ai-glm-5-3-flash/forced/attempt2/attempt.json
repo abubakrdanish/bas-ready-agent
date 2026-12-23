@@ -1,0 +1,17 @@
+{
+  "model": "z-ai/glm-5.3-flash",
+  "arm": "forced",
+  "attempt": 2,
+  "started_utc": "2026-12-23T06:40:27+00:00",
+  "wall_seconds": 316.8,
+  "exit_code": 1,
+  "records": [],
+  "missing_rows": null,
+  "status": "failed",
+  "failure_reasons": [
+    "run_agent exit code 1",
+    "run records for [], expected ['Fictional Floors', 'Demo Company (AU)']"
+  ],
+  "account_error": false,
+  "deviation": null
+}

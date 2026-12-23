@@ -1,0 +1,95 @@
+Traceback (most recent call last):
+  File "/Users/abubakar/Code/bas-ready-agent/.venv/lib/python3.14/site-packages/httpx/_transports/default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "/Users/abubakar/Code/bas-ready-agent/.venv/lib/python3.14/site-packages/httpx/_transports/default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+  File "/Users/abubakar/Code/bas-ready-agent/.venv/lib/python3.14/site-packages/httpcore/_sync/connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "/Users/abubakar/Code/bas-ready-agent/.venv/lib/python3.14/site-packages/httpcore/_sync/connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+        pool_request.request
+    )
+  File "/Users/abubakar/Code/bas-ready-agent/.venv/lib/python3.14/site-packages/httpcore/_sync/connection.py", line 101, in handle_request
+    raise exc
+  File "/Users/abubakar/Code/bas-ready-agent/.venv/lib/python3.14/site-packages/httpcore/_sync/connection.py", line 78, in handle_request
+    stream = self._connect(request)
+  File "/Users/abubakar/Code/bas-ready-agent/.venv/lib/python3.14/site-packages/httpcore/_sync/connection.py", line 156, in _connect
+    stream = stream.start_tls(**kwargs)
+  File "/Users/abubakar/Code/bas-ready-agent/.venv/lib/python3.14/site-packages/httpcore/_backends/sync.py", line 154, in start_tls
+    with map_exceptions(exc_map):
+         ~~~~~~~~~~~~~~^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/abubakar/Code/bas-ready-agent/.venv/lib/python3.14/site-packages/httpcore/_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectTimeout: _ssl.c:1064: The handshake operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/abubakar/Code/bas-ready-agent/scripts/run_agent.py", line 105, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/Users/abubakar/Code/bas-ready-agent/scripts/run_agent.py", line 66, in main
+    run = run_quarter(q, provider, allow_abstain=not a.forced, batch_size=a.batch_size,
+                      run_started_epoch=run_started)
+  File "/Users/abubakar/Code/bas-ready-agent/app/agent/runner.py", line 134, in run_quarter
+    batches.append(run_batch(provider, system, tools, rows, rows[i:i + batch_size],
+                   ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                             allow_abstain))
+                             ^^^^^^^^^^^^^^
+  File "/Users/abubakar/Code/bas-ready-agent/app/agent/runner.py", line 62, in run_batch
+    resp = provider.complete(system, messages, tools)
+  File "/Users/abubakar/Code/bas-ready-agent/app/agent/providers.py", line 307, in complete
+    r = _post_temp_fallback(self, self._url, headers, body,
+                            lambda b: b.__setitem__("temperature", 0),
+                            lambda b: b.pop("temperature", None))
+  File "/Users/abubakar/Code/bas-ready-agent/app/agent/providers.py", line 136, in _post_temp_fallback
+    r = _post_with_retries(p, url, headers, body)
+  File "/Users/abubakar/Code/bas-ready-agent/app/agent/providers.py", line 102, in _post_with_retries
+    r = httpx.post(url, headers=headers, json=body, timeout=TIMEOUT_S)
+  File "/Users/abubakar/Code/bas-ready-agent/.venv/lib/python3.14/site-packages/httpx/_api.py", line 304, in post
+    return request(
+        "POST",
+    ...<13 lines>...
+        trust_env=trust_env,
+    )
+  File "/Users/abubakar/Code/bas-ready-agent/.venv/lib/python3.14/site-packages/httpx/_api.py", line 109, in request
+    return client.request(
+           ~~~~~~~~~~~~~~^
+        method=method,
+        ^^^^^^^^^^^^^^
+    ...<8 lines>...
+        follow_redirects=follow_redirects,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/abubakar/Code/bas-ready-agent/.venv/lib/python3.14/site-packages/httpx/_client.py", line 825, in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/abubakar/Code/bas-ready-agent/.venv/lib/python3.14/site-packages/httpx/_client.py", line 914, in send
+    response = self._send_handling_auth(
+        request,
+    ...<2 lines>...
+        history=[],
+    )
+  File "/Users/abubakar/Code/bas-ready-agent/.venv/lib/python3.14/site-packages/httpx/_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+        request,
+        follow_redirects=follow_redirects,
+        history=history,
+    )
+  File "/Users/abubakar/Code/bas-ready-agent/.venv/lib/python3.14/site-packages/httpx/_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+  File "/Users/abubakar/Code/bas-ready-agent/.venv/lib/python3.14/site-packages/httpx/_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+  File "/Users/abubakar/Code/bas-ready-agent/.venv/lib/python3.14/site-packages/httpx/_transports/default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+         ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/abubakar/Code/bas-ready-agent/.venv/lib/python3.14/site-packages/httpx/_transports/default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectTimeout: _ssl.c:1064: The handshake operation timed out
