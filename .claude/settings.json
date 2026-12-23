@@ -7,5 +7,9 @@
       "mcp__xero__approve-*",
       "mcp__xero__revert-*"
     ]
+  },
+  "includeCoAuthoredBy": false,
+  "attribution": {
+    "commit": ""
   }
 }

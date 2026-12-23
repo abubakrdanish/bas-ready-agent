@@ -1,0 +1,32 @@
+old_commit,new_commit,author_date,subject
+1048f7c3386c87d149a2830b5eb71a16bacce412,f407e7b0763a8ae932ed408b4ad199cea9e17e79,2026-12-22T16:37:49+11:00,Preregistration Amendment 2 (pre-run): Claude + two NVIDIA-hosted open models
+18dd2218953b4585f266e019bf332ae23770d5f5,7ce6289f861bdf9c36e1b8c2284ab4930a3b2b44,2026-12-21T23:51:05+11:00,Complete GST-code tally and add demo data snapshot script
+1a479d6d7b4d98f6eb64b69ef2f60916fa20c98c,d1206319d3efcc47fb51c5c34e87d6da59b4b8e3,2026-12-22T17:05:36+11:00,"Model-ID check (Amendment 2 models) and example runs: Claude, Nemotron Ultra"
+1f351b352ec514ceb73a512772e272954cf147e9,b2c3b267aa7991b3bb55e8e718a9cfb9b8e09704,2026-12-22T20:41:23+11:00,Deviation D1: one extra Claude main attempt to replace runs lost to a billing error
+26938a05eba533f762067366824e2c90795db65e,adc90d7b373fa0924f7a30ecacf44ba542b384e8,2026-12-23T11:25:57+11:00,"Nemotron main runs: 3 valid (attempt 3 failed on machine sleep, replaced by attempt 4)"
+36629c462d31923c8cf48ebc85b8b48663f979b8,357292e05ce35720cec9cfe90418badae2a0d5cc,2026-12-22T19:32:19+11:00,Preregistration Amendment 3 (pre-run): GLM-5.3-Flash replaces Kimi K3.1 Pro
+408549a9b126f3cb69ee095041deeeb290739f79,206da524a627821b97b674d7d44a10d4060a3acd,2026-12-22T11:58:50+11:00,"Week 2: GST coding agent (prompt, tools, harness, BAS in code)"
+427e968016832a1e0d34fe9f1e19984022a67421,ccaa1864baf1ebca5ecff5ce31a9f6e4517fb0d6,2026-12-22T11:24:14+11:00,Add reviewed labels (302 rows) with label_source
+438d136c7ba52114d754374bdec03acba25b8412,0d32da20a4602051d9cc2824ea331bf0275aa111,2026-12-22T11:53:37+11:00,Preregistration Amendment 1 (pre-run): H1b and confidence field
+49e8ec0c8835e3d97a4e45790a5572afa45b5a3b,410effc1f23623a73863bef76aaf62c3ece3080d,2026-12-21T23:59:58+11:00,Day 4: synthetic Fictional Floors ledger with separate intended GST codes
+52648816246b44bf8e785e211551b35f195a936f,7065dfee63b99ecece49916eb44e053e2e8fc710,2026-12-22T19:56:24+11:00,"Claude main runs (2 valid, 3 failed: Anthropic credit exhausted); orchestrator stops on account errors"
+531d33d150e2fa49aa2b549e23f54def35cb292e,2b625f412ca2449903b449e5194cd8b47f98f481,2026-12-22T11:35:52+11:00,Log SHA-256 of PREREGISTRATION.md
+56cab29a2ba75f461c0a68fac1780b102d0a2a8a,ace9d3257aaaf27fcd3f53dc967fa3ce93e1351b,2026-12-22T17:05:36+11:00,"Log SHA-256 of frozen harness v2 (Amendment 2), before any test-set run"
+586392668bcf730cb49f206b7f447007d778d0e1,2c3da85b171777c8fa7c81bae5408840735c0eec,2026-12-22T11:35:52+11:00,"Preregistration: test set, models, metrics, hypotheses (before any model run)"
+6316ffd725700a8d776d37deb69d8961bf318407,592a3fb0cef68158d188e28285eb3e475153324b,2026-12-23T21:14:42+11:00,"GLM forced arm (3 valid of 5 attempts), final scoring and report"
+65f23debe86488445f8611d09ab285eafd9d9229,921628c9f99251be4981d4b78fe1e2825ae919fd,2026-12-22T11:34:57+11:00,Fix labels before preregistration
+828ed92b6f584a733edbaccd3cf0a15899322b6a,d7300d078c7a6bf37c69e17e037a015daa903a5b,2026-12-21T23:56:27+11:00,Snapshot credit notes and manual journals (GET only)
+88f8f7440a96c3d799e2298a1b73c3151188ecea,d769a028cb8d760e821f182dd8f2b20d7e8784d7,2026-12-21T23:48:49+11:00,"Day 1: FastAPI skeleton, Xero PKCE login, read-only MCP demo-data check"
+8945a91808c5ed35a0ec1ee35bd29ddfce02a4aa,cff6ddc2b965cb6408a8b982778edbba85bcbd46,2026-12-22T11:53:37+11:00,Log SHA-256 of PREREGISTRATION.md after Amendment 1
+8d992d3337cd7a5c4c445b98b770187c30b47df3,fd65fa6ce894ab6b5653a013496fe1bb4a84e362,2026-12-22T16:37:49+11:00,Log SHA-256 of PREREGISTRATION.md after Amendment 2
+a3a83fa7b6cb40e2659a87aa932c0047a215e6c7,d8bf455dbafc5997eaf78b1e0634f4f1a848a588,2026-12-22T19:32:19+11:00,Log SHA-256 of PREREGISTRATION.md after Amendment 3
+b1ae9c7b27e2794a69793b6ee1c8badbc3f03b5f,c268bc809077683872e5daea030ab0d4831254e0,2026-12-23T11:33:33+11:00,Claude D1 extra main attempt (attempt 6): valid
+b49eae3fcef51c932032afd9e19009c8d9ec6839,8311d3fe05d723bef590244e5e989fe046c399cc,2026-12-22T11:36:20+11:00,Record preregistration push timestamp
+bcbd776f69ddc9ae029d7a982d85dc2abb8d9fc2,c8ef2798eb1261d22335daa32a2999d1e9e3195b,2026-12-22T13:54:59+11:00,"Add OpenAI and Google adapters (same prompt and tools), offline adapter tests"
+c60b97e79abf09659dc6e49b9b57331b9e8ec96b,4c5b2101c8a57437ae80921a1ccf71b70858d662,2026-12-22T19:37:26+11:00,"Test-set orchestrator and scorer, committed before the first test-set run"
+cb0f9db581fa56a3836269ff28a4340d1b56a576,d84a033a68afec6c4cc45bc65692a64e84ba506c,2026-12-22T20:42:49+11:00,Deviations: run order and forced arm on the best model only (picked from preregistered analysis)
+cc45930888eeaa38b0e03d9fc7bbee1a74bca7c9,6e68f2b4a1eab5aa2a32d134d2883e4072e8ed33,2026-12-22T11:00:53+11:00,"Day 5 prep: label set, label checker, export code and review flags"
+ccda87878307d5e1319150545a845391965c0499,716d015ea877c6b4112466bc8652717ddaefe968,2026-12-22T22:11:29+11:00,GLM-5.3-Flash main runs: 3 valid attempts
+d53b2cc9c179714583580928b41cb00f916b3faf,1f0165e1ccbba86a76e8909d3f1e2bbbea2de2b9,2026-12-22T10:59:51+11:00,Add GST rules draft (docs/gst-rules.md)
+fd44996c31987962bff8cc1b19131956304166db,4a64110d3f3d79a7c38c75b7be87e27b911d728d,2026-12-22T11:58:50+11:00,"Log SHA-256 of frozen prompt, tools and harness (before any test-set run)"
+ff021e242084fd29e064b20b798309140766d743,c5a2578bbc920bd98db6647c9d8fe3c7e327a59c,2026-12-22T19:32:19+11:00,"Log SHA-256 of frozen harness v3 (Amendment 3), before any test-set run"

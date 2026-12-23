@@ -1,0 +1,377 @@
+commit 88f8f7440a96c3d799e2298a1b73c3151188ecea
+author abubakrdanish <abubakrdanish1@gmail.com>
+author_date 2026-12-21T23:48:49+11:00
+committer_date 2026-12-21T23:48:49+11:00
+message:
+Day 1: FastAPI skeleton, Xero PKCE login, read-only MCP demo-data check
+
+- FastAPI app with /health (reports only whether credentials are set)
+- PKCE login with localhost callback, gitignored token file, auto-refresh
+- Launcher passing the access token to Xero's official MCP server as bearer token
+- Claude Code config denying the server's write tools
+- Read-only summary of Demo Company (AU) in docs/demo-data-check.md
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+----
+commit 18dd2218953b4585f266e019bf332ae23770d5f5
+author abubakrdanish <abubakrdanish1@gmail.com>
+author_date 2026-12-21T23:51:05+11:00
+committer_date 2026-12-21T23:51:05+11:00
+message:
+Complete GST-code tally and add demo data snapshot script
+
+- Fetch the 18 numberless invoices/bills by InvoiceID (read-only GET) so all
+  92 are in the GST-code tally; split counts into sales and bill lines
+- app/xero_api.py: GET-only Xero API client pinned to Demo Company (AU)
+- scripts/snapshot_demo.py: saves bank transactions, invoices, bills and tax
+  rates with line items to data/demo_snapshot/<date>/ (gitignored)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+----
+commit 828ed92b6f584a733edbaccd3cf0a15899322b6a
+author abubakrdanish <abubakrdanish1@gmail.com>
+author_date 2026-12-21T23:56:27+11:00
+committer_date 2026-12-21T23:56:27+11:00
+message:
+Snapshot credit notes and manual journals (GET only)
+
+- snapshot_demo.py: add credit_notes.json and manual_journals.json; manual
+  journals are skipped and recorded in the manifest if the token lacks the scope
+- xero_auth.py: request accounting.manualjournals.read (read-only) at login
+- demo_data_check.py: report credit notes and journals from the latest snapshot
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+----
+commit 49e8ec0c8835e3d97a4e45790a5572afa45b5a3b
+author abubakrdanish <abubakrdanish1@gmail.com>
+author_date 2026-12-21T23:59:58+11:00
+committer_date 2026-12-21T23:59:58+11:00
+message:
+Day 4: synthetic Fictional Floors ledger with separate intended GST codes
+
+- scripts/make_synthetic_ledger.py: 152 fictional transactions for Oct-Dec 2026,
+  fixed seed, covering GST-free sales, capital purchases, input-taxed items,
+  BAS excluded, partly private, no tax invoice over $82.50, non-GST-registered
+  suppliers, duplicates and refunds, plus normal taxable sales and purchases
+- data/synthetic/ledger.csv and intended_codes.csv (draft labels, kept separate)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+----
+commit d53b2cc9c179714583580928b41cb00f916b3faf
+author abubakrdanish <abubakrdanish1@gmail.com>
+author_date 2026-12-22T10:59:51+11:00
+committer_date 2026-12-22T10:59:51+11:00
+message:
+Add GST rules draft (docs/gst-rules.md)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+----
+commit cc45930888eeaa38b0e03d9fc7bbee1a74bca7c9
+author abubakrdanish <abubakrdanish1@gmail.com>
+author_date 2026-12-22T11:00:53+11:00
+committer_date 2026-12-22T11:00:53+11:00
+message:
+Day 5 prep: label set, label checker, export code and review flags
+
+- Synthetic export sales now EXEMPTEXPORT; intended_codes.csv gains review_flag
+  (no_tax_invoice_credit_held_back x8: GST excluded from 1B; no_abn_withholding_check x1)
+- scripts/make_label_set.py: data/labels/to_label.csv, 152 synthetic rows plus 150
+  demo snapshot lines stratified by source and tax code, fixed-seed shuffle
+- scripts/check_labels.py: final_code must be in the org's tax-rate list
+  (archived codes warn), business_use_pct 0-100, blanks reported
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+----
+commit 427e968016832a1e0d34fe9f1e19984022a67421
+author abubakrdanish <abubakrdanish1@gmail.com>
+author_date 2026-12-22T11:24:14+11:00
+committer_date 2026-12-22T11:24:14+11:00
+message:
+Add reviewed labels (302 rows) with label_source
+
+- data/labels/to_label.csv: reviewed labels; label_source is generator_rule (124),
+  xero_demo (125) or ai_review (53). check_labels.py --strict passes.
+- check_labels.py: validate and count label_source
+- make_label_set.py: refuse to overwrite a labelled file
+- README: hard cases were AI-reviewed, not verified by a registered BAS agent
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+----
+commit 65f23debe86488445f8611d09ab285eafd9d9229
+author abubakrdanish <abubakrdanish1@gmail.com>
+author_date 2026-12-22T11:34:57+11:00
+committer_date 2026-12-22T11:34:57+11:00
+message:
+Fix labels before preregistration
+
+- FF0070, FF0076: add no_tax_invoice (ledger has_tax_invoice=false, over $82.50);
+  these were missed, so 8 rows (not 6) now have GST held back from 1B
+- 13 demo rows dated Sep 2026: add out_of_period (BAS quarter is Oct-Dec 2026)
+
+Only flags and reason change; final_code is unchanged on every row.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+----
+commit 586392668bcf730cb49f206b7f447007d778d0e1
+author abubakrdanish <abubakrdanish1@gmail.com>
+author_date 2026-12-22T11:35:52+11:00
+committer_date 2026-12-22T11:35:52+11:00
+message:
+Preregistration: test set, models, metrics, hypotheses (before any model run)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+----
+commit 531d33d150e2fa49aa2b549e23f54def35cb292e
+author abubakrdanish <abubakrdanish1@gmail.com>
+author_date 2026-12-22T11:35:52+11:00
+committer_date 2026-12-22T11:35:52+11:00
+message:
+Log SHA-256 of PREREGISTRATION.md
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+----
+commit b49eae3fcef51c932032afd9e19009c8d9ec6839
+author abubakrdanish <abubakrdanish1@gmail.com>
+author_date 2026-12-22T11:36:20+11:00
+committer_date 2026-12-22T11:36:20+11:00
+message:
+Record preregistration push timestamp
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+----
+commit 438d136c7ba52114d754374bdec03acba25b8412
+author abubakrdanish <abubakrdanish1@gmail.com>
+author_date 2026-12-22T11:53:37+11:00
+committer_date 2026-12-22T11:53:37+11:00
+message:
+Preregistration Amendment 1 (pre-run): H1b and confidence field
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+----
+commit 8945a91808c5ed35a0ec1ee35bd29ddfce02a4aa
+author abubakrdanish <abubakrdanish1@gmail.com>
+author_date 2026-12-22T11:53:37+11:00
+committer_date 2026-12-22T11:53:37+11:00
+message:
+Log SHA-256 of PREREGISTRATION.md after Amendment 1
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+----
+commit 408549a9b126f3cb69ee095041deeeb290739f79
+author abubakrdanish <abubakrdanish1@gmail.com>
+author_date 2026-12-22T11:58:50+11:00
+committer_date 2026-12-22T11:58:50+11:00
+message:
+Week 2: GST coding agent (prompt, tools, harness, BAS in code)
+
+- app/agent: reads a quarter from frozen files; per row a code, confidence, reason
+  and flags, or abstain; G1/1A/1B computed in code with business use, no-tax-invoice
+  holdback, duplicates once and out-of-period excluded
+- Anthropic adapter (raw HTTPS, temperature 0, retries per preregistration);
+  scripted offline stand-in for tests
+- Forced-answer prompt and tools for the H4 arm
+- Test-set guard: refuses unless every frozen file matches its logged hash
+- POST /agent/review (data/examples only), 10 made-up example rows, offline tests
+- scripts/check_model_ids.py (not run: no API keys configured)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+----
+commit fd44996c31987962bff8cc1b19131956304166db
+author abubakrdanish <abubakrdanish1@gmail.com>
+author_date 2026-12-22T11:58:50+11:00
+committer_date 2026-12-22T11:58:50+11:00
+message:
+Log SHA-256 of frozen prompt, tools and harness (before any test-set run)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+----
+commit bcbd776f69ddc9ae029d7a982d85dc2abb8d9fc2
+author abubakrdanish <abubakrdanish1@gmail.com>
+author_date 2026-12-22T13:54:59+11:00
+committer_date 2026-12-22T13:54:59+11:00
+message:
+Add OpenAI and Google adapters (same prompt and tools), offline adapter tests
+
+Hashes not re-logged yet: the adapters have not made a real call (no API keys in .env),
+so the test-set integrity check fails until they run on the examples and are logged.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+----
+commit 1048f7c3386c87d149a2830b5eb71a16bacce412
+author abubakrdanish <abubakrdanish1@gmail.com>
+author_date 2026-12-22T16:37:49+11:00
+committer_date 2026-12-22T16:37:49+11:00
+message:
+Preregistration Amendment 2 (pre-run): Claude + two NVIDIA-hosted open models
+
+Models: claude-opus-5-5, moonshotai/kimi-k3.1-pro, nvidia/nemotron-3-ultra-550b-a55b
+(gpt-6.3-astra and gemini-4-carbon dropped). NVIDIA via an OpenAI-compatible Chat
+Completions adapter. HTTP 429: uncapped retries with backoff, every wait recorded; a
+rate-limited run fails only past the 4-hour limit. No test-set run has happened.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+----
+commit 8d992d3337cd7a5c4c445b98b770187c30b47df3
+author abubakrdanish <abubakrdanish1@gmail.com>
+author_date 2026-12-22T16:37:49+11:00
+committer_date 2026-12-22T16:37:49+11:00
+message:
+Log SHA-256 of PREREGISTRATION.md after Amendment 2
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+----
+commit 1a479d6d7b4d98f6eb64b69ef2f60916fa20c98c
+author abubakrdanish <abubakrdanish1@gmail.com>
+author_date 2026-12-22T17:05:36+11:00
+committer_date 2026-12-22T17:05:36+11:00
+message:
+Model-ID check (Amendment 2 models) and example runs: Claude, Nemotron Ultra
+
+claude-opus-5-5 resolves (temperature 0 rejected, API default used); nemotron-3-ultra
+resolves (temperature 0 accepted); kimi-k3.1-pro gave no response within 240-300 s on 5
+attempts. Example runs on data/examples only (10 made-up rows, not the test set).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+----
+commit 56cab29a2ba75f461c0a68fac1780b102d0a2a8a
+author abubakrdanish <abubakrdanish1@gmail.com>
+author_date 2026-12-22T17:05:36+11:00
+committer_date 2026-12-22T17:05:36+11:00
+message:
+Log SHA-256 of frozen harness v2 (Amendment 2), before any test-set run
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+----
+commit 36629c462d31923c8cf48ebc85b8b48663f979b8
+author abubakrdanish <abubakrdanish1@gmail.com>
+author_date 2026-12-22T19:32:19+11:00
+committer_date 2026-12-22T19:32:19+11:00
+message:
+Preregistration Amendment 3 (pre-run): GLM-5.3-Flash replaces Kimi K3.1 Pro
+
+Kimi gave no response in 5 attempts over ~30 min while other models on the same key
+answered. z-ai/glm-5.3-flash passed the model-ID check (temperature 0 accepted, tool-call
+probe passed) and scored 10/10 on the example rows. No test-set run has happened.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+----
+commit a3a83fa7b6cb40e2659a87aa932c0047a215e6c7
+author abubakrdanish <abubakrdanish1@gmail.com>
+author_date 2026-12-22T19:32:19+11:00
+committer_date 2026-12-22T19:32:19+11:00
+message:
+Log SHA-256 of PREREGISTRATION.md after Amendment 3
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+----
+commit ff021e242084fd29e064b20b798309140766d743
+author abubakrdanish <abubakrdanish1@gmail.com>
+author_date 2026-12-22T19:32:19+11:00
+committer_date 2026-12-22T19:32:19+11:00
+message:
+Log SHA-256 of frozen harness v3 (Amendment 3), before any test-set run
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+----
+commit c60b97e79abf09659dc6e49b9b57331b9e8ec96b
+author abubakrdanish <abubakrdanish1@gmail.com>
+author_date 2026-12-22T19:37:26+11:00
+committer_date 2026-12-22T19:37:26+11:00
+message:
+Test-set orchestrator and scorer, committed before the first test-set run
+
+run_test_set.py: 3 valid runs per model (both entities per run), up to 2 replacements,
+every attempt's stdout/stderr/run records kept. score_test_set.py: metrics and H1, H1b,
+H2-H5 per PREREGISTRATION sections 3-6 and Amendments 1-3; offline tests on fabricated
+runs built from the labels.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+----
+commit 52648816246b44bf8e785e211551b35f195a936f
+author abubakrdanish <abubakrdanish1@gmail.com>
+author_date 2026-12-22T19:56:24+11:00
+committer_date 2026-12-22T19:56:24+11:00
+message:
+Claude main runs (2 valid, 3 failed: Anthropic credit exhausted); orchestrator stops on account errors
+
+Attempts 3-5 failed with 'credit balance is too low'. Attempts 4 and 5 used both
+replacements on the same account error; the orchestrator now records such a failure and
+starts no further attempt. Not a frozen file.
+
+----
+commit 1f351b352ec514ceb73a512772e272954cf147e9
+author abubakrdanish <abubakrdanish1@gmail.com>
+author_date 2026-12-22T20:41:23+11:00
+committer_date 2026-12-22T20:41:23+11:00
+message:
+Deviation D1: one extra Claude main attempt to replace runs lost to a billing error
+
+Claude attempts 4-5 failed on 'credit balance is too low' and used both replacements. One
+extra attempt is allowed and marked in attempt.json; results are reported both as
+preregistered (2 Claude runs) and with D1 (3). PREREGISTRATION.md unchanged.
+
+----
+commit cb0f9db581fa56a3836269ff28a4340d1b56a576
+author abubakrdanish <abubakrdanish1@gmail.com>
+author_date 2026-12-22T20:42:49+11:00
+committer_date 2026-12-22T20:42:49+11:00
+message:
+Deviations: run order and forced arm on the best model only (picked from preregistered analysis)
+
+----
+commit ccda87878307d5e1319150545a845391965c0499
+author abubakrdanish <abubakrdanish1@gmail.com>
+author_date 2026-12-22T22:11:29+11:00
+committer_date 2026-12-22T22:11:29+11:00
+message:
+GLM-5.3-Flash main runs: 3 valid attempts
+
+----
+commit 26938a05eba533f762067366824e2c90795db65e
+author abubakrdanish <abubakrdanish1@gmail.com>
+author_date 2026-12-23T11:25:57+11:00
+committer_date 2026-12-23T11:25:57+11:00
+message:
+Nemotron main runs: 3 valid (attempt 3 failed on machine sleep, replaced by attempt 4)
+
+----
+commit b1ae9c7b27e2794a69793b6ee1c8badbc3f03b5f
+author abubakrdanish <abubakrdanish1@gmail.com>
+author_date 2026-12-23T11:33:33+11:00
+committer_date 2026-12-23T11:33:33+11:00
+message:
+Claude D1 extra main attempt (attempt 6): valid
+
+----
+commit 6316ffd725700a8d776d37deb69d8961bf318407
+author abubakrdanish <abubakrdanish1@gmail.com>
+author_date 2026-12-23T21:14:42+11:00
+committer_date 2026-12-23T21:14:42+11:00
+message:
+GLM forced arm (3 valid of 5 attempts), final scoring and report
+
+----
