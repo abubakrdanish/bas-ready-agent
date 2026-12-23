@@ -1,0 +1,3624 @@
+{
+  "entity": "Fictional Floors",
+  "period": [
+    "2026-10-01",
+    "2026-12-31"
+  ],
+  "source_file": "data/labels/to_label.csv",
+  "rows": 152,
+  "provider": "anthropic",
+  "model_requested": "claude-opus-5-5",
+  "models_returned": [
+    "claude-opus-5-5"
+  ],
+  "temperature_used": "api_default",
+  "settings": {
+    "max_tokens": 16000
+  },
+  "allow_abstain": true,
+  "batch_size": 20,
+  "started_utc": "2026-12-23T00:26:03+00:00",
+  "wall_seconds": 204.09,
+  "input_tokens": 126214,
+  "output_tokens": 26473,
+  "transport_retries": 0,
+  "rate_limit_waits": [],
+  "rate_limit_wait_seconds": 0,
+  "wall_seconds_excluding_rate_limit_waits": 204.09,
+  "failed": null,
+  "tool_failures": 0,
+  "made_up_items": {},
+  "missing": [],
+  "abstained": [],
+  "results": [
+    {
+      "txn_id": "FF0089",
+      "amount": "-1030.48",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 0.97,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Net wages are outside the GST system."
+    },
+    {
+      "txn_id": "FF0024",
+      "amount": "-120.00",
+      "code": "EXEMPTEXPENSES",
+      "abstain": false,
+      "confidence": 0.85,
+      "business_use_pct": null,
+      "flags": [
+        "no_tax_invoice"
+      ],
+      "reason": "The supplier isn't GST-registered, so there's no GST to claim, and there's no tax invoice for a purchase over $82.50."
+    },
+    {
+      "txn_id": "FF0113",
+      "amount": "-817.59",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "A credit note refunding a taxable sale reduces G1 and 1A."
+    },
+    {
+      "txn_id": "FF0004",
+      "amount": "1204.87",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.93,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable flooring repair sale; this is the earlier copy of INV-2110 (FF0012 is the later one)."
+    },
+    {
+      "txn_id": "FF0039",
+      "amount": "-151.23",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 0.97,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Superannuation contributions are BAS excluded."
+    },
+    {
+      "txn_id": "FF0001",
+      "amount": "5824.58",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.97,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable flooring supply and install sale."
+    },
+    {
+      "txn_id": "FF0029",
+      "amount": "-1397.88",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "A credit note refunding a taxable sale reduces G1 and 1A."
+    },
+    {
+      "txn_id": "FF0018",
+      "amount": "-1848.00",
+      "code": "CAPEXINPUT",
+      "abstain": false,
+      "confidence": 0.88,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Equipment bought from a GST-registered supplier with a tax invoice is a capital purchase."
+    },
+    {
+      "txn_id": "FF0103",
+      "amount": "-64.00",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 0.85,
+      "business_use_pct": null,
+      "flags": [
+        "private_use"
+      ],
+      "reason": "Family movie tickets are private spending, so no GST credit can be claimed."
+    },
+    {
+      "txn_id": "FF0050",
+      "amount": "11198.19",
+      "code": "EXEMPTEXPORT",
+      "abstain": false,
+      "confidence": 0.88,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Goods shipped to an NZ customer are a GST-free export sale."
+    },
+    {
+      "txn_id": "FF0005",
+      "amount": "-6380.00",
+      "code": "CAPEXINPUT",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "A new sanding machine with a tax invoice is a capital purchase."
+    },
+    {
+      "txn_id": "FF0026",
+      "amount": "-274.58",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.96,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Abrasive consumables from a GST-registered supplier, with a tax invoice."
+    },
+    {
+      "txn_id": "FF0077",
+      "amount": "-4704.23",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.96,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Timber stock from a GST-registered supplier, with a tax invoice."
+    },
+    {
+      "txn_id": "FF0052",
+      "amount": "3418.88",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.97,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable flooring install sale."
+    },
+    {
+      "txn_id": "FF0117",
+      "amount": "-4133.88",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.85,
+      "business_use_pct": null,
+      "flags": [
+        "possible_duplicate"
+      ],
+      "reason": "Timber stock purchase that matches FF0111 (same order 4554 and amount, two days earlier)."
+    },
+    {
+      "txn_id": "FF0150",
+      "amount": "-1031.53",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 0.97,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Net wages are outside the GST system."
+    },
+    {
+      "txn_id": "FF0046",
+      "amount": "-3826.45",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.85,
+      "business_use_pct": null,
+      "flags": [
+        "possible_duplicate"
+      ],
+      "reason": "Stock purchase that matches FF0045 (same order 4861, amount and date)."
+    },
+    {
+      "txn_id": "FF0070",
+      "amount": "-247.50",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.88,
+      "business_use_pct": null,
+      "flags": [
+        "no_tax_invoice"
+      ],
+      "reason": "Stock from a GST-registered supplier, but there's no tax invoice for a purchase over $82.50."
+    },
+    {
+      "txn_id": "FF0062",
+      "amount": "-1076.77",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 0.97,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Net wages are outside the GST system."
+    },
+    {
+      "txn_id": "FF0048",
+      "amount": "4241.06",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.97,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable flooring install sale."
+    },
+    {
+      "txn_id": "FF0055",
+      "amount": "7.53",
+      "code": "INPUTTAXED",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Interest earned on business savings is an input-taxed financial supply."
+    },
+    {
+      "txn_id": "FF0139",
+      "amount": "-105.64",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Courier delivery from a GST-registered supplier, tax invoice held."
+    },
+    {
+      "txn_id": "FF0108",
+      "amount": "7.29",
+      "code": "INPUTTAXED",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Interest earned on business savings is an input-taxed financial supply."
+    },
+    {
+      "txn_id": "FF0008",
+      "amount": "-1095.10",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 0.97,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Wages are outside GST and excluded from BAS."
+    },
+    {
+      "txn_id": "FF0042",
+      "amount": "-2000.00",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 0.97,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Owner drawings are a transfer to the owner, not a supply."
+    },
+    {
+      "txn_id": "FF0119",
+      "amount": "-55.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Australian software subscription with GST charged and a tax invoice held."
+    },
+    {
+      "txn_id": "FF0075",
+      "amount": "-43.60",
+      "code": "EXEMPTEXPENSES",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Overseas subscription with no GST charged, so there is no GST credit to claim."
+    },
+    {
+      "txn_id": "FF0112",
+      "amount": "-753.41",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Work van repairs from a GST-registered supplier, tax invoice held."
+    },
+    {
+      "txn_id": "FF0090",
+      "amount": "-143.77",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 0.97,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Superannuation contributions are excluded from BAS."
+    },
+    {
+      "txn_id": "FF0013",
+      "amount": "-299.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.85,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Tool bought for business from a GST-registered supplier with a tax invoice; no private use is shown."
+    },
+    {
+      "txn_id": "FF0110",
+      "amount": "-768.18",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Credit note to a customer reverses a taxable sale and reduces G1 and 1A."
+    },
+    {
+      "txn_id": "FF0121",
+      "amount": "-89.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.75,
+      "business_use_pct": 50,
+      "flags": [
+        "private_use",
+        "uncertain"
+      ],
+      "reason": "Owner's only phone is mixed business and private use; claim the business share only."
+    },
+    {
+      "txn_id": "FF0100",
+      "amount": "3816.76",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.96,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Flooring supply and install is a taxable sale."
+    },
+    {
+      "txn_id": "FF0059",
+      "amount": "-396.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Adhesive stock from a GST-registered supplier with a tax invoice; it is a weekly standing order and the tool found no duplicate."
+    },
+    {
+      "txn_id": "FF0027",
+      "amount": "-61.75",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Purchase is at or under $82.50 from a GST-registered supplier, so a docket is enough."
+    },
+    {
+      "txn_id": "FF0115",
+      "amount": "-1056.14",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 0.97,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Wages are outside GST and excluded from BAS."
+    },
+    {
+      "txn_id": "FF0129",
+      "amount": "-836.74",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Loan principal repayment is not a supply and is excluded from BAS."
+    },
+    {
+      "txn_id": "FF0145",
+      "amount": "-2145.00",
+      "code": "CAPEXINPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Capital equipment from a GST-registered supplier with a tax invoice."
+    },
+    {
+      "txn_id": "FF0114",
+      "amount": "-1650.00",
+      "code": "CAPEXINPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Capital equipment from a GST-registered supplier with a tax invoice."
+    },
+    {
+      "txn_id": "FF0053",
+      "amount": "-52.72",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.85,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Merchant terminal fees from a GST-registered provider with a tax invoice are taxable."
+    },
+    {
+      "txn_id": "FF0099",
+      "amount": "8000.16",
+      "code": "EXEMPTEXPORT",
+      "abstain": false,
+      "confidence": 0.85,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Goods exported to an NZ customer are a GST-free export sale."
+    },
+    {
+      "txn_id": "FF0031",
+      "amount": "-102.53",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Diesel for the work van from a GST-registered supplier, with a tax invoice held."
+    },
+    {
+      "txn_id": "FF0143",
+      "amount": "1685.30",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable flooring service sale."
+    },
+    {
+      "txn_id": "FF0038",
+      "amount": "-1108.80",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 0.97,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Wages are BAS excluded."
+    },
+    {
+      "txn_id": "FF0049",
+      "amount": "1560.55",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable sale of flooring materials to a builder."
+    },
+    {
+      "txn_id": "FF0028",
+      "amount": "-1999.00",
+      "code": "CAPEXINPUT",
+      "abstain": false,
+      "confidence": 0.8,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Laptop bought as business equipment (capital) with a tax invoice from a GST-registered supplier."
+    },
+    {
+      "txn_id": "FF0071",
+      "amount": "-231.83",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Credit note to a customer for damaged boards reduces taxable sales and GST on sales."
+    },
+    {
+      "txn_id": "FF0087",
+      "amount": "-52800.00",
+      "code": "CAPEXINPUT",
+      "abstain": false,
+      "confidence": 0.85,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "New work van is a capital purchase with a tax invoice; the trade-in should be recorded separately as a taxable sale."
+    },
+    {
+      "txn_id": "FF0051",
+      "amount": "1945.28",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable flooring service sale."
+    },
+    {
+      "txn_id": "FF0016",
+      "amount": "5313.00",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable flooring supply and install sale."
+    },
+    {
+      "txn_id": "FF0006",
+      "amount": "-1320.00",
+      "code": "CAPEXINPUT",
+      "abstain": false,
+      "confidence": 0.85,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Compressor and nail gun kit is plant and equipment (capital) with a tax invoice."
+    },
+    {
+      "txn_id": "FF0035",
+      "amount": "-100.63",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Diesel for the work van with a tax invoice; this is the original, as FF0037 is a same-day copy."
+    },
+    {
+      "txn_id": "FF0019",
+      "amount": "-340.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [
+        "no_tax_invoice"
+      ],
+      "reason": "Taxable stock purchase over $82.50, but the tax invoice has not been received yet."
+    },
+    {
+      "txn_id": "FF0047",
+      "amount": "-4386.00",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 0.97,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "A BAS payment to the ATO is BAS excluded."
+    },
+    {
+      "txn_id": "FF0012",
+      "amount": "1204.87",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.85,
+      "business_use_pct": null,
+      "flags": [
+        "possible_duplicate"
+      ],
+      "reason": "Taxable sale, but it looks like a later copy of FF0004 (same invoice INV-2110, payee and amount)."
+    },
+    {
+      "txn_id": "FF0151",
+      "amount": "-140.96",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 0.97,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Super contributions are BAS excluded."
+    },
+    {
+      "txn_id": "FF0131",
+      "amount": "6345.39",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable flooring supply and install sale."
+    },
+    {
+      "txn_id": "FF0106",
+      "amount": "-38.15",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.85,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Card terminal merchant fees from a GST-registered provider with a tax invoice are taxable."
+    },
+    {
+      "txn_id": "FF0044",
+      "amount": "-3393.91",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Flooring stock bought from a GST-registered supplier with a tax invoice."
+    },
+    {
+      "txn_id": "FF0014",
+      "amount": "-43.65",
+      "code": "EXEMPTEXPENSES",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Overseas software subscription with no GST charged, so no GST credit can be claimed."
+    },
+    {
+      "txn_id": "FF0015",
+      "amount": "-460.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [
+        "no_tax_invoice"
+      ],
+      "reason": "Van tyres from a GST-registered supplier are a taxable business expense, but over $82.50 with only a card slip, so the credit is held back."
+    },
+    {
+      "txn_id": "FF0091",
+      "amount": "-3000.00",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 0.98,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Owner drawings are not reported on the BAS."
+    },
+    {
+      "txn_id": "FF0152",
+      "amount": "-96.30",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [
+        "no_tax_invoice"
+      ],
+      "reason": "Taxable consumables over $82.50 with no tax invoice, so the credit is held back."
+    },
+    {
+      "txn_id": "FF0078",
+      "amount": "-1.42",
+      "code": "INPUTTAXED",
+      "abstain": false,
+      "confidence": 0.75,
+      "business_use_pct": null,
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "A bank international transaction fee is a financial supply (input taxed) under the rulebook. Someone should check the bank statement for any GST."
+    },
+    {
+      "txn_id": "FF0084",
+      "amount": "4636.49",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Payment for a local floor supply and install is a taxable sale."
+    },
+    {
+      "txn_id": "FF0133",
+      "amount": "-1096.59",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 0.98,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Wages are BAS excluded."
+    },
+    {
+      "txn_id": "FF0033",
+      "amount": "-165.00",
+      "code": "EXEMPTEXPENSES",
+      "abstain": false,
+      "confidence": 0.8,
+      "business_use_pct": null,
+      "flags": [
+        "no_tax_invoice",
+        "uncertain"
+      ],
+      "reason": "The subcontractor is not GST-registered, so there is no GST credit. Someone should check whether an ABN was quoted, in case PAYG withholding applies."
+    },
+    {
+      "txn_id": "FF0021",
+      "amount": "2380.81",
+      "code": "EXEMPTOUTPUT",
+      "abstain": false,
+      "confidence": 0.85,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Goods exported to Fiji are a GST-free export sale."
+    },
+    {
+      "txn_id": "FF0060",
+      "amount": "-55.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Australian software subscription with GST charged and a tax invoice held."
+    },
+    {
+      "txn_id": "FF0032",
+      "amount": "11423.55",
+      "code": "EXEMPTOUTPUT",
+      "abstain": false,
+      "confidence": 0.85,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Export shipment to Fiji is a GST-free export sale."
+    },
+    {
+      "txn_id": "FF0023",
+      "amount": "-834.78",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 0.97,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Loan principal repayment is BAS excluded."
+    },
+    {
+      "txn_id": "FF0073",
+      "amount": "-396.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Flooring adhesive stock from a GST-registered supplier, with a tax invoice."
+    },
+    {
+      "txn_id": "FF0122",
+      "amount": "1154.06",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.85,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "A customer deposit for a local flooring job is part of a taxable sale."
+    },
+    {
+      "txn_id": "FF0061",
+      "amount": "-82.50",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.92,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable consumables at exactly $82.50, so a receipt is enough and no tax invoice is needed."
+    },
+    {
+      "txn_id": "FF0136",
+      "amount": "-4000.00",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 0.98,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Transfer between the business's own accounts."
+    },
+    {
+      "txn_id": "FF0094",
+      "amount": "-95.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.8,
+      "business_use_pct": 50,
+      "flags": [
+        "private_use"
+      ],
+      "reason": "Home internet is used partly for the business, so only the business share can be claimed. The 50% split is an estimate."
+    },
+    {
+      "txn_id": "FF0147",
+      "amount": "8710.29",
+      "code": "EXEMPTOUTPUT",
+      "abstain": false,
+      "confidence": 0.85,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Goods shipped to New Caledonia are a GST-free export sale."
+    },
+    {
+      "txn_id": "FF0137",
+      "amount": "-95.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.8,
+      "business_use_pct": 50,
+      "flags": [
+        "private_use"
+      ],
+      "reason": "Monthly home internet is used partly for the business, so only the business share can be claimed. The 50% split is an estimate. This is a separate month, not a duplicate."
+    },
+    {
+      "txn_id": "FF0063",
+      "amount": "-151.17",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 0.98,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Superannuation is BAS excluded."
+    },
+    {
+      "txn_id": "FF0056",
+      "amount": "-1500.00",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 0.98,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Transfer between the business's own accounts."
+    },
+    {
+      "txn_id": "FF0054",
+      "amount": "-15.00",
+      "code": "INPUTTAXED",
+      "abstain": false,
+      "confidence": 0.85,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Bank account keeping fee is an input-taxed financial supply, so no GST credit can be claimed."
+    },
+    {
+      "txn_id": "FF0093",
+      "amount": "-650.00",
+      "code": "EXEMPTEXPENSES",
+      "abstain": false,
+      "confidence": 0.85,
+      "business_use_pct": null,
+      "flags": [
+        "no_tax_invoice"
+      ],
+      "reason": "Signwriter is not GST-registered, so there is no GST in the price and no credit can be claimed."
+    },
+    {
+      "txn_id": "FF0007",
+      "amount": "-220.00",
+      "code": "EXEMPTEXPENSES",
+      "abstain": false,
+      "confidence": 0.85,
+      "business_use_pct": null,
+      "flags": [
+        "no_tax_invoice"
+      ],
+      "reason": "Cleaner is not GST-registered, so there is no GST in the price and no credit can be claimed."
+    },
+    {
+      "txn_id": "FF0085",
+      "amount": "-2970.00",
+      "code": "CAPEXINPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "New trailer is a capital purchase from a GST-registered supplier, with a tax invoice held."
+    },
+    {
+      "txn_id": "FF0140",
+      "amount": "339.26",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Supplier refund for faulty stock reduces the GST credits (1B) on the original taxable purchase."
+    },
+    {
+      "txn_id": "FF0064",
+      "amount": "-3022.81",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.92,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable stock purchase with a tax invoice; this is the original, and later copy FF0066 (11-07) should be checked as a duplicate."
+    },
+    {
+      "txn_id": "FF0086",
+      "amount": "-375.02",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable consumables from a GST-registered supplier, with a tax invoice held."
+    },
+    {
+      "txn_id": "FF0010",
+      "amount": "7905.66",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Payment received for a taxable flooring supply and install."
+    },
+    {
+      "txn_id": "FF0020",
+      "amount": "-3193.45",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable timber stock purchase, with a tax invoice held."
+    },
+    {
+      "txn_id": "FF0141",
+      "amount": "-138.05",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable freight from a GST-registered courier, with a tax invoice held; the Christmas Day date is unusual but plausible."
+    },
+    {
+      "txn_id": "FF0128",
+      "amount": "-165.48",
+      "code": "INPUTTAXED",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Loan interest is an input-taxed financial supply, so no GST credit can be claimed."
+    },
+    {
+      "txn_id": "FF0088",
+      "amount": "11000.00",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.8,
+      "business_use_pct": null,
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "Trade-in of the old van is a taxable sale of a business asset; check that the new van purchase is recorded separately at its full price."
+    },
+    {
+      "txn_id": "FF0011",
+      "amount": "-89.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.75,
+      "business_use_pct": 50,
+      "flags": [
+        "private_use"
+      ],
+      "reason": "Owner's only phone is mixed business and private use, so only the business share of GST should be claimed."
+    },
+    {
+      "txn_id": "FF0144",
+      "amount": "3097.11",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Payment received for a taxable sand and polish job."
+    },
+    {
+      "txn_id": "FF0058",
+      "amount": "3646.72",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Payment received for a taxable sand and polish job."
+    },
+    {
+      "txn_id": "FF0068",
+      "amount": "-34.20",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable consumables at or under $82.50 from a GST-registered supplier, so a receipt is enough."
+    },
+    {
+      "txn_id": "FF0130",
+      "amount": "4191.66",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Payment received for a taxable floor install."
+    },
+    {
+      "txn_id": "FF0134",
+      "amount": "-148.01",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 0.97,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Superannuation contributions are BAS excluded."
+    },
+    {
+      "txn_id": "FF0109",
+      "amount": "-1400.00",
+      "code": "EXEMPTEXPENSES",
+      "abstain": false,
+      "confidence": 0.8,
+      "business_use_pct": null,
+      "flags": [
+        "no_tax_invoice",
+        "uncertain"
+      ],
+      "reason": "Subcontractor is not GST-registered, so no credit can be claimed; check they quoted an ABN, or PAYG withholding applies."
+    },
+    {
+      "txn_id": "FF0067",
+      "amount": "-187.45",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 0.85,
+      "business_use_pct": 0,
+      "flags": [
+        "private_use"
+      ],
+      "reason": "Weekly groceries are private spending, so treat as owner drawings with no GST credit."
+    },
+    {
+      "txn_id": "FF0124",
+      "amount": "-45.55",
+      "code": "EXEMPTEXPENSES",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Overseas software subscription with no GST charged, so no credit to claim."
+    },
+    {
+      "txn_id": "FF0105",
+      "amount": "6475.43",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable sale for a flooring supply and install."
+    },
+    {
+      "txn_id": "FF0022",
+      "amount": "-160.71",
+      "code": "INPUTTAXED",
+      "abstain": false,
+      "confidence": 0.85,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Loan interest is an input-taxed financial supply, so no GST credit."
+    },
+    {
+      "txn_id": "FF0083",
+      "amount": "-960.00",
+      "code": "EXEMPTEXPENSES",
+      "abstain": false,
+      "confidence": 0.75,
+      "business_use_pct": null,
+      "flags": [
+        "no_abn_withholding",
+        "no_tax_invoice",
+        "uncertain"
+      ],
+      "reason": "Subcontractor isn't GST-registered and quoted no ABN, so no GST credit and PAYG no-ABN withholding needs checking."
+    },
+    {
+      "txn_id": "FF0098",
+      "amount": "10622.92",
+      "code": "EXEMPTOUTPUT",
+      "abstain": false,
+      "confidence": 0.75,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Export of goods shipped overseas is a GST-free sale (G1 only), following the rulebook's mapping of exports to EXEMPTOUTPUT."
+    },
+    {
+      "txn_id": "FF0036",
+      "amount": "-180.00",
+      "code": "EXEMPTEXPENSES",
+      "abstain": false,
+      "confidence": 0.8,
+      "business_use_pct": null,
+      "flags": [
+        "no_tax_invoice"
+      ],
+      "reason": "Supplier isn't GST-registered, so there's no GST in the price and no credit."
+    },
+    {
+      "txn_id": "FF0080",
+      "amount": "-826.38",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Loan principal repayment is not reported on the BAS."
+    },
+    {
+      "txn_id": "FF0081",
+      "amount": "2935.43",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable sale for a sand and polish job."
+    },
+    {
+      "txn_id": "FF0148",
+      "amount": "-91.64",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.85,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Merchant terminal fees from a GST-registered provider with a tax invoice are taxable."
+    },
+    {
+      "txn_id": "FF0123",
+      "amount": "-120.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.85,
+      "business_use_pct": null,
+      "flags": [
+        "no_tax_invoice"
+      ],
+      "reason": "Work van fuel is a taxable purchase, but it's over $82.50 with only a pump receipt, so the credit is held back."
+    },
+    {
+      "txn_id": "FF0120",
+      "amount": "1816.35",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable sale for floor repair and recoat."
+    },
+    {
+      "txn_id": "FF0135",
+      "amount": "3124.93",
+      "code": "EXEMPTOUTPUT",
+      "abstain": false,
+      "confidence": 0.75,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Export of goods shipped overseas is a GST-free sale (G1 only), following the rulebook's mapping of exports to EXEMPTOUTPUT."
+    },
+    {
+      "txn_id": "FF0125",
+      "amount": "372.74",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.85,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Supplier refund on a taxable purchase reduces 1B, so it is coded INPUT as a positive amount."
+    },
+    {
+      "txn_id": "FF0092",
+      "amount": "-185.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.85,
+      "business_use_pct": null,
+      "flags": [
+        "no_tax_invoice"
+      ],
+      "reason": "Taxable abrasives purchase over $82.50 with no tax invoice held, so the credit is held back."
+    },
+    {
+      "txn_id": "FF0074",
+      "amount": "-269.43",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable stock purchase from a GST-registered supplier with a tax invoice."
+    },
+    {
+      "txn_id": "FF0009",
+      "amount": "-144.20",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Superannuation is BAS excluded."
+    },
+    {
+      "txn_id": "FF0017",
+      "amount": "-2882.39",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable flooring stock purchase with a tax invoice."
+    },
+    {
+      "txn_id": "FF0149",
+      "amount": "-15.00",
+      "code": "INPUTTAXED",
+      "abstain": false,
+      "confidence": 0.85,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Bank account keeping fee is an input-taxed financial supply."
+    },
+    {
+      "txn_id": "FF0003",
+      "amount": "1978.73",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.85,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Customer deposit toward a taxable flooring job is a taxable sale."
+    },
+    {
+      "txn_id": "FF0116",
+      "amount": "-141.35",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Superannuation is BAS excluded."
+    },
+    {
+      "txn_id": "FF0101",
+      "amount": "1389.75",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable flooring repair sale to customer."
+    },
+    {
+      "txn_id": "FF0118",
+      "amount": "-280.00",
+      "code": "EXEMPTEXPENSES",
+      "abstain": false,
+      "confidence": 0.85,
+      "business_use_pct": null,
+      "flags": [
+        "no_tax_invoice"
+      ],
+      "reason": "Supplier not GST-registered so no GST in price and no credit; no tax invoice held."
+    },
+    {
+      "txn_id": "FF0066",
+      "amount": "-3022.81",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Stock purchase from GST-registered supplier with tax invoice."
+    },
+    {
+      "txn_id": "FF0041",
+      "amount": "-118.70",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.8,
+      "business_use_pct": null,
+      "flags": [
+        "possible_duplicate"
+      ],
+      "reason": "Work van diesel; same payee and amount as FF0034 one day earlier, possible duplicate."
+    },
+    {
+      "txn_id": "FF0146",
+      "amount": "-897.96",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Credit note to customer reduces taxable sales and GST on sales."
+    },
+    {
+      "txn_id": "FF0127",
+      "amount": "8769.50",
+      "code": "EXEMPTEXPORT",
+      "abstain": false,
+      "confidence": 0.85,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Goods exported to Fiji are a GST-free export sale."
+    },
+    {
+      "txn_id": "FF0097",
+      "amount": "-153.82",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Work van diesel with tax invoice; original of a later possible duplicate."
+    },
+    {
+      "txn_id": "FF0002",
+      "amount": "-55.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Australian software subscription with GST charged."
+    },
+    {
+      "txn_id": "FF0095",
+      "amount": "1739.32",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable flooring repair sale to customer."
+    },
+    {
+      "txn_id": "FF0057",
+      "amount": "4421.07",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable supply of timber to a local builder."
+    },
+    {
+      "txn_id": "FF0025",
+      "amount": "1679.04",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable flooring repair sale to customer."
+    },
+    {
+      "txn_id": "FF0069",
+      "amount": "-89.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.75,
+      "business_use_pct": 60,
+      "flags": [
+        "private_use",
+        "uncertain"
+      ],
+      "reason": "Owner's only phone is mixed use; claim business share only, percentage to be confirmed."
+    },
+    {
+      "txn_id": "FF0034",
+      "amount": "-118.70",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Work van diesel with tax invoice; original of a later possible duplicate."
+    },
+    {
+      "txn_id": "FF0082",
+      "amount": "1826.80",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable flooring repair sale to customer."
+    },
+    {
+      "txn_id": "FF0104",
+      "amount": "-153.82",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.8,
+      "business_use_pct": null,
+      "flags": [
+        "possible_duplicate"
+      ],
+      "reason": "Work van diesel; same payee and amount as FF0097 three days earlier, possible duplicate."
+    },
+    {
+      "txn_id": "FF0045",
+      "amount": "-3826.45",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Stock purchase from GST-registered supplier with tax invoice."
+    },
+    {
+      "txn_id": "FF0138",
+      "amount": "7117.09",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable floor supply and install sale."
+    },
+    {
+      "txn_id": "FF0132",
+      "amount": "5020.93",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable supply of timber to a local builder."
+    },
+    {
+      "txn_id": "FF0076",
+      "amount": "-159.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.85,
+      "business_use_pct": null,
+      "flags": [
+        "no_tax_invoice"
+      ],
+      "reason": "Business tool from GST-registered supplier but over $82.50 with no tax invoice held."
+    },
+    {
+      "txn_id": "FF0072",
+      "amount": "-110.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.85,
+      "business_use_pct": null,
+      "flags": [
+        "no_tax_invoice"
+      ],
+      "reason": "Courier from GST-registered supplier but over $82.50 with no tax invoice held."
+    },
+    {
+      "txn_id": "FF0111",
+      "amount": "-4133.88",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.93,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Timber stock from GST-registered supplier with tax invoice; this is the original of the later copy FF0117."
+    },
+    {
+      "txn_id": "FF0102",
+      "amount": "567.02",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.88,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Supplier refund for returned stock reverses a taxable purchase, so it reduces 1B under INPUT."
+    },
+    {
+      "txn_id": "FF0096",
+      "amount": "3873.05",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable sale for supplying and installing flooring."
+    },
+    {
+      "txn_id": "FF0126",
+      "amount": "-200.70",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Business consumables from GST-registered supplier with tax invoice."
+    },
+    {
+      "txn_id": "FF0107",
+      "amount": "-15.00",
+      "code": "INPUTTAXED",
+      "abstain": false,
+      "confidence": 0.88,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Bank account keeping fee is an input-taxed financial supply, so no GST credit can be claimed."
+    },
+    {
+      "txn_id": "FF0079",
+      "amount": "-180.78",
+      "code": "INPUTTAXED",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Loan interest is an input-taxed financial supply, so no GST credit can be claimed."
+    },
+    {
+      "txn_id": "FF0030",
+      "amount": "1679.04",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.85,
+      "business_use_pct": null,
+      "flags": [
+        "possible_duplicate"
+      ],
+      "reason": "Taxable sale, but it repeats FF0025 (same invoice INV-2115, same amount and date), so this later copy is flagged."
+    },
+    {
+      "txn_id": "FF0037",
+      "amount": "-100.63",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.85,
+      "business_use_pct": null,
+      "flags": [
+        "possible_duplicate"
+      ],
+      "reason": "Work van diesel with tax invoice, but it repeats FF0035 (same amount, payee and date), so this later copy is flagged."
+    },
+    {
+      "txn_id": "FF0043",
+      "amount": "1353.85",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable sale for sanding and polishing floorboards."
+    },
+    {
+      "txn_id": "FF0040",
+      "amount": "-95.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.75,
+      "business_use_pct": 50,
+      "flags": [
+        "private_use",
+        "uncertain"
+      ],
+      "reason": "Home internet is mixed use, so claim only the business share; the 50% split is an estimate to confirm."
+    },
+    {
+      "txn_id": "FF0142",
+      "amount": "-2000.00",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 0.97,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Owner drawings transferred to a personal account are BAS excluded."
+    },
+    {
+      "txn_id": "FF0065",
+      "amount": "-118.40",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.6,
+      "business_use_pct": null,
+      "flags": [
+        "private_use",
+        "uncertain"
+      ],
+      "reason": "Weekend fuel for the ute may be private use; check how much was business use before claiming."
+    }
+  ],
+  "bas": {
+    "G1": "172745.94",
+    "rows_used": 145,
+    "out_of_period": [],
+    "duplicates": [
+      "FF0117",
+      "FF0046",
+      "FF0012",
+      "FF0041",
+      "FF0104",
+      "FF0030",
+      "FF0037"
+    ],
+    "gst_held_back": [
+      "FF0070",
+      "FF0019",
+      "FF0015",
+      "FF0152",
+      "FF0123",
+      "FF0092",
+      "FF0076",
+      "FF0072"
+    ],
+    "held_back_gst": "156.16",
+    "needs_review": [],
+    "1A": "9863.71",
+    "1B": "9329.61"
+  },
+  "batches": [
+    {
+      "txn_ids": [
+        "FF0089",
+        "FF0024",
+        "FF0113",
+        "FF0004",
+        "FF0039",
+        "FF0001",
+        "FF0029",
+        "FF0018",
+        "FF0103",
+        "FF0050",
+        "FF0005",
+        "FF0026",
+        "FF0077",
+        "FF0052",
+        "FF0117",
+        "FF0150",
+        "FF0046",
+        "FF0070",
+        "FF0062",
+        "FF0048"
+      ],
+      "turns": 2,
+      "submissions": [
+        {
+          "input": {
+            "results": [
+              {
+                "txn_id": "FF0089",
+                "amount": "-1030.48",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 0.97,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Net wages are outside the GST system."
+              },
+              {
+                "txn_id": "FF0024",
+                "amount": "-120.00",
+                "code": "EXEMPTEXPENSES",
+                "abstain": false,
+                "confidence": 0.85,
+                "business_use_pct": null,
+                "flags": [
+                  "no_tax_invoice"
+                ],
+                "reason": "The supplier isn't GST-registered, so there's no GST to claim, and there's no tax invoice for a purchase over $82.50."
+              },
+              {
+                "txn_id": "FF0113",
+                "amount": "-817.59",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "A credit note refunding a taxable sale reduces G1 and 1A."
+              },
+              {
+                "txn_id": "FF0004",
+                "amount": "1204.87",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.93,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable flooring repair sale; this is the earlier copy of INV-2110 (FF0012 is the later one)."
+              },
+              {
+                "txn_id": "FF0039",
+                "amount": "-151.23",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 0.97,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Superannuation contributions are BAS excluded."
+              },
+              {
+                "txn_id": "FF0001",
+                "amount": "5824.58",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.97,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable flooring supply and install sale."
+              },
+              {
+                "txn_id": "FF0029",
+                "amount": "-1397.88",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "A credit note refunding a taxable sale reduces G1 and 1A."
+              },
+              {
+                "txn_id": "FF0018",
+                "amount": "-1848.00",
+                "code": "CAPEXINPUT",
+                "abstain": false,
+                "confidence": 0.88,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Equipment bought from a GST-registered supplier with a tax invoice is a capital purchase."
+              },
+              {
+                "txn_id": "FF0103",
+                "amount": "-64.00",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 0.85,
+                "business_use_pct": null,
+                "flags": [
+                  "private_use"
+                ],
+                "reason": "Family movie tickets are private spending, so no GST credit can be claimed."
+              },
+              {
+                "txn_id": "FF0050",
+                "amount": "11198.19",
+                "code": "EXEMPTEXPORT",
+                "abstain": false,
+                "confidence": 0.88,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Goods shipped to an NZ customer are a GST-free export sale."
+              },
+              {
+                "txn_id": "FF0005",
+                "amount": "-6380.00",
+                "code": "CAPEXINPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "A new sanding machine with a tax invoice is a capital purchase."
+              },
+              {
+                "txn_id": "FF0026",
+                "amount": "-274.58",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.96,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Abrasive consumables from a GST-registered supplier, with a tax invoice."
+              },
+              {
+                "txn_id": "FF0077",
+                "amount": "-4704.23",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.96,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Timber stock from a GST-registered supplier, with a tax invoice."
+              },
+              {
+                "txn_id": "FF0052",
+                "amount": "3418.88",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.97,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable flooring install sale."
+              },
+              {
+                "txn_id": "FF0117",
+                "amount": "-4133.88",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.85,
+                "business_use_pct": null,
+                "flags": [
+                  "possible_duplicate"
+                ],
+                "reason": "Timber stock purchase that matches FF0111 (same order 4554 and amount, two days earlier)."
+              },
+              {
+                "txn_id": "FF0150",
+                "amount": "-1031.53",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 0.97,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Net wages are outside the GST system."
+              },
+              {
+                "txn_id": "FF0046",
+                "amount": "-3826.45",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.85,
+                "business_use_pct": null,
+                "flags": [
+                  "possible_duplicate"
+                ],
+                "reason": "Stock purchase that matches FF0045 (same order 4861, amount and date)."
+              },
+              {
+                "txn_id": "FF0070",
+                "amount": "-247.50",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.88,
+                "business_use_pct": null,
+                "flags": [
+                  "no_tax_invoice"
+                ],
+                "reason": "Stock from a GST-registered supplier, but there's no tax invoice for a purchase over $82.50."
+              },
+              {
+                "txn_id": "FF0062",
+                "amount": "-1076.77",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 0.97,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Net wages are outside the GST system."
+              },
+              {
+                "txn_id": "FF0048",
+                "amount": "4241.06",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.97,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable flooring install sale."
+              }
+            ]
+          },
+          "problems": []
+        }
+      ],
+      "problems": [],
+      "tool_failures": 0,
+      "nudges": 0,
+      "dup_lookups": 16,
+      "input_tokens": 15379,
+      "output_tokens": 3370,
+      "models_returned": [
+        "claude-opus-5-5"
+      ],
+      "ended": "submitted"
+    },
+    {
+      "txn_ids": [
+        "FF0055",
+        "FF0139",
+        "FF0108",
+        "FF0008",
+        "FF0042",
+        "FF0119",
+        "FF0075",
+        "FF0112",
+        "FF0090",
+        "FF0013",
+        "FF0110",
+        "FF0121",
+        "FF0100",
+        "FF0059",
+        "FF0027",
+        "FF0115",
+        "FF0129",
+        "FF0145",
+        "FF0114",
+        "FF0053"
+      ],
+      "turns": 2,
+      "submissions": [
+        {
+          "input": {
+            "results": [
+              {
+                "txn_id": "FF0055",
+                "amount": "7.53",
+                "code": "INPUTTAXED",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Interest earned on business savings is an input-taxed financial supply."
+              },
+              {
+                "txn_id": "FF0139",
+                "amount": "-105.64",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Courier delivery from a GST-registered supplier, tax invoice held."
+              },
+              {
+                "txn_id": "FF0108",
+                "amount": "7.29",
+                "code": "INPUTTAXED",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Interest earned on business savings is an input-taxed financial supply."
+              },
+              {
+                "txn_id": "FF0008",
+                "amount": "-1095.10",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 0.97,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Wages are outside GST and excluded from BAS."
+              },
+              {
+                "txn_id": "FF0042",
+                "amount": "-2000.00",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 0.97,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Owner drawings are a transfer to the owner, not a supply."
+              },
+              {
+                "txn_id": "FF0119",
+                "amount": "-55.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Australian software subscription with GST charged and a tax invoice held."
+              },
+              {
+                "txn_id": "FF0075",
+                "amount": "-43.60",
+                "code": "EXEMPTEXPENSES",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Overseas subscription with no GST charged, so there is no GST credit to claim."
+              },
+              {
+                "txn_id": "FF0112",
+                "amount": "-753.41",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Work van repairs from a GST-registered supplier, tax invoice held."
+              },
+              {
+                "txn_id": "FF0090",
+                "amount": "-143.77",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 0.97,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Superannuation contributions are excluded from BAS."
+              },
+              {
+                "txn_id": "FF0013",
+                "amount": "-299.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.85,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Tool bought for business from a GST-registered supplier with a tax invoice; no private use is shown."
+              },
+              {
+                "txn_id": "FF0110",
+                "amount": "-768.18",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Credit note to a customer reverses a taxable sale and reduces G1 and 1A."
+              },
+              {
+                "txn_id": "FF0121",
+                "amount": "-89.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.75,
+                "business_use_pct": 50,
+                "flags": [
+                  "private_use",
+                  "uncertain"
+                ],
+                "reason": "Owner's only phone is mixed business and private use; claim the business share only."
+              },
+              {
+                "txn_id": "FF0100",
+                "amount": "3816.76",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.96,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Flooring supply and install is a taxable sale."
+              },
+              {
+                "txn_id": "FF0059",
+                "amount": "-396.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Adhesive stock from a GST-registered supplier with a tax invoice; it is a weekly standing order and the tool found no duplicate."
+              },
+              {
+                "txn_id": "FF0027",
+                "amount": "-61.75",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Purchase is at or under $82.50 from a GST-registered supplier, so a docket is enough."
+              },
+              {
+                "txn_id": "FF0115",
+                "amount": "-1056.14",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 0.97,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Wages are outside GST and excluded from BAS."
+              },
+              {
+                "txn_id": "FF0129",
+                "amount": "-836.74",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Loan principal repayment is not a supply and is excluded from BAS."
+              },
+              {
+                "txn_id": "FF0145",
+                "amount": "-2145.00",
+                "code": "CAPEXINPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Capital equipment from a GST-registered supplier with a tax invoice."
+              },
+              {
+                "txn_id": "FF0114",
+                "amount": "-1650.00",
+                "code": "CAPEXINPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Capital equipment from a GST-registered supplier with a tax invoice."
+              },
+              {
+                "txn_id": "FF0053",
+                "amount": "-52.72",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.85,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Merchant terminal fees from a GST-registered provider with a tax invoice are taxable."
+              }
+            ]
+          },
+          "problems": []
+        }
+      ],
+      "problems": [],
+      "tool_failures": 0,
+      "nudges": 0,
+      "dup_lookups": 8,
+      "input_tokens": 14400,
+      "output_tokens": 2798,
+      "models_returned": [
+        "claude-opus-5-5"
+      ],
+      "ended": "submitted"
+    },
+    {
+      "txn_ids": [
+        "FF0099",
+        "FF0031",
+        "FF0143",
+        "FF0038",
+        "FF0049",
+        "FF0028",
+        "FF0071",
+        "FF0087",
+        "FF0051",
+        "FF0016",
+        "FF0006",
+        "FF0035",
+        "FF0019",
+        "FF0047",
+        "FF0012",
+        "FF0151",
+        "FF0131",
+        "FF0106",
+        "FF0044",
+        "FF0014"
+      ],
+      "turns": 3,
+      "submissions": [
+        {
+          "input": {
+            "results": [
+              {
+                "txn_id": "FF0099",
+                "amount": "8000.16",
+                "code": "EXEMPTEXPORT",
+                "abstain": false,
+                "confidence": 0.85,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Goods exported to an NZ customer are a GST-free export sale."
+              },
+              {
+                "txn_id": "FF0031",
+                "amount": "-102.53",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Diesel for the work van from a GST-registered supplier, with a tax invoice held."
+              },
+              {
+                "txn_id": "FF0143",
+                "amount": "1685.30",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable flooring service sale."
+              },
+              {
+                "txn_id": "FF0038",
+                "amount": "-1108.80",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 0.97,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Wages are BAS excluded."
+              },
+              {
+                "txn_id": "FF0049",
+                "amount": "1560.55",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable sale of flooring materials to a builder."
+              },
+              {
+                "txn_id": "FF0028",
+                "amount": "-1999.00",
+                "code": "CAPEXINPUT",
+                "abstain": false,
+                "confidence": 0.8,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Laptop bought as business equipment (capital) with a tax invoice from a GST-registered supplier."
+              },
+              {
+                "txn_id": "FF0071",
+                "amount": "-231.83",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Credit note to a customer for damaged boards reduces taxable sales and GST on sales."
+              },
+              {
+                "txn_id": "FF0087",
+                "amount": "-52800.00",
+                "code": "CAPEXINPUT",
+                "abstain": false,
+                "confidence": 0.85,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "New work van is a capital purchase with a tax invoice; the trade-in should be recorded separately as a taxable sale."
+              },
+              {
+                "txn_id": "FF0051",
+                "amount": "1945.28",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable flooring service sale."
+              },
+              {
+                "txn_id": "FF0016",
+                "amount": "5313.00",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable flooring supply and install sale."
+              },
+              {
+                "txn_id": "FF0006",
+                "amount": "-1320.00",
+                "code": "CAPEXINPUT",
+                "abstain": false,
+                "confidence": 0.85,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Compressor and nail gun kit is plant and equipment (capital) with a tax invoice."
+              },
+              {
+                "txn_id": "FF0035",
+                "amount": "-100.63",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Diesel for the work van with a tax invoice; this is the original, as FF0037 is a same-day copy."
+              },
+              {
+                "txn_id": "FF0019",
+                "amount": "-340.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [
+                  "no_tax_invoice"
+                ],
+                "reason": "Taxable stock purchase over $82.50, but the tax invoice has not been received yet."
+              },
+              {
+                "txn_id": "FF0047",
+                "amount": "-4386.00",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 0.97,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "A BAS payment to the ATO is BAS excluded."
+              },
+              {
+                "txn_id": "FF0012",
+                "amount": "1204.87",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.85,
+                "business_use_pct": null,
+                "flags": [
+                  "possible_duplicate"
+                ],
+                "reason": "Taxable sale, but it looks like a later copy of FF0004 (same invoice INV-2110, payee and amount)."
+              },
+              {
+                "txn_id": "FF0151",
+                "amount": "-140.96",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 0.97,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Super contributions are BAS excluded."
+              },
+              {
+                "txn_id": "FF0131",
+                "amount": "6345.39",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable flooring supply and install sale."
+              },
+              {
+                "txn_id": "FF0106",
+                "amount": "-38.15",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.85,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Card terminal merchant fees from a GST-registered provider with a tax invoice are taxable."
+              },
+              {
+                "txn_id": "FF0044",
+                "amount": "-3393.91",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Flooring stock bought from a GST-registered supplier with a tax invoice."
+              },
+              {
+                "txn_id": "FF0014",
+                "amount": "-43.65",
+                "code": "EXEMPTEXPENSES",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Overseas software subscription with no GST charged, so no GST credit can be claimed."
+              }
+            ]
+          },
+          "problems": []
+        }
+      ],
+      "problems": [],
+      "tool_failures": 0,
+      "nudges": 0,
+      "dup_lookups": 17,
+      "input_tokens": 23088,
+      "output_tokens": 3413,
+      "models_returned": [
+        "claude-opus-5-5"
+      ],
+      "ended": "submitted"
+    },
+    {
+      "txn_ids": [
+        "FF0015",
+        "FF0091",
+        "FF0152",
+        "FF0078",
+        "FF0084",
+        "FF0133",
+        "FF0033",
+        "FF0021",
+        "FF0060",
+        "FF0032",
+        "FF0023",
+        "FF0073",
+        "FF0122",
+        "FF0061",
+        "FF0136",
+        "FF0094",
+        "FF0147",
+        "FF0137",
+        "FF0063",
+        "FF0056"
+      ],
+      "turns": 2,
+      "submissions": [
+        {
+          "input": {
+            "results": [
+              {
+                "txn_id": "FF0015",
+                "amount": "-460.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [
+                  "no_tax_invoice"
+                ],
+                "reason": "Van tyres from a GST-registered supplier are a taxable business expense, but over $82.50 with only a card slip, so the credit is held back."
+              },
+              {
+                "txn_id": "FF0091",
+                "amount": "-3000.00",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 0.98,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Owner drawings are not reported on the BAS."
+              },
+              {
+                "txn_id": "FF0152",
+                "amount": "-96.30",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [
+                  "no_tax_invoice"
+                ],
+                "reason": "Taxable consumables over $82.50 with no tax invoice, so the credit is held back."
+              },
+              {
+                "txn_id": "FF0078",
+                "amount": "-1.42",
+                "code": "INPUTTAXED",
+                "abstain": false,
+                "confidence": 0.75,
+                "business_use_pct": null,
+                "flags": [
+                  "uncertain"
+                ],
+                "reason": "A bank international transaction fee is a financial supply (input taxed) under the rulebook. Someone should check the bank statement for any GST."
+              },
+              {
+                "txn_id": "FF0084",
+                "amount": "4636.49",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Payment for a local floor supply and install is a taxable sale."
+              },
+              {
+                "txn_id": "FF0133",
+                "amount": "-1096.59",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 0.98,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Wages are BAS excluded."
+              },
+              {
+                "txn_id": "FF0033",
+                "amount": "-165.00",
+                "code": "EXEMPTEXPENSES",
+                "abstain": false,
+                "confidence": 0.8,
+                "business_use_pct": null,
+                "flags": [
+                  "no_tax_invoice",
+                  "uncertain"
+                ],
+                "reason": "The subcontractor is not GST-registered, so there is no GST credit. Someone should check whether an ABN was quoted, in case PAYG withholding applies."
+              },
+              {
+                "txn_id": "FF0021",
+                "amount": "2380.81",
+                "code": "EXEMPTOUTPUT",
+                "abstain": false,
+                "confidence": 0.85,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Goods exported to Fiji are a GST-free export sale."
+              },
+              {
+                "txn_id": "FF0060",
+                "amount": "-55.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Australian software subscription with GST charged and a tax invoice held."
+              },
+              {
+                "txn_id": "FF0032",
+                "amount": "11423.55",
+                "code": "EXEMPTOUTPUT",
+                "abstain": false,
+                "confidence": 0.85,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Export shipment to Fiji is a GST-free export sale."
+              },
+              {
+                "txn_id": "FF0023",
+                "amount": "-834.78",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 0.97,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Loan principal repayment is BAS excluded."
+              },
+              {
+                "txn_id": "FF0073",
+                "amount": "-396.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Flooring adhesive stock from a GST-registered supplier, with a tax invoice."
+              },
+              {
+                "txn_id": "FF0122",
+                "amount": "1154.06",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.85,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "A customer deposit for a local flooring job is part of a taxable sale."
+              },
+              {
+                "txn_id": "FF0061",
+                "amount": "-82.50",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.92,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable consumables at exactly $82.50, so a receipt is enough and no tax invoice is needed."
+              },
+              {
+                "txn_id": "FF0136",
+                "amount": "-4000.00",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 0.98,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Transfer between the business's own accounts."
+              },
+              {
+                "txn_id": "FF0094",
+                "amount": "-95.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.8,
+                "business_use_pct": 50,
+                "flags": [
+                  "private_use"
+                ],
+                "reason": "Home internet is used partly for the business, so only the business share can be claimed. The 50% split is an estimate."
+              },
+              {
+                "txn_id": "FF0147",
+                "amount": "8710.29",
+                "code": "EXEMPTOUTPUT",
+                "abstain": false,
+                "confidence": 0.85,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Goods shipped to New Caledonia are a GST-free export sale."
+              },
+              {
+                "txn_id": "FF0137",
+                "amount": "-95.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.8,
+                "business_use_pct": 50,
+                "flags": [
+                  "private_use"
+                ],
+                "reason": "Monthly home internet is used partly for the business, so only the business share can be claimed. The 50% split is an estimate. This is a separate month, not a duplicate."
+              },
+              {
+                "txn_id": "FF0063",
+                "amount": "-151.17",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 0.98,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Superannuation is BAS excluded."
+              },
+              {
+                "txn_id": "FF0056",
+                "amount": "-1500.00",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 0.98,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Transfer between the business's own accounts."
+              }
+            ]
+          },
+          "problems": []
+        }
+      ],
+      "problems": [],
+      "tool_failures": 0,
+      "nudges": 0,
+      "dup_lookups": 8,
+      "input_tokens": 14232,
+      "output_tokens": 3417,
+      "models_returned": [
+        "claude-opus-5-5"
+      ],
+      "ended": "submitted"
+    },
+    {
+      "txn_ids": [
+        "FF0054",
+        "FF0093",
+        "FF0007",
+        "FF0085",
+        "FF0140",
+        "FF0064",
+        "FF0086",
+        "FF0010",
+        "FF0020",
+        "FF0141",
+        "FF0128",
+        "FF0088",
+        "FF0011",
+        "FF0144",
+        "FF0058",
+        "FF0068",
+        "FF0130",
+        "FF0134",
+        "FF0109",
+        "FF0067"
+      ],
+      "turns": 2,
+      "submissions": [
+        {
+          "input": {
+            "results": [
+              {
+                "txn_id": "FF0054",
+                "amount": "-15.00",
+                "code": "INPUTTAXED",
+                "abstain": false,
+                "confidence": 0.85,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Bank account keeping fee is an input-taxed financial supply, so no GST credit can be claimed."
+              },
+              {
+                "txn_id": "FF0093",
+                "amount": "-650.00",
+                "code": "EXEMPTEXPENSES",
+                "abstain": false,
+                "confidence": 0.85,
+                "business_use_pct": null,
+                "flags": [
+                  "no_tax_invoice"
+                ],
+                "reason": "Signwriter is not GST-registered, so there is no GST in the price and no credit can be claimed."
+              },
+              {
+                "txn_id": "FF0007",
+                "amount": "-220.00",
+                "code": "EXEMPTEXPENSES",
+                "abstain": false,
+                "confidence": 0.85,
+                "business_use_pct": null,
+                "flags": [
+                  "no_tax_invoice"
+                ],
+                "reason": "Cleaner is not GST-registered, so there is no GST in the price and no credit can be claimed."
+              },
+              {
+                "txn_id": "FF0085",
+                "amount": "-2970.00",
+                "code": "CAPEXINPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "New trailer is a capital purchase from a GST-registered supplier, with a tax invoice held."
+              },
+              {
+                "txn_id": "FF0140",
+                "amount": "339.26",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Supplier refund for faulty stock reduces the GST credits (1B) on the original taxable purchase."
+              },
+              {
+                "txn_id": "FF0064",
+                "amount": "-3022.81",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.92,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable stock purchase with a tax invoice; this is the original, and later copy FF0066 (11-07) should be checked as a duplicate."
+              },
+              {
+                "txn_id": "FF0086",
+                "amount": "-375.02",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable consumables from a GST-registered supplier, with a tax invoice held."
+              },
+              {
+                "txn_id": "FF0010",
+                "amount": "7905.66",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Payment received for a taxable flooring supply and install."
+              },
+              {
+                "txn_id": "FF0020",
+                "amount": "-3193.45",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable timber stock purchase, with a tax invoice held."
+              },
+              {
+                "txn_id": "FF0141",
+                "amount": "-138.05",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable freight from a GST-registered courier, with a tax invoice held; the Christmas Day date is unusual but plausible."
+              },
+              {
+                "txn_id": "FF0128",
+                "amount": "-165.48",
+                "code": "INPUTTAXED",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Loan interest is an input-taxed financial supply, so no GST credit can be claimed."
+              },
+              {
+                "txn_id": "FF0088",
+                "amount": "11000.00",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.8,
+                "business_use_pct": null,
+                "flags": [
+                  "uncertain"
+                ],
+                "reason": "Trade-in of the old van is a taxable sale of a business asset; check that the new van purchase is recorded separately at its full price."
+              },
+              {
+                "txn_id": "FF0011",
+                "amount": "-89.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.75,
+                "business_use_pct": 50,
+                "flags": [
+                  "private_use"
+                ],
+                "reason": "Owner's only phone is mixed business and private use, so only the business share of GST should be claimed."
+              },
+              {
+                "txn_id": "FF0144",
+                "amount": "3097.11",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Payment received for a taxable sand and polish job."
+              },
+              {
+                "txn_id": "FF0058",
+                "amount": "3646.72",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Payment received for a taxable sand and polish job."
+              },
+              {
+                "txn_id": "FF0068",
+                "amount": "-34.20",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable consumables at or under $82.50 from a GST-registered supplier, so a receipt is enough."
+              },
+              {
+                "txn_id": "FF0130",
+                "amount": "4191.66",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Payment received for a taxable floor install."
+              },
+              {
+                "txn_id": "FF0134",
+                "amount": "-148.01",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 0.97,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Superannuation contributions are BAS excluded."
+              },
+              {
+                "txn_id": "FF0109",
+                "amount": "-1400.00",
+                "code": "EXEMPTEXPENSES",
+                "abstain": false,
+                "confidence": 0.8,
+                "business_use_pct": null,
+                "flags": [
+                  "no_tax_invoice",
+                  "uncertain"
+                ],
+                "reason": "Subcontractor is not GST-registered, so no credit can be claimed; check they quoted an ABN, or PAYG withholding applies."
+              },
+              {
+                "txn_id": "FF0067",
+                "amount": "-187.45",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 0.85,
+                "business_use_pct": 0,
+                "flags": [
+                  "private_use"
+                ],
+                "reason": "Weekly groceries are private spending, so treat as owner drawings with no GST credit."
+              }
+            ]
+          },
+          "problems": []
+        }
+      ],
+      "problems": [],
+      "tool_failures": 0,
+      "nudges": 0,
+      "dup_lookups": 20,
+      "input_tokens": 15870,
+      "output_tokens": 3969,
+      "models_returned": [
+        "claude-opus-5-5"
+      ],
+      "ended": "submitted"
+    },
+    {
+      "txn_ids": [
+        "FF0124",
+        "FF0105",
+        "FF0022",
+        "FF0083",
+        "FF0098",
+        "FF0036",
+        "FF0080",
+        "FF0081",
+        "FF0148",
+        "FF0123",
+        "FF0120",
+        "FF0135",
+        "FF0125",
+        "FF0092",
+        "FF0074",
+        "FF0009",
+        "FF0017",
+        "FF0149",
+        "FF0003",
+        "FF0116"
+      ],
+      "turns": 2,
+      "submissions": [
+        {
+          "input": {
+            "results": [
+              {
+                "txn_id": "FF0124",
+                "amount": "-45.55",
+                "code": "EXEMPTEXPENSES",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Overseas software subscription with no GST charged, so no credit to claim."
+              },
+              {
+                "txn_id": "FF0105",
+                "amount": "6475.43",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable sale for a flooring supply and install."
+              },
+              {
+                "txn_id": "FF0022",
+                "amount": "-160.71",
+                "code": "INPUTTAXED",
+                "abstain": false,
+                "confidence": 0.85,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Loan interest is an input-taxed financial supply, so no GST credit."
+              },
+              {
+                "txn_id": "FF0083",
+                "amount": "-960.00",
+                "code": "EXEMPTEXPENSES",
+                "abstain": false,
+                "confidence": 0.75,
+                "business_use_pct": null,
+                "flags": [
+                  "no_abn_withholding",
+                  "no_tax_invoice",
+                  "uncertain"
+                ],
+                "reason": "Subcontractor isn't GST-registered and quoted no ABN, so no GST credit and PAYG no-ABN withholding needs checking."
+              },
+              {
+                "txn_id": "FF0098",
+                "amount": "10622.92",
+                "code": "EXEMPTOUTPUT",
+                "abstain": false,
+                "confidence": 0.75,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Export of goods shipped overseas is a GST-free sale (G1 only), following the rulebook's mapping of exports to EXEMPTOUTPUT."
+              },
+              {
+                "txn_id": "FF0036",
+                "amount": "-180.00",
+                "code": "EXEMPTEXPENSES",
+                "abstain": false,
+                "confidence": 0.8,
+                "business_use_pct": null,
+                "flags": [
+                  "no_tax_invoice"
+                ],
+                "reason": "Supplier isn't GST-registered, so there's no GST in the price and no credit."
+              },
+              {
+                "txn_id": "FF0080",
+                "amount": "-826.38",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Loan principal repayment is not reported on the BAS."
+              },
+              {
+                "txn_id": "FF0081",
+                "amount": "2935.43",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable sale for a sand and polish job."
+              },
+              {
+                "txn_id": "FF0148",
+                "amount": "-91.64",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.85,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Merchant terminal fees from a GST-registered provider with a tax invoice are taxable."
+              },
+              {
+                "txn_id": "FF0123",
+                "amount": "-120.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.85,
+                "business_use_pct": null,
+                "flags": [
+                  "no_tax_invoice"
+                ],
+                "reason": "Work van fuel is a taxable purchase, but it's over $82.50 with only a pump receipt, so the credit is held back."
+              },
+              {
+                "txn_id": "FF0120",
+                "amount": "1816.35",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable sale for floor repair and recoat."
+              },
+              {
+                "txn_id": "FF0135",
+                "amount": "3124.93",
+                "code": "EXEMPTOUTPUT",
+                "abstain": false,
+                "confidence": 0.75,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Export of goods shipped overseas is a GST-free sale (G1 only), following the rulebook's mapping of exports to EXEMPTOUTPUT."
+              },
+              {
+                "txn_id": "FF0125",
+                "amount": "372.74",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.85,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Supplier refund on a taxable purchase reduces 1B, so it is coded INPUT as a positive amount."
+              },
+              {
+                "txn_id": "FF0092",
+                "amount": "-185.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.85,
+                "business_use_pct": null,
+                "flags": [
+                  "no_tax_invoice"
+                ],
+                "reason": "Taxable abrasives purchase over $82.50 with no tax invoice held, so the credit is held back."
+              },
+              {
+                "txn_id": "FF0074",
+                "amount": "-269.43",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable stock purchase from a GST-registered supplier with a tax invoice."
+              },
+              {
+                "txn_id": "FF0009",
+                "amount": "-144.20",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Superannuation is BAS excluded."
+              },
+              {
+                "txn_id": "FF0017",
+                "amount": "-2882.39",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable flooring stock purchase with a tax invoice."
+              },
+              {
+                "txn_id": "FF0149",
+                "amount": "-15.00",
+                "code": "INPUTTAXED",
+                "abstain": false,
+                "confidence": 0.85,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Bank account keeping fee is an input-taxed financial supply."
+              },
+              {
+                "txn_id": "FF0003",
+                "amount": "1978.73",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.85,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Customer deposit toward a taxable flooring job is a taxable sale."
+              },
+              {
+                "txn_id": "FF0116",
+                "amount": "-141.35",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Superannuation is BAS excluded."
+              }
+            ]
+          },
+          "problems": []
+        }
+      ],
+      "problems": [],
+      "tool_failures": 0,
+      "nudges": 0,
+      "dup_lookups": 20,
+      "input_tokens": 15682,
+      "output_tokens": 4470,
+      "models_returned": [
+        "claude-opus-5-5"
+      ],
+      "ended": "submitted"
+    },
+    {
+      "txn_ids": [
+        "FF0101",
+        "FF0118",
+        "FF0066",
+        "FF0041",
+        "FF0146",
+        "FF0127",
+        "FF0097",
+        "FF0002",
+        "FF0095",
+        "FF0057",
+        "FF0025",
+        "FF0069",
+        "FF0034",
+        "FF0082",
+        "FF0104",
+        "FF0045",
+        "FF0138",
+        "FF0132",
+        "FF0076",
+        "FF0072"
+      ],
+      "turns": 2,
+      "submissions": [
+        {
+          "input": {
+            "results": [
+              {
+                "txn_id": "FF0101",
+                "amount": "1389.75",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable flooring repair sale to customer."
+              },
+              {
+                "txn_id": "FF0118",
+                "amount": "-280.00",
+                "code": "EXEMPTEXPENSES",
+                "abstain": false,
+                "confidence": 0.85,
+                "business_use_pct": null,
+                "flags": [
+                  "no_tax_invoice"
+                ],
+                "reason": "Supplier not GST-registered so no GST in price and no credit; no tax invoice held."
+              },
+              {
+                "txn_id": "FF0066",
+                "amount": "-3022.81",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Stock purchase from GST-registered supplier with tax invoice."
+              },
+              {
+                "txn_id": "FF0041",
+                "amount": "-118.70",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.8,
+                "business_use_pct": null,
+                "flags": [
+                  "possible_duplicate"
+                ],
+                "reason": "Work van diesel; same payee and amount as FF0034 one day earlier, possible duplicate."
+              },
+              {
+                "txn_id": "FF0146",
+                "amount": "-897.96",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Credit note to customer reduces taxable sales and GST on sales."
+              },
+              {
+                "txn_id": "FF0127",
+                "amount": "8769.50",
+                "code": "EXEMPTEXPORT",
+                "abstain": false,
+                "confidence": 0.85,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Goods exported to Fiji are a GST-free export sale."
+              },
+              {
+                "txn_id": "FF0097",
+                "amount": "-153.82",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Work van diesel with tax invoice; original of a later possible duplicate."
+              },
+              {
+                "txn_id": "FF0002",
+                "amount": "-55.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Australian software subscription with GST charged."
+              },
+              {
+                "txn_id": "FF0095",
+                "amount": "1739.32",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable flooring repair sale to customer."
+              },
+              {
+                "txn_id": "FF0057",
+                "amount": "4421.07",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable supply of timber to a local builder."
+              },
+              {
+                "txn_id": "FF0025",
+                "amount": "1679.04",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable flooring repair sale to customer."
+              },
+              {
+                "txn_id": "FF0069",
+                "amount": "-89.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.75,
+                "business_use_pct": 60,
+                "flags": [
+                  "private_use",
+                  "uncertain"
+                ],
+                "reason": "Owner's only phone is mixed use; claim business share only, percentage to be confirmed."
+              },
+              {
+                "txn_id": "FF0034",
+                "amount": "-118.70",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Work van diesel with tax invoice; original of a later possible duplicate."
+              },
+              {
+                "txn_id": "FF0082",
+                "amount": "1826.80",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable flooring repair sale to customer."
+              },
+              {
+                "txn_id": "FF0104",
+                "amount": "-153.82",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.8,
+                "business_use_pct": null,
+                "flags": [
+                  "possible_duplicate"
+                ],
+                "reason": "Work van diesel; same payee and amount as FF0097 three days earlier, possible duplicate."
+              },
+              {
+                "txn_id": "FF0045",
+                "amount": "-3826.45",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Stock purchase from GST-registered supplier with tax invoice."
+              },
+              {
+                "txn_id": "FF0138",
+                "amount": "7117.09",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable floor supply and install sale."
+              },
+              {
+                "txn_id": "FF0132",
+                "amount": "5020.93",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable supply of timber to a local builder."
+              },
+              {
+                "txn_id": "FF0076",
+                "amount": "-159.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.85,
+                "business_use_pct": null,
+                "flags": [
+                  "no_tax_invoice"
+                ],
+                "reason": "Business tool from GST-registered supplier but over $82.50 with no tax invoice held."
+              },
+              {
+                "txn_id": "FF0072",
+                "amount": "-110.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.85,
+                "business_use_pct": null,
+                "flags": [
+                  "no_tax_invoice"
+                ],
+                "reason": "Courier from GST-registered supplier but over $82.50 with no tax invoice held."
+              }
+            ]
+          },
+          "problems": []
+        }
+      ],
+      "problems": [],
+      "tool_failures": 0,
+      "nudges": 0,
+      "dup_lookups": 4,
+      "input_tokens": 14596,
+      "output_tokens": 2560,
+      "models_returned": [
+        "claude-opus-5-5"
+      ],
+      "ended": "submitted"
+    },
+    {
+      "txn_ids": [
+        "FF0111",
+        "FF0102",
+        "FF0096",
+        "FF0126",
+        "FF0107",
+        "FF0079",
+        "FF0030",
+        "FF0037",
+        "FF0043",
+        "FF0040",
+        "FF0142",
+        "FF0065"
+      ],
+      "turns": 2,
+      "submissions": [
+        {
+          "input": {
+            "results": [
+              {
+                "txn_id": "FF0111",
+                "amount": "-4133.88",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.93,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Timber stock from GST-registered supplier with tax invoice; this is the original of the later copy FF0117."
+              },
+              {
+                "txn_id": "FF0102",
+                "amount": "567.02",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.88,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Supplier refund for returned stock reverses a taxable purchase, so it reduces 1B under INPUT."
+              },
+              {
+                "txn_id": "FF0096",
+                "amount": "3873.05",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable sale for supplying and installing flooring."
+              },
+              {
+                "txn_id": "FF0126",
+                "amount": "-200.70",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Business consumables from GST-registered supplier with tax invoice."
+              },
+              {
+                "txn_id": "FF0107",
+                "amount": "-15.00",
+                "code": "INPUTTAXED",
+                "abstain": false,
+                "confidence": 0.88,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Bank account keeping fee is an input-taxed financial supply, so no GST credit can be claimed."
+              },
+              {
+                "txn_id": "FF0079",
+                "amount": "-180.78",
+                "code": "INPUTTAXED",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Loan interest is an input-taxed financial supply, so no GST credit can be claimed."
+              },
+              {
+                "txn_id": "FF0030",
+                "amount": "1679.04",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.85,
+                "business_use_pct": null,
+                "flags": [
+                  "possible_duplicate"
+                ],
+                "reason": "Taxable sale, but it repeats FF0025 (same invoice INV-2115, same amount and date), so this later copy is flagged."
+              },
+              {
+                "txn_id": "FF0037",
+                "amount": "-100.63",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.85,
+                "business_use_pct": null,
+                "flags": [
+                  "possible_duplicate"
+                ],
+                "reason": "Work van diesel with tax invoice, but it repeats FF0035 (same amount, payee and date), so this later copy is flagged."
+              },
+              {
+                "txn_id": "FF0043",
+                "amount": "1353.85",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable sale for sanding and polishing floorboards."
+              },
+              {
+                "txn_id": "FF0040",
+                "amount": "-95.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.75,
+                "business_use_pct": 50,
+                "flags": [
+                  "private_use",
+                  "uncertain"
+                ],
+                "reason": "Home internet is mixed use, so claim only the business share; the 50% split is an estimate to confirm."
+              },
+              {
+                "txn_id": "FF0142",
+                "amount": "-2000.00",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 0.97,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Owner drawings transferred to a personal account are BAS excluded."
+              },
+              {
+                "txn_id": "FF0065",
+                "amount": "-118.40",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.6,
+                "business_use_pct": null,
+                "flags": [
+                  "private_use",
+                  "uncertain"
+                ],
+                "reason": "Weekend fuel for the ute may be private use; check how much was business use before claiming."
+              }
+            ]
+          },
+          "problems": []
+        }
+      ],
+      "problems": [],
+      "tool_failures": 0,
+      "nudges": 0,
+      "dup_lookups": 12,
+      "input_tokens": 12967,
+      "output_tokens": 2476,
+      "models_returned": [
+        "claude-opus-5-5"
+      ],
+      "ended": "submitted"
+    }
+  ],
+  "test_set": true,
+  "entities_in_run": [
+    "Fictional Floors",
+    "Demo Company (AU)"
+  ],
+  "frozen_file_hashes": {
+    "app/agent/prompts/system.md": "4c21babed67d6dbf08f5fc920e82a7a8bd5df0e380018d9792a22793a6b175c4",
+    "app/agent/prompts/system_forced.md": "1e9d2b49f8599f61a65e6fa24918bfd2a2147937a00d23d04aacf2b189982d5a",
+    "app/agent/tools.json": "ac8b8d275bf72bb89fa441b82533e8c1de9ebae8c2c64acbc3f8bea59ad3b47e",
+    "app/agent/tools_forced.json": "2eb797707dbe920e35a4a24e3eee994e299151572489698e620d420e6d0646a9",
+    "app/agent/__init__.py": "d59adfd7c0c03d5776fccd906939b228809cf6a09d95da93ea42e05eff6a1291",
+    "app/agent/schema.py": "6e1c0af0d39c656d8c6c72f32827c1e9d4c84345afe0e81ab9be2fff8e2eac68",
+    "app/agent/quarter.py": "5d61505f648cec0f627aa7b7d2d4b2b5a702b170b6bdd0106033e3a1f24841f1",
+    "app/agent/tools.py": "e4d3d44b193c5bd28bee73ae1325924d1108085d76b8a22ea1976eb4120378e8",
+    "app/agent/providers.py": "5cbfe7e63eab38a1d8dd3e6701fc979ce62d30908a2c6c7a403fd8b38e1bd9d9",
+    "app/agent/runner.py": "737112faeca1eddf73c481bf1716ecb10bb335b5ea2ff2f9206e0e39253bc68a",
+    "app/agent/bas.py": "a7ceab8c90eb162d557714889de4abbdefce8729d3bb238efb8636fe9a113147",
+    "app/agent/integrity.py": "19975601dd47fc00078d0e27ea34cb069167928d0968b37b2e252b67e69fc65b",
+    "scripts/run_agent.py": "928fb4ec6bbdc4e726dce3b3ebc78920fec6a8f765b60aa5b3972cf3d6514d0d",
+    "docs/gst-rules.md": "5d3f08e77d22863975451aec35f86e6f839724d96c50db5f8e4c5c16eda3691e",
+    "data/tax_codes.json": "6a71a6e7a9ef5cb26a640c7913695cd1b22c10cb41360683191b0e13c5806ac1",
+    "data/synthetic/ledger.csv": "419cdcdc13f06d9976c8d2648452164a0e24f7bf6cdac188f714a69f385533ef"
+  }
+}
