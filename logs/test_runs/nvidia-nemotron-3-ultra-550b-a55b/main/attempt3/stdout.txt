@@ -1,0 +1,24 @@
+Fictional Floors: 152 rows, nvidia nvidia/nemotron-3-ultra-550b-a55b (returned ['nvidia/nemotron-3-ultra-550b-a55b'], temperature 0), 779.22s (0s rate-limit waits), 176636+6877 tokens
+  tool failures 0, transport retries 2, rate-limit waits 0, made-up items 0, missing 132, abstained 0, FAILED: exceeded 4-hour limit: waiting 2s would pass the run's 4-hour limit
+  FF0089   BASEXCLUDED    1.00 -                              Wages are BAS excluded (not reported on BAS).
+  FF0024   EXEMPTEXPENSES 0.90 no_tax_invoice                 Purchase from non-GST-registered supplier; no GST in price, so GST-fre
+  FF0113   OUTPUT         0.95 -                              Credit note refund to customer for taxable sale; reduces G1 and 1A (ne
+  FF0004   OUTPUT         0.95 -                              Taxable sale (floor repair and recoat).
+  FF0039   BASEXCLUDED    1.00 -                              Superannuation is BAS excluded.
+  FF0001   OUTPUT         0.95 -                              Taxable sale (supply and install engineered oak).
+  FF0029   OUTPUT         0.95 -                              Credit note refund to customer for taxable sale; reduces G1 and 1A (ne
+  FF0018   CAPEXINPUT     0.95 -                              Capital purchase (dust extraction unit, plant & equipment).
+  FF0103   BASEXCLUDED    0.95 private_use                    Family movie tickets are private spending, not business-related.
+  FF0050   EXEMPTOUTPUT   0.90 -                              Export sale to NZ; GST-free income.
+  FF0005   CAPEXINPUT     0.95 -                              Capital purchase (drum floor sanding machine, plant & equipment).
+  FF0026   INPUT          0.95 -                              Business purchase of consumables (sanding belts and discs) with GST.
+  FF0077   INPUT          0.95 -                              Business purchase of materials (engineered oak boards) with GST.
+  FF0052   OUTPUT         0.95 -                              Taxable sale (spotted gum floating floor install).
+  FF0117   INPUT          0.95 possible_duplicate             Business purchase of materials (spotted gum T&G) with GST. Duplicate o
+  FF0150   BASEXCLUDED    1.00 -                              Wages are BAS excluded.
+  FF0046   INPUT          0.95 possible_duplicate             Business purchase of materials (hybrid planks and underlay) with GST. 
+  FF0070   INPUT          0.90 no_tax_invoice                 Business purchase (underlay roll) with GST; over $82.50 but no tax inv
+  FF0062   BASEXCLUDED    1.00 -                              Wages are BAS excluded.
+  FF0048   OUTPUT         0.95 -                              Taxable sale (spotted gum floating floor install).
+  BAS: G1 23672.11  1A 1133.99  1B 1200.62  (held back 22.50 on 1 rows; excluded 2 duplicates, 0 out of period; 132 need review)
+  -> logs/runs/20261222T214022Z_nvidia-nemotron-3-ultra-550b-a55b_fictional-floors.json

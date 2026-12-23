@@ -1,0 +1,4199 @@
+{
+  "entity": "Demo Company (AU)",
+  "period": [
+    "2026-10-01",
+    "2026-12-31"
+  ],
+  "source_file": "data/labels/to_label.csv",
+  "rows": 150,
+  "provider": "nvidia",
+  "model_requested": "nvidia/nemotron-3-ultra-550b-a55b",
+  "models_returned": [
+    "nvidia/nemotron-3-ultra-550b-a55b"
+  ],
+  "temperature_used": "0",
+  "settings": {
+    "max_tokens": 32000,
+    "temperature": 0,
+    "base_url": "https://integrate.api.nvidia.com/v1"
+  },
+  "allow_abstain": true,
+  "batch_size": 20,
+  "started_utc": "2026-12-22T11:21:41+00:00",
+  "wall_seconds": 777.94,
+  "input_tokens": 524922,
+  "output_tokens": 68011,
+  "transport_retries": 0,
+  "rate_limit_waits": [],
+  "rate_limit_wait_seconds": 0,
+  "wall_seconds_excluding_rate_limit_waits": 777.94,
+  "failed": null,
+  "tool_failures": 2,
+  "made_up_items": {
+    "amount_mismatch": 1
+  },
+  "missing": [],
+  "abstained": [
+    "BT-2cb7ab09-1"
+  ],
+  "results": [
+    {
+      "txn_id": "BT-2793c990-1",
+      "amount": "-12.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [
+        "possible_duplicate"
+      ],
+      "reason": "Parking expense under $82.50, GST likely included; duplicate of earlier transaction"
+    },
+    {
+      "txn_id": "BILL-29b8e09d-1",
+      "amount": "-1181.25",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.7,
+      "business_use_pct": null,
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "Commercial rent likely taxable but supplier GST status and tax invoice not confirmed"
+    },
+    {
+      "txn_id": "INV-4edbf6d5-1",
+      "amount": "10.00",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [
+        "wrong_code_in_xero"
+      ],
+      "reason": "Sales invoice line for courier charge should be OUTPUT not INPUT"
+    },
+    {
+      "txn_id": "BT-8a211e3a-2",
+      "amount": "-2400.00",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 1.0,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Wages are BAS excluded"
+    },
+    {
+      "txn_id": "BILL-e9cb9ecb-1",
+      "amount": "-324.50",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.8,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Power bill typically includes GST; tax invoice status unknown but not explicitly false"
+    },
+    {
+      "txn_id": "BT-780b26ad-1",
+      "amount": "-12.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [
+        "possible_duplicate"
+      ],
+      "reason": "Parking expense under $82.50; duplicate of earlier transaction"
+    },
+    {
+      "txn_id": "INV-38a6634d-1",
+      "amount": "4200.00",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 1.0,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable project management services"
+    },
+    {
+      "txn_id": "BT-c2f75c53-1",
+      "amount": "-11.50",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [
+        "wrong_code_in_xero"
+      ],
+      "reason": "Cafe coffee is taxable (GST applies), not GST-free"
+    },
+    {
+      "txn_id": "BILL-b1e53910-1",
+      "amount": "-132.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.6,
+      "business_use_pct": null,
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "Subscription GST treatment unclear; Heritage Trust may be GST-free or input-taxed"
+    },
+    {
+      "txn_id": "BT-6f2eb7db-1",
+      "amount": "-1800.00",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 1.0,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Wages are BAS excluded"
+    },
+    {
+      "txn_id": "CN-3bffc09b-1",
+      "amount": "-26.40",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Credit note for taxable service reduces GST on sales"
+    },
+    {
+      "txn_id": "BT-06bd517e-2",
+      "amount": "540.00",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Tax refund/withholding adjustment not reported on BAS"
+    },
+    {
+      "txn_id": "BT-923876b8-1",
+      "amount": "-49.99",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.7,
+      "business_use_pct": null,
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "Microsoft subscription may or may not include GST; assume INPUT but verify"
+    },
+    {
+      "txn_id": "INV-76e3f056-1",
+      "amount": "550.00",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 1.0,
+      "business_use_pct": null,
+      "flags": [
+        "out_of_period"
+      ],
+      "reason": "Date 2026-09-20 is before BAS quarter Oct-Dec 2026"
+    },
+    {
+      "txn_id": "BT-a3169a26-1",
+      "amount": "-12.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.6,
+      "business_use_pct": 50,
+      "flags": [
+        "private_use",
+        "uncertain"
+      ],
+      "reason": "7-Eleven purchase may be private; business purpose not clear"
+    },
+    {
+      "txn_id": "BILL-dba2f021-1",
+      "amount": "-331.10",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.8,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Power bill typically includes GST"
+    },
+    {
+      "txn_id": "INV-aa0173af-1",
+      "amount": "4620.00",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 1.0,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable project management services"
+    },
+    {
+      "txn_id": "BT-af7ba75d-1",
+      "amount": "-12.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Parking expense under $82.50, GST likely included"
+    },
+    {
+      "txn_id": "INV-5aa9451d-2",
+      "amount": "385.00",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 1.0,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable development services"
+    },
+    {
+      "txn_id": "INV-b75b3928-1",
+      "amount": "550.00",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 1.0,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable training services"
+    },
+    {
+      "txn_id": "INV-9868b472-1",
+      "amount": "550.00",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable sale of IT support services."
+    },
+    {
+      "txn_id": "BT-ba882bb3-1",
+      "amount": "-10.50",
+      "code": "INPUTTAXED",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [
+        "out_of_period",
+        "wrong_code_in_xero"
+      ],
+      "reason": "Bank fee is input-taxed; also outside BAS quarter."
+    },
+    {
+      "txn_id": "BT-01843822-1",
+      "amount": "-12.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.85,
+      "business_use_pct": null,
+      "flags": [
+        "possible_duplicate"
+      ],
+      "reason": "Parking expense under $82.50; duplicate of earlier transaction in quarter."
+    },
+    {
+      "txn_id": "BILL-86102312-1",
+      "amount": "-54.13",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable purchase of internet services."
+    },
+    {
+      "txn_id": "BT-61f93c86-1",
+      "amount": "-12.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.85,
+      "business_use_pct": null,
+      "flags": [
+        "possible_duplicate"
+      ],
+      "reason": "Parking expense under $82.50; duplicate of earlier transaction in quarter."
+    },
+    {
+      "txn_id": "BILL-7dae876a-1",
+      "amount": "-200.00",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [
+        "wrong_code_in_xero"
+      ],
+      "reason": "Refundable bond is not a purchase; it's a deposit (BAS excluded)."
+    },
+    {
+      "txn_id": "BT-a7ba6596-2",
+      "amount": "-2500.00",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Wages are BAS excluded."
+    },
+    {
+      "txn_id": "BT-5fd888db-1",
+      "amount": "540.00",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 0.8,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Tax refund or PAYG credit is BAS excluded."
+    },
+    {
+      "txn_id": "BILL-07c863d4-3",
+      "amount": "-281.60",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.8,
+      "business_use_pct": null,
+      "flags": [
+        "out_of_period"
+      ],
+      "reason": "Stationery purchase but outside BAS quarter."
+    },
+    {
+      "txn_id": "BT-57dd8e40-1",
+      "amount": "562.00",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 0.8,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Tax refund or PAYG credit is BAS excluded."
+    },
+    {
+      "txn_id": "BILL-a3bc62ef-1",
+      "amount": "-411.35",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable purchase of car service."
+    },
+    {
+      "txn_id": "BILL-935fc854-1",
+      "amount": "-53.90",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable purchase of software subscription."
+    },
+    {
+      "txn_id": "BILL-65dc4bc9-1",
+      "amount": "-130.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable purchase of room hire."
+    },
+    {
+      "txn_id": "BT-b16ff27f-1",
+      "amount": "405.00",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 0.8,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Tax refund or PAYG credit is BAS excluded."
+    },
+    {
+      "txn_id": "BT-5978fde7-1",
+      "amount": "-12.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.85,
+      "business_use_pct": null,
+      "flags": [
+        "possible_duplicate"
+      ],
+      "reason": "Parking expense under $82.50; duplicate of earlier transaction in quarter."
+    },
+    {
+      "txn_id": "BILL-c12aff7e-1",
+      "amount": "-2166.99",
+      "code": "CAPEXINPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [
+        "wrong_code_in_xero"
+      ],
+      "reason": "Laptop is a capital purchase; use CAPEXINPUT not INPUT."
+    },
+    {
+      "txn_id": "BILL-166f0588-1",
+      "amount": "-75.90",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable purchase of security services."
+    },
+    {
+      "txn_id": "BT-75c8230f-2",
+      "amount": "-1800.00",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Wages are BAS excluded."
+    },
+    {
+      "txn_id": "CN-7df8949c-1",
+      "amount": "218.90",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.85,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Supplier credit note for undelivered goods; reduces GST credits."
+    },
+    {
+      "txn_id": "INV-1d1ba340-1",
+      "amount": "550.00",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [
+        "out_of_period"
+      ],
+      "reason": "Taxable sale but outside BAS quarter."
+    },
+    {
+      "txn_id": "BT-3d6d8e40-1",
+      "amount": "540.00",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 0.7,
+      "business_use_pct": null,
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "Money in from individual with 'less tax' description; likely non-business receipt (e.g. loan repayment) but purpose unclear."
+    },
+    {
+      "txn_id": "BT-4b4db101-1",
+      "amount": "-5.50",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 0.8,
+      "business_use_pct": 0,
+      "flags": [
+        "private_use",
+        "wrong_code_in_xero"
+      ],
+      "reason": "Small 7-Eleven purchase described as 'Misc corner store' appears personal; private spending is BAS excluded."
+    },
+    {
+      "txn_id": "BT-6dcdeb51-1",
+      "amount": "3500.00",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 1.0,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Transfer from business savings account is a transfer between own accounts, BAS excluded."
+    },
+    {
+      "txn_id": "BT-37c2c015-2",
+      "amount": "-2500.00",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 1.0,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Wages payment is BAS excluded."
+    },
+    {
+      "txn_id": "INV-962ef33f-1",
+      "amount": "1100.00",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [
+        "out_of_period"
+      ],
+      "reason": "Taxable sale but dated 2026-09-29, before the BAS quarter (2026-10-01 to 2026-12-31)."
+    },
+    {
+      "txn_id": "BT-b31c70ed-1",
+      "amount": "-50.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.7,
+      "business_use_pct": null,
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "Flowers for reception could be business expense (office/client area) with GST; under $82.50 so receipt sufficient."
+    },
+    {
+      "txn_id": "INV-4b9afceb-1",
+      "amount": "3575.00",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 1.0,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable sale within quarter."
+    },
+    {
+      "txn_id": "INV-3fcb9847-1",
+      "amount": "550.00",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 1.0,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable sale within quarter."
+    },
+    {
+      "txn_id": "BT-06cfdf79-1",
+      "amount": "-12.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.8,
+      "business_use_pct": null,
+      "flags": [
+        "possible_duplicate"
+      ],
+      "reason": "Parking expense likely business with GST; same payee and amount appears on 2026-12-10 and 2026-12-16, so this may be a duplicate."
+    },
+    {
+      "txn_id": "BILL-827df103-2",
+      "amount": "-4400.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [
+        "out_of_period"
+      ],
+      "reason": "Taxable purchase but dated 2025-11-20, before the BAS quarter."
+    },
+    {
+      "txn_id": "BT-6950422b-1",
+      "amount": "97.05",
+      "code": "INPUTTAXED",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [
+        "wrong_code_in_xero"
+      ],
+      "reason": "Interest received is an input-taxed sale (reported in G1 only), not BAS excluded."
+    },
+    {
+      "txn_id": "BT-2cb7ab09-1",
+      "amount": "-4500.00",
+      "code": null,
+      "abstain": true,
+      "confidence": 0.5,
+      "business_use_pct": null,
+      "flags": [
+        "uncertain",
+        "wrong_code_in_xero"
+      ],
+      "reason": "Bank wire to a financial institution; could be loan principal (BAS excluded) or interest (input taxed) or a purchase. Purpose unknown, cannot determine correct code."
+    },
+    {
+      "txn_id": "INV-4fad1af2-1",
+      "amount": "550.00",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [
+        "out_of_period",
+        "possible_duplicate"
+      ],
+      "reason": "Taxable sale but dated 2026-09-20 (out of period); another invoice with same payee, description, amount and date exists."
+    },
+    {
+      "txn_id": "BILL-f9c857eb-1",
+      "amount": "-385.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Power bill is a taxable purchase with GST; over $82.50 so tax invoice required (not confirmed)."
+    },
+    {
+      "txn_id": "BT-a7ba6596-1",
+      "amount": "562.00",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 0.7,
+      "business_use_pct": null,
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "Money in from employee with 'less tax' description; likely non-business receipt but purpose unclear."
+    },
+    {
+      "txn_id": "CN-371cd138-1",
+      "amount": "-550.00",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [
+        "out_of_period"
+      ],
+      "reason": "Credit note reversing a taxable sale; dated 2026-09-29 (out of period)."
+    },
+    {
+      "txn_id": "CN-4f67130a-1",
+      "amount": "200.00",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [
+        "wrong_code_in_xero"
+      ],
+      "reason": "Bond refund is a return of a security deposit (no GST), not a GST-free purchase; BAS excluded."
+    },
+    {
+      "txn_id": "INV-c3380b96-1",
+      "amount": "550.00",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 1.0,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable sale within quarter."
+    },
+    {
+      "txn_id": "BT-dd4515c0-1",
+      "amount": "-6.00",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 0.8,
+      "business_use_pct": 0,
+      "flags": [
+        "private_use",
+        "wrong_code_in_xero"
+      ],
+      "reason": "Small 7-Eleven purchase described as 'Misc corner store' appears personal; private spending is BAS excluded."
+    },
+    {
+      "txn_id": "INV-ab63738a-1",
+      "amount": "550.00",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 1.0,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable sale within quarter."
+    },
+    {
+      "txn_id": "BT-b8f55de1-1",
+      "amount": "-12.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [
+        "possible_duplicate"
+      ],
+      "reason": "Parking expense, taxable purchase; duplicate of 2026-11-22 transaction"
+    },
+    {
+      "txn_id": "INV-a9f765e6-1",
+      "amount": "550.00",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 1.0,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable sale of desktop/network support services"
+    },
+    {
+      "txn_id": "BILL-54585f46-1",
+      "amount": "-2500.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Design prototypes for advertising, taxable business purchase"
+    },
+    {
+      "txn_id": "BILL-f9a7c608-1",
+      "amount": "-220.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Office cleaning service, taxable purchase"
+    },
+    {
+      "txn_id": "INV-4d392ad7-1",
+      "amount": "330.00",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 1.0,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Website creation service, taxable sale"
+    },
+    {
+      "txn_id": "BT-6a794e9d-1",
+      "amount": "-12.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [
+        "possible_duplicate"
+      ],
+      "reason": "Parking expense, taxable purchase; duplicate of 2026-11-27 transaction"
+    },
+    {
+      "txn_id": "BT-06a786c2-1",
+      "amount": "-1650.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [
+        "out_of_period"
+      ],
+      "reason": "Property agency payment (likely rent), taxable purchase but date 2026-09-24 is before BAS quarter"
+    },
+    {
+      "txn_id": "BT-f00afe16-1",
+      "amount": "-17.23",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.7,
+      "business_use_pct": null,
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "Woolworths misc supplies, likely taxable but could include GST-free items; human should verify"
+    },
+    {
+      "txn_id": "BT-6f2eb7db-2",
+      "amount": "405.00",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 0.6,
+      "business_use_pct": null,
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "Positive amount from Tracy Green described as 'less tax'; unclear nature, possibly non-business receipt"
+    },
+    {
+      "txn_id": "BT-7fd77099-1",
+      "amount": "540.00",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 0.6,
+      "business_use_pct": null,
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "Positive amount from Oliver Gray described as 'less tax'; unclear nature, possibly non-business receipt"
+    },
+    {
+      "txn_id": "INV-f571c38b-1",
+      "amount": "1496.00",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 1.0,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Project management services, taxable sale"
+    },
+    {
+      "txn_id": "BT-f9797db4-1",
+      "amount": "-10.50",
+      "code": "INPUTTAXED",
+      "abstain": false,
+      "confidence": 1.0,
+      "business_use_pct": null,
+      "flags": [
+        "wrong_code_in_xero"
+      ],
+      "reason": "Bank fee is input-taxed, not GST-free; Xero had EXEMPTEXPENSES"
+    },
+    {
+      "txn_id": "INV-a6894ca0-1",
+      "amount": "1320.00",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 1.0,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Website redesign project, taxable sale"
+    },
+    {
+      "txn_id": "BILL-766d1289-1",
+      "amount": "-35.75",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 1.0,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "ADSL internet service, taxable purchase"
+    },
+    {
+      "txn_id": "BILL-b0344791-1",
+      "amount": "-148.50",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 1.0,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Company car park rental, taxable purchase"
+    },
+    {
+      "txn_id": "BILL-bfbb7c45-1",
+      "amount": "-1485.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Professional association subscription, taxable business purchase"
+    },
+    {
+      "txn_id": "BT-7fd77099-2",
+      "amount": "-2400.00",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 1.0,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Gross wages payment, BAS excluded"
+    },
+    {
+      "txn_id": "BT-34440b5b-1",
+      "amount": "3500.00",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 1.0,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Transfer between own bank accounts, BAS excluded"
+    },
+    {
+      "txn_id": "BT-bc248953-1",
+      "amount": "39.50",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Supplier refund for toner purchase, reduces GST credit (1B)"
+    },
+    {
+      "txn_id": "BT-4b98bb06-1",
+      "amount": "-300.00",
+      "code": "INPUTTAXED",
+      "abstain": false,
+      "confidence": 1.0,
+      "business_use_pct": null,
+      "flags": [
+        "wrong_code_in_xero"
+      ],
+      "reason": "Bank account maintenance fee is input-taxed, not GST-free; Xero had EXEMPTEXPENSES"
+    },
+    {
+      "txn_id": "BILL-625ffe1b-1",
+      "amount": "-104.50",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Business service purchase with GST, amount over $82.50"
+    },
+    {
+      "txn_id": "BILL-6ed1420c-1",
+      "amount": "-108.60",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Electricity bill, business expense with GST"
+    },
+    {
+      "txn_id": "BILL-c011f4e5-1",
+      "amount": "-220.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Office cleaning service, taxable purchase"
+    },
+    {
+      "txn_id": "BT-7c25ec61-1",
+      "amount": "-65.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Fuel for company car, business expense under $82.50"
+    },
+    {
+      "txn_id": "BT-e84d6506-1",
+      "amount": "-8.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.5,
+      "business_use_pct": 50,
+      "flags": [
+        "private_use",
+        "uncertain"
+      ],
+      "reason": "Convenience store purchase, possibly private; business share estimated 50%"
+    },
+    {
+      "txn_id": "INV-5613938b-1",
+      "amount": "550.00",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [
+        "out_of_period"
+      ],
+      "reason": "Taxable sale but dated 2026-09-20, before BAS quarter"
+    },
+    {
+      "txn_id": "INV-0e64a623-1",
+      "amount": "825.00",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable sale within quarter"
+    },
+    {
+      "txn_id": "BT-b16ff27f-2",
+      "amount": "-1800.00",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 1.0,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Wages payment, BAS excluded"
+    },
+    {
+      "txn_id": "BILL-00c9511b-1",
+      "amount": "-35.75",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Internet service, business expense under $82.50"
+    },
+    {
+      "txn_id": "INV-55181e42-1",
+      "amount": "4620.00",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [
+        "out_of_period"
+      ],
+      "reason": "Taxable sale but dated 2025-10-20, before BAS quarter"
+    },
+    {
+      "txn_id": "CN-482c018b-1",
+      "amount": "-385.00",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Credit note on taxable sale, reduces G1 and 1A"
+    },
+    {
+      "txn_id": "INV-e3d96555-1",
+      "amount": "495.00",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [
+        "out_of_period",
+        "possible_duplicate"
+      ],
+      "reason": "Taxable sale but dated 2026-09-26, before BAS quarter; duplicate with INV-e3d96555-3 same date/amount"
+    },
+    {
+      "txn_id": "BILL-387db692-1",
+      "amount": "-170.50",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Office cleaning service, taxable purchase"
+    },
+    {
+      "txn_id": "BT-868eaff0-1",
+      "amount": "-12.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.6,
+      "business_use_pct": 80,
+      "flags": [
+        "possible_duplicate",
+        "private_use",
+        "uncertain"
+      ],
+      "reason": "Parking fee, possibly business; multiple similar transactions nearby; business share estimated 80%"
+    },
+    {
+      "txn_id": "BT-e4834726-2",
+      "amount": "-2500.00",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 1.0,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Wages payment, BAS excluded"
+    },
+    {
+      "txn_id": "INV-9271afac-1",
+      "amount": "105.60",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Sale of golf balls, taxable sale within quarter"
+    },
+    {
+      "txn_id": "BILL-4ad1ec01-1",
+      "amount": "-170.50",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Office cleaning service, taxable purchase"
+    },
+    {
+      "txn_id": "BT-0c7ef702-1",
+      "amount": "-21.90",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Magazine subscription for office, business expense under $82.50"
+    },
+    {
+      "txn_id": "INV-7be9956d-1",
+      "amount": "6160.00",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Project management services, taxable sale within quarter"
+    },
+    {
+      "txn_id": "BT-8a211e3a-1",
+      "amount": "540.00",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 0.8,
+      "business_use_pct": null,
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "Receipt described 'less tax', likely tax refund or non-business receipt, BAS excluded"
+    },
+    {
+      "txn_id": "BILL-84f25a8b-1",
+      "amount": "-220.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Business cleaning service, GST-registered supplier assumed"
+    },
+    {
+      "txn_id": "BT-d11089b1-1",
+      "amount": "-65.20",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.8,
+      "business_use_pct": null,
+      "flags": [
+        "out_of_period"
+      ],
+      "reason": "Date 2026-09-26 is before BAS quarter 2026-10-01 to 2026-12-31"
+    },
+    {
+      "txn_id": "BT-36ba7e67-1",
+      "amount": "-15.99",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.85,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Office supplies purchase, under $82.50, GST assumed"
+    },
+    {
+      "txn_id": "INV-66fbe37f-1",
+      "amount": "550.00",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable sale of IT support services"
+    },
+    {
+      "txn_id": "BT-28a7472f-1",
+      "amount": "-12.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.85,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Business parking expense, under $82.50"
+    },
+    {
+      "txn_id": "BT-bc907f33-1",
+      "amount": "-49.80",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [
+        "private_use",
+        "wrong_code_in_xero"
+      ],
+      "reason": "Baby gift for employee's son is private expense, not business"
+    },
+    {
+      "txn_id": "BT-9fcc9378-1",
+      "amount": "405.00",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 0.7,
+      "business_use_pct": null,
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "Positive amount 'less tax' from employee - nature unclear, coded BAS excluded"
+    },
+    {
+      "txn_id": "BT-91b557e3-1",
+      "amount": "562.00",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 0.7,
+      "business_use_pct": null,
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "Positive amount 'less tax' from employee - nature unclear, coded BAS excluded"
+    },
+    {
+      "txn_id": "BT-2f430567-1",
+      "amount": "-12.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.8,
+      "business_use_pct": null,
+      "flags": [
+        "possible_duplicate"
+      ],
+      "reason": "Same payee and amount as earlier parking transactions in November"
+    },
+    {
+      "txn_id": "BT-4b91e22b-2",
+      "amount": "-1800.00",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Wages payment, BAS excluded"
+    },
+    {
+      "txn_id": "INV-e4a0afbd-1",
+      "amount": "6187.50",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable sale of project management services"
+    },
+    {
+      "txn_id": "BILL-947f3029-1",
+      "amount": "-220.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Business cleaning service, GST-registered supplier assumed"
+    },
+    {
+      "txn_id": "BT-61592c8a-1",
+      "amount": "-18.50",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.85,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Office supplies purchase, under $82.50, GST assumed"
+    },
+    {
+      "txn_id": "BT-551143d6-1",
+      "amount": "540.00",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 0.7,
+      "business_use_pct": null,
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "Positive amount 'less tax' from employee - nature unclear, coded BAS excluded"
+    },
+    {
+      "txn_id": "CN-43c678ee-1",
+      "amount": "-1155.00",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.85,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Credit note reversing taxable sale, uses same tax code as original sale"
+    },
+    {
+      "txn_id": "BT-0619f8e7-1",
+      "amount": "-1650.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Commercial rent includes GST, tax invoice required over $82.50"
+    },
+    {
+      "txn_id": "INV-f020625c-1",
+      "amount": "1650.00",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable sale of IT support services"
+    },
+    {
+      "txn_id": "BILL-69fc971e-1",
+      "amount": "-1063.56",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Photocopier repair business expense, GST included"
+    },
+    {
+      "txn_id": "BT-4b91e22b-1",
+      "amount": "405.00",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 0.7,
+      "business_use_pct": null,
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "Positive amount 'less tax' from employee - nature unclear, coded BAS excluded"
+    },
+    {
+      "txn_id": "BT-e5109837-1",
+      "amount": "-10.50",
+      "code": "INPUTTAXED",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [
+        "wrong_code_in_xero"
+      ],
+      "reason": "Bank account fees are input-taxed financial supplies, not GST-free"
+    },
+    {
+      "txn_id": "BT-5fd888db-2",
+      "amount": "-2400.00",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 1.0,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Wages are BAS excluded."
+    },
+    {
+      "txn_id": "INV-552b51cb-1",
+      "amount": "3200.00",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 1.0,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable sale of golf balls."
+    },
+    {
+      "txn_id": "BILL-ed0f2587-1",
+      "amount": "-6930.00",
+      "code": "CAPEXINPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [
+        "wrong_code_in_xero"
+      ],
+      "reason": "Office furniture is a capital purchase; should be CAPEXINPUT not INPUT."
+    },
+    {
+      "txn_id": "BT-740f1f3c-1",
+      "amount": "-13.20",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 1.0,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Small taxable purchase with GST."
+    },
+    {
+      "txn_id": "INV-4edbf6d5-2",
+      "amount": "224.00",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 1.0,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable sale of golf balls."
+    },
+    {
+      "txn_id": "INV-8694c9c5-1",
+      "amount": "396.00",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 1.0,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable sale of marketing guides."
+    },
+    {
+      "txn_id": "BILL-827df103-1",
+      "amount": "-1980.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.8,
+      "business_use_pct": null,
+      "flags": [
+        "out_of_period"
+      ],
+      "reason": "Training expense but date (2025-11-20) is outside the BAS quarter."
+    },
+    {
+      "txn_id": "INV-64cd559e-1",
+      "amount": "550.00",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 1.0,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable sale of IT support services."
+    },
+    {
+      "txn_id": "BILL-673dd7cc-1",
+      "amount": "-1193.50",
+      "code": "CAPEXINPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [
+        "wrong_code_in_xero"
+      ],
+      "reason": "Laptop is a capital purchase; should be CAPEXINPUT not INPUT."
+    },
+    {
+      "txn_id": "BILL-de5d9c29-1",
+      "amount": "-11.50",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 1.0,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Phone expense with GST."
+    },
+    {
+      "txn_id": "BILL-07c863d4-1",
+      "amount": "-1980.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.8,
+      "business_use_pct": null,
+      "flags": [
+        "out_of_period"
+      ],
+      "reason": "Training expense but date (2025-09-19) is outside the BAS quarter."
+    },
+    {
+      "txn_id": "INV-bcd8a71f-1",
+      "amount": "550.00",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 1.0,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable sale of IT support services."
+    },
+    {
+      "txn_id": "INV-33e4123e-1",
+      "amount": "550.00",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.8,
+      "business_use_pct": null,
+      "flags": [
+        "out_of_period"
+      ],
+      "reason": "Taxable sale but date (2026-09-20) is outside the BAS quarter."
+    },
+    {
+      "txn_id": "BILL-07c863d4-2",
+      "amount": "-4400.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.8,
+      "business_use_pct": null,
+      "flags": [
+        "out_of_period"
+      ],
+      "reason": "IT support expense but date (2025-09-19) is outside the BAS quarter."
+    },
+    {
+      "txn_id": "BT-ca9d847e-1",
+      "amount": "405.00",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 0.7,
+      "business_use_pct": null,
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "Positive amount with 'less tax' description; likely payroll-related and BAS excluded, but uncertain."
+    },
+    {
+      "txn_id": "BILL-7dae876a-2",
+      "amount": "-250.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [
+        "wrong_code_in_xero"
+      ],
+      "reason": "Party hire for client function is a taxable purchase with GST; EXEMPTEXPENSES is incorrect."
+    },
+    {
+      "txn_id": "CN-50e98404-1",
+      "amount": "-550.00",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 1.0,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Credit note for a taxable sale; uses OUTPUT with negative amount to reduce G1 and 1A."
+    },
+    {
+      "txn_id": "BT-4fcc9450-1",
+      "amount": "-45.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 1.0,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Fuel for company car is a taxable purchase."
+    },
+    {
+      "txn_id": "BT-69ecb36c-1",
+      "amount": "-12.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 1.0,
+      "business_use_pct": null,
+      "flags": [
+        "possible_duplicate"
+      ],
+      "reason": "Parking expense; duplicate of BT-2793c990-1 on 2026-12-03 (same payee and amount within 3 days)."
+    },
+    {
+      "txn_id": "BT-37c2c015-1",
+      "amount": "562.00",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 0.7,
+      "business_use_pct": null,
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "Positive amount with 'less tax' description; likely payroll-related and BAS excluded, but uncertain."
+    },
+    {
+      "txn_id": "INV-aca4990e-1",
+      "amount": "2277.00",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 1.0,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable sale of development services, OUTPUT correct."
+    },
+    {
+      "txn_id": "BILL-8b0ccb6a-1",
+      "amount": "-170.50",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [
+        "no_tax_invoice"
+      ],
+      "reason": "Taxable purchase of cleaning services over $82.50; tax invoice status unknown."
+    },
+    {
+      "txn_id": "CN-b356e488-1",
+      "amount": "-60.50",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Credit note for a taxable sale reduces G1 and 1A; OUTPUT correct."
+    },
+    {
+      "txn_id": "BT-204335fd-1",
+      "amount": "-1650.00",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [
+        "no_tax_invoice"
+      ],
+      "reason": "Commercial rent is a taxable purchase over $82.50; tax invoice status unknown."
+    },
+    {
+      "txn_id": "INV-5aadcd34-1",
+      "amount": "550.00",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 1.0,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable sale of training services, OUTPUT correct."
+    },
+    {
+      "txn_id": "INV-e3d96555-3",
+      "amount": "495.00",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [
+        "out_of_period",
+        "possible_duplicate"
+      ],
+      "reason": "Date 2026-09-26 is before the BAS quarter (2026-10-01 to 2026-12-31); also matches INV-e3d96555-1 same payee/amount/date."
+    },
+    {
+      "txn_id": "INV-86d6e00f-1",
+      "amount": "3080.00",
+      "code": "OUTPUT",
+      "abstain": false,
+      "confidence": 1.0,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Taxable sale of project management services, OUTPUT correct."
+    },
+    {
+      "txn_id": "BT-e14c9afc-1",
+      "amount": "-11.20",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.95,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Small taxable purchase under $82.50; receipt sufficient, INPUT correct."
+    },
+    {
+      "txn_id": "BILL-88e77f0f-1",
+      "amount": "-115.20",
+      "code": "INPUT",
+      "abstain": false,
+      "confidence": 0.9,
+      "business_use_pct": null,
+      "flags": [
+        "no_tax_invoice"
+      ],
+      "reason": "Taxable purchase of books over $82.50; tax invoice status unknown."
+    },
+    {
+      "txn_id": "BT-551143d6-2",
+      "amount": "-2400.00",
+      "code": "BASEXCLUDED",
+      "abstain": false,
+      "confidence": 1.0,
+      "business_use_pct": null,
+      "flags": [],
+      "reason": "Wages are BAS excluded, BASEXCLUDED correct."
+    }
+  ],
+  "bas": {
+    "G1": "43461.25",
+    "rows_used": 120,
+    "out_of_period": [
+      "INV-76e3f056-1",
+      "BT-ba882bb3-1",
+      "BILL-07c863d4-3",
+      "INV-1d1ba340-1",
+      "INV-962ef33f-1",
+      "BILL-827df103-2",
+      "INV-4fad1af2-1",
+      "CN-371cd138-1",
+      "BT-06a786c2-1",
+      "INV-5613938b-1",
+      "INV-55181e42-1",
+      "INV-e3d96555-1",
+      "BT-d11089b1-1",
+      "BILL-827df103-1",
+      "BILL-07c863d4-1",
+      "INV-33e4123e-1",
+      "BILL-07c863d4-2",
+      "INV-e3d96555-3"
+    ],
+    "duplicates": [
+      "BT-2793c990-1",
+      "BT-780b26ad-1",
+      "BT-01843822-1",
+      "BT-61f93c86-1",
+      "BT-5978fde7-1",
+      "BT-06cfdf79-1",
+      "BT-b8f55de1-1",
+      "BT-6a794e9d-1",
+      "BT-868eaff0-1",
+      "BT-2f430567-1",
+      "BT-69ecb36c-1"
+    ],
+    "gst_held_back": [
+      "BILL-8b0ccb6a-1",
+      "BT-204335fd-1",
+      "BILL-88e77f0f-1"
+    ],
+    "held_back_gst": "175.97",
+    "needs_review": [
+      "BT-2cb7ab09-1"
+    ],
+    "1A": "3942.20",
+    "1B": "2007.17"
+  },
+  "batches": [
+    {
+      "txn_ids": [
+        "BT-2793c990-1",
+        "BILL-29b8e09d-1",
+        "INV-4edbf6d5-1",
+        "BT-8a211e3a-2",
+        "BILL-e9cb9ecb-1",
+        "BT-780b26ad-1",
+        "INV-38a6634d-1",
+        "BT-c2f75c53-1",
+        "BILL-b1e53910-1",
+        "BT-6f2eb7db-1",
+        "CN-3bffc09b-1",
+        "BT-06bd517e-2",
+        "BT-923876b8-1",
+        "INV-76e3f056-1",
+        "BT-a3169a26-1",
+        "BILL-dba2f021-1",
+        "INV-aa0173af-1",
+        "BT-af7ba75d-1",
+        "INV-5aa9451d-2",
+        "INV-b75b3928-1"
+      ],
+      "turns": 2,
+      "submissions": [
+        {
+          "input": {
+            "results": [
+              {
+                "txn_id": "BT-2793c990-1",
+                "amount": "-12.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [
+                  "possible_duplicate"
+                ],
+                "reason": "Parking expense under $82.50, GST likely included; duplicate of earlier transaction"
+              },
+              {
+                "txn_id": "BILL-29b8e09d-1",
+                "amount": "-1181.25",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.7,
+                "business_use_pct": null,
+                "flags": [
+                  "uncertain"
+                ],
+                "reason": "Commercial rent likely taxable but supplier GST status and tax invoice not confirmed"
+              },
+              {
+                "txn_id": "INV-4edbf6d5-1",
+                "amount": "10.00",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [
+                  "wrong_code_in_xero"
+                ],
+                "reason": "Sales invoice line for courier charge should be OUTPUT not INPUT"
+              },
+              {
+                "txn_id": "BT-8a211e3a-2",
+                "amount": "-2400.00",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Wages are BAS excluded"
+              },
+              {
+                "txn_id": "BILL-e9cb9ecb-1",
+                "amount": "-324.50",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.8,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Power bill typically includes GST; tax invoice status unknown but not explicitly false"
+              },
+              {
+                "txn_id": "BT-780b26ad-1",
+                "amount": "-12.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [
+                  "possible_duplicate"
+                ],
+                "reason": "Parking expense under $82.50; duplicate of earlier transaction"
+              },
+              {
+                "txn_id": "INV-38a6634d-1",
+                "amount": "4200.00",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable project management services"
+              },
+              {
+                "txn_id": "BT-c2f75c53-1",
+                "amount": "-11.50",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [
+                  "wrong_code_in_xero"
+                ],
+                "reason": "Cafe coffee is taxable (GST applies), not GST-free"
+              },
+              {
+                "txn_id": "BILL-b1e53910-1",
+                "amount": "-132.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.6,
+                "business_use_pct": null,
+                "flags": [
+                  "uncertain"
+                ],
+                "reason": "Subscription GST treatment unclear; Heritage Trust may be GST-free or input-taxed"
+              },
+              {
+                "txn_id": "BT-6f2eb7db-1",
+                "amount": "-1800.00",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Wages are BAS excluded"
+              },
+              {
+                "txn_id": "CN-3bffc09b-1",
+                "amount": "-26.40",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Credit note for taxable service reduces GST on sales"
+              },
+              {
+                "txn_id": "BT-06bd517e-2",
+                "amount": "540.00",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Tax refund/withholding adjustment not reported on BAS"
+              },
+              {
+                "txn_id": "BT-923876b8-1",
+                "amount": "-49.99",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.7,
+                "business_use_pct": null,
+                "flags": [
+                  "uncertain"
+                ],
+                "reason": "Microsoft subscription may or may not include GST; assume INPUT but verify"
+              },
+              {
+                "txn_id": "INV-76e3f056-1",
+                "amount": "550.00",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [
+                  "out_of_period"
+                ],
+                "reason": "Date 2026-09-20 is before BAS quarter Oct-Dec 2026"
+              },
+              {
+                "txn_id": "BT-a3169a26-1",
+                "amount": "-12.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.6,
+                "business_use_pct": 50,
+                "flags": [
+                  "private_use",
+                  "uncertain"
+                ],
+                "reason": "7-Eleven purchase may be private; business purpose not clear"
+              },
+              {
+                "txn_id": "BILL-dba2f021-1",
+                "amount": "-331.10",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.8,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Power bill typically includes GST"
+              },
+              {
+                "txn_id": "INV-aa0173af-1",
+                "amount": "4620.00",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable project management services"
+              },
+              {
+                "txn_id": "BT-af7ba75d-1",
+                "amount": "-12.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Parking expense under $82.50, GST likely included"
+              },
+              {
+                "txn_id": "INV-5aa9451d-2",
+                "amount": "385.00",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable development services"
+              },
+              {
+                "txn_id": "INV-b75b3928-1",
+                "amount": "550.00",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable training services"
+              }
+            ]
+          },
+          "problems": []
+        }
+      ],
+      "problems": [],
+      "tool_failures": 0,
+      "nudges": 0,
+      "dup_lookups": 3,
+      "input_tokens": 10073,
+      "output_tokens": 7229,
+      "models_returned": [
+        "nvidia/nemotron-3-ultra-550b-a55b"
+      ],
+      "ended": "submitted"
+    },
+    {
+      "txn_ids": [
+        "INV-9868b472-1",
+        "BT-ba882bb3-1",
+        "BT-01843822-1",
+        "BILL-86102312-1",
+        "BT-61f93c86-1",
+        "BILL-7dae876a-1",
+        "BT-a7ba6596-2",
+        "BT-5fd888db-1",
+        "BILL-07c863d4-3",
+        "BT-57dd8e40-1",
+        "BILL-a3bc62ef-1",
+        "BILL-935fc854-1",
+        "BILL-65dc4bc9-1",
+        "BT-b16ff27f-1",
+        "BT-5978fde7-1",
+        "BILL-c12aff7e-1",
+        "BILL-166f0588-1",
+        "BT-75c8230f-2",
+        "CN-7df8949c-1",
+        "INV-1d1ba340-1"
+      ],
+      "turns": 4,
+      "submissions": [
+        {
+          "input": {
+            "results": [
+              {
+                "txn_id": "INV-9868b472-1",
+                "amount": "550.00",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable sale of IT support services."
+              },
+              {
+                "txn_id": "BT-ba882bb3-1",
+                "amount": "-10.50",
+                "code": "INPUTTAXED",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [
+                  "out_of_period",
+                  "wrong_code_in_xero"
+                ],
+                "reason": "Bank fee is input-taxed; also outside BAS quarter."
+              },
+              {
+                "txn_id": "BT-01843822-1",
+                "amount": "-12.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.85,
+                "business_use_pct": null,
+                "flags": [
+                  "possible_duplicate"
+                ],
+                "reason": "Parking expense under $82.50; duplicate of earlier transaction in quarter."
+              },
+              {
+                "txn_id": "BILL-86102312-1",
+                "amount": "-54.13",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable purchase of internet services."
+              },
+              {
+                "txn_id": "BT-61f93c86-1",
+                "amount": "-12.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.85,
+                "business_use_pct": null,
+                "flags": [
+                  "possible_duplicate"
+                ],
+                "reason": "Parking expense under $82.50; duplicate of earlier transaction in quarter."
+              },
+              {
+                "txn_id": "BILL-7dae876a-1",
+                "amount": "-200.00",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [
+                  "wrong_code_in_xero"
+                ],
+                "reason": "Refundable bond is not a purchase; it's a deposit (BAS excluded)."
+              },
+              {
+                "txn_id": "BT-a7ba6596-2",
+                "amount": "-2500.00",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Wages are BAS excluded."
+              },
+              {
+                "txn_id": "BT-5fd888db-1",
+                "amount": "540.00",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 0.8,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Tax refund or PAYG credit is BAS excluded."
+              },
+              {
+                "txn_id": "BILL-07c863d4-3",
+                "amount": "-281.60",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.8,
+                "business_use_pct": null,
+                "flags": [
+                  "out_of_period"
+                ],
+                "reason": "Stationery purchase but outside BAS quarter."
+              },
+              {
+                "txn_id": "BT-57dd8e40-1",
+                "amount": "562.00",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 0.8,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Tax refund or PAYG credit is BAS excluded."
+              },
+              {
+                "txn_id": "BILL-a3bc62ef-1",
+                "amount": "-411.35",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable purchase of car service."
+              },
+              {
+                "txn_id": "BILL-935fc854-1",
+                "amount": "-53.90",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable purchase of software subscription."
+              },
+              {
+                "txn_id": "BILL-65dc4bc9-1",
+                "amount": "-130.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable purchase of room hire."
+              },
+              {
+                "txn_id": "BT-b16ff27f-1",
+                "amount": "405.00",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 0.8,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Tax refund or PAYG credit is BAS excluded."
+              },
+              {
+                "txn_id": "BT-5978fde7-1",
+                "amount": "-12.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.85,
+                "business_use_pct": null,
+                "flags": [
+                  "possible_duplicate"
+                ],
+                "reason": "Parking expense under $82.50; duplicate of earlier transaction in quarter."
+              },
+              {
+                "txn_id": "BILL-c12aff7e-1",
+                "amount": "-2166.99",
+                "code": "CAPEXINPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [
+                  "wrong_code_in_xero"
+                ],
+                "reason": "Laptop is a capital purchase; use CAPEXINPUT not INPUT."
+              },
+              {
+                "txn_id": "BILL-166f0588-1",
+                "amount": "-75.90",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable purchase of security services."
+              },
+              {
+                "txn_id": "BT-75c8230f-2",
+                "amount": "-1800.00",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Wages are BAS excluded."
+              },
+              {
+                "txn_id": "CN-7df8949c-1",
+                "amount": "218.90",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.85,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Supplier credit note for undelivered goods; reduces GST credits."
+              },
+              {
+                "txn_id": "INV-1d1ba340-1",
+                "amount": "550.00",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [
+                  "out_of_period"
+                ],
+                "reason": "Taxable sale but outside BAS quarter."
+              }
+            ]
+          },
+          "problems": []
+        }
+      ],
+      "problems": [],
+      "tool_failures": 0,
+      "nudges": 0,
+      "dup_lookups": 3,
+      "input_tokens": 30143,
+      "output_tokens": 8661,
+      "models_returned": [
+        "nvidia/nemotron-3-ultra-550b-a55b"
+      ],
+      "ended": "submitted"
+    },
+    {
+      "txn_ids": [
+        "BT-3d6d8e40-1",
+        "BT-4b4db101-1",
+        "BT-6dcdeb51-1",
+        "BT-37c2c015-2",
+        "INV-962ef33f-1",
+        "BT-b31c70ed-1",
+        "INV-4b9afceb-1",
+        "INV-3fcb9847-1",
+        "BT-06cfdf79-1",
+        "BILL-827df103-2",
+        "BT-6950422b-1",
+        "BT-2cb7ab09-1",
+        "INV-4fad1af2-1",
+        "BILL-f9c857eb-1",
+        "BT-a7ba6596-1",
+        "CN-371cd138-1",
+        "CN-4f67130a-1",
+        "INV-c3380b96-1",
+        "BT-dd4515c0-1",
+        "INV-ab63738a-1"
+      ],
+      "turns": 21,
+      "submissions": [
+        {
+          "input": {
+            "results": [
+              {
+                "txn_id": "BT-3d6d8e40-1",
+                "amount": "540.00",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 0.7,
+                "business_use_pct": null,
+                "flags": [
+                  "uncertain"
+                ],
+                "reason": "Money in from individual with 'less tax' description; likely non-business receipt (e.g. loan repayment) but purpose unclear."
+              },
+              {
+                "txn_id": "BT-4b4db101-1",
+                "amount": "-5.50",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 0.8,
+                "business_use_pct": 0,
+                "flags": [
+                  "private_use",
+                  "wrong_code_in_xero"
+                ],
+                "reason": "Small 7-Eleven purchase described as 'Misc corner store' appears personal; private spending is BAS excluded."
+              },
+              {
+                "txn_id": "BT-6dcdeb51-1",
+                "amount": "3500.00",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Transfer from business savings account is a transfer between own accounts, BAS excluded."
+              },
+              {
+                "txn_id": "BT-37c2c015-2",
+                "amount": "-2500.00",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Wages payment is BAS excluded."
+              },
+              {
+                "txn_id": "INV-962ef33f-1",
+                "amount": "1100.00",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [
+                  "out_of_period"
+                ],
+                "reason": "Taxable sale but dated 2026-09-29, before the BAS quarter (2026-10-01 to 2026-12-31)."
+              },
+              {
+                "txn_id": "BT-b31c70ed-1",
+                "amount": "-50.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.7,
+                "business_use_pct": null,
+                "flags": [
+                  "uncertain"
+                ],
+                "reason": "Flowers for reception could be business expense (office/client area) with GST; under $82.50 so receipt sufficient."
+              },
+              {
+                "txn_id": "INV-4b9afceb-1",
+                "amount": "3575.00",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable sale within quarter."
+              },
+              {
+                "txn_id": "INV-3fcb9847-1",
+                "amount": "550.00",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable sale within quarter."
+              },
+              {
+                "txn_id": "BT-06cfdf79-1",
+                "amount": "-12.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.8,
+                "business_use_pct": null,
+                "flags": [
+                  "possible_duplicate"
+                ],
+                "reason": "Parking expense likely business with GST; same payee and amount appears on 2026-12-10 and 2026-12-16, so this may be a duplicate."
+              },
+              {
+                "txn_id": "BILL-827df103-2",
+                "amount": "-4400.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [
+                  "out_of_period"
+                ],
+                "reason": "Taxable purchase but dated 2025-11-20, before the BAS quarter."
+              },
+              {
+                "txn_id": "BT-6950422b-1",
+                "amount": "97.05",
+                "code": "INPUTTAXED",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [
+                  "wrong_code_in_xero"
+                ],
+                "reason": "Interest received is an input-taxed sale (reported in G1 only), not BAS excluded."
+              },
+              {
+                "txn_id": "BT-2cb7ab09-1",
+                "amount": "-4500.00",
+                "code": null,
+                "abstain": true,
+                "confidence": 0.5,
+                "business_use_pct": null,
+                "flags": [
+                  "uncertain",
+                  "wrong_code_in_xero"
+                ],
+                "reason": "Bank wire to a financial institution; could be loan principal (BAS excluded) or interest (input taxed) or a purchase. Purpose unknown, cannot determine correct code."
+              },
+              {
+                "txn_id": "INV-4fad1af2-1",
+                "amount": "550.00",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [
+                  "out_of_period",
+                  "possible_duplicate"
+                ],
+                "reason": "Taxable sale but dated 2026-09-20 (out of period); another invoice with same payee, description, amount and date exists."
+              },
+              {
+                "txn_id": "BILL-f9c857eb-1",
+                "amount": "-385.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Power bill is a taxable purchase with GST; over $82.50 so tax invoice required (not confirmed)."
+              },
+              {
+                "txn_id": "BT-a7ba6596-1",
+                "amount": "562.00",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 0.7,
+                "business_use_pct": null,
+                "flags": [
+                  "uncertain"
+                ],
+                "reason": "Money in from employee with 'less tax' description; likely non-business receipt but purpose unclear."
+              },
+              {
+                "txn_id": "CN-371cd138-1",
+                "amount": "-550.00",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [
+                  "out_of_period"
+                ],
+                "reason": "Credit note reversing a taxable sale; dated 2026-09-29 (out of period)."
+              },
+              {
+                "txn_id": "CN-4f67130a-1",
+                "amount": "200.00",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [
+                  "wrong_code_in_xero"
+                ],
+                "reason": "Bond refund is a return of a security deposit (no GST), not a GST-free purchase; BAS excluded."
+              },
+              {
+                "txn_id": "INV-c3380b96-1",
+                "amount": "550.00",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable sale within quarter."
+              },
+              {
+                "txn_id": "BT-dd4515c0-1",
+                "amount": "-6.00",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 0.8,
+                "business_use_pct": 0,
+                "flags": [
+                  "private_use",
+                  "wrong_code_in_xero"
+                ],
+                "reason": "Small 7-Eleven purchase described as 'Misc corner store' appears personal; private spending is BAS excluded."
+              },
+              {
+                "txn_id": "INV-ab63738a-1",
+                "amount": "550.00",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable sale within quarter."
+              }
+            ]
+          },
+          "problems": []
+        }
+      ],
+      "problems": [],
+      "tool_failures": 0,
+      "nudges": 0,
+      "dup_lookups": 20,
+      "input_tokens": 186934,
+      "output_tokens": 10618,
+      "models_returned": [
+        "nvidia/nemotron-3-ultra-550b-a55b"
+      ],
+      "ended": "submitted"
+    },
+    {
+      "txn_ids": [
+        "BT-b8f55de1-1",
+        "INV-a9f765e6-1",
+        "BILL-54585f46-1",
+        "BILL-f9a7c608-1",
+        "INV-4d392ad7-1",
+        "BT-6a794e9d-1",
+        "BT-06a786c2-1",
+        "BT-f00afe16-1",
+        "BT-6f2eb7db-2",
+        "BT-7fd77099-1",
+        "INV-f571c38b-1",
+        "BT-f9797db4-1",
+        "INV-a6894ca0-1",
+        "BILL-766d1289-1",
+        "BILL-b0344791-1",
+        "BILL-bfbb7c45-1",
+        "BT-7fd77099-2",
+        "BT-34440b5b-1",
+        "BT-bc248953-1",
+        "BT-4b98bb06-1"
+      ],
+      "turns": 5,
+      "submissions": [
+        {
+          "input": {
+            "results": [
+              {
+                "txn_id": "BT-b8f55de1-1",
+                "amount": "-12.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [
+                  "possible_duplicate"
+                ],
+                "reason": "Parking expense, taxable purchase; duplicate of 2026-11-22 transaction"
+              },
+              {
+                "txn_id": "INV-a9f765e6-1",
+                "amount": "550.00",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable sale of desktop/network support services"
+              },
+              {
+                "txn_id": "BILL-54585f46-1",
+                "amount": "-2500.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Design prototypes for advertising, taxable business purchase"
+              },
+              {
+                "txn_id": "BILL-f9a7c608-1",
+                "amount": "-220.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Office cleaning service, taxable purchase"
+              },
+              {
+                "txn_id": "INV-4d392ad7-1",
+                "amount": "330.00",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Website creation service, taxable sale"
+              },
+              {
+                "txn_id": "BT-6a794e9d-1",
+                "amount": "-12.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [
+                  "possible_duplicate"
+                ],
+                "reason": "Parking expense, taxable purchase; duplicate of 2026-11-27 transaction"
+              },
+              {
+                "txn_id": "BT-06a786c2-1",
+                "amount": "-1650.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [
+                  "out_of_period"
+                ],
+                "reason": "Property agency payment (likely rent), taxable purchase but date 2026-09-24 is before BAS quarter"
+              },
+              {
+                "txn_id": "BT-f00afe16-1",
+                "amount": "-17.23",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.7,
+                "business_use_pct": null,
+                "flags": [
+                  "uncertain"
+                ],
+                "reason": "Woolworths misc supplies, likely taxable but could include GST-free items; human should verify"
+              },
+              {
+                "txn_id": "BT-6f2eb7db-2",
+                "amount": "405.00",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 0.6,
+                "business_use_pct": null,
+                "flags": [
+                  "uncertain"
+                ],
+                "reason": "Positive amount from Tracy Green described as 'less tax'; unclear nature, possibly non-business receipt"
+              },
+              {
+                "txn_id": "INV-f571c38b-1",
+                "amount": "1496.00",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Project management services, taxable sale"
+              },
+              {
+                "txn_id": "BT-f9797db4-1",
+                "amount": "-10.50",
+                "code": "INPUTTAXED",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [
+                  "wrong_code_in_xero"
+                ],
+                "reason": "Bank fee is input-taxed, not GST-free; Xero had EXEMPTEXPENSES"
+              },
+              {
+                "txn_id": "INV-a6894ca0-1",
+                "amount": "1320.00",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Website redesign project, taxable sale"
+              },
+              {
+                "txn_id": "BILL-766d1289-1",
+                "amount": "-35.75",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "ADSL internet service, taxable purchase"
+              },
+              {
+                "txn_id": "BILL-b0344791-1",
+                "amount": "-148.50",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Company car park rental, taxable purchase"
+              },
+              {
+                "txn_id": "BILL-bfbb7c45-1",
+                "amount": "-1485.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Professional association subscription, taxable business purchase"
+              },
+              {
+                "txn_id": "BT-7fd77099-2",
+                "amount": "-2400.00",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Gross wages payment, BAS excluded"
+              },
+              {
+                "txn_id": "BT-34440b5b-1",
+                "amount": "3500.00",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Transfer between own bank accounts, BAS excluded"
+              },
+              {
+                "txn_id": "BT-bc248953-1",
+                "amount": "39.50",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Supplier refund for toner purchase, reduces GST credit (1B)"
+              },
+              {
+                "txn_id": "BT-4b98bb06-1",
+                "amount": "-300.00",
+                "code": "INPUTTAXED",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [
+                  "wrong_code_in_xero"
+                ],
+                "reason": "Bank account maintenance fee is input-taxed, not GST-free; Xero had EXEMPTEXPENSES"
+              }
+            ]
+          },
+          "problems": [
+            {
+              "type": "missing_rows",
+              "txn_id": null,
+              "detail": "no result for: BT-7fd77099-1"
+            }
+          ]
+        },
+        {
+          "input": {
+            "results": [
+              {
+                "txn_id": "BT-b8f55de1-1",
+                "amount": "-12.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [
+                  "possible_duplicate"
+                ],
+                "reason": "Parking expense, taxable purchase; duplicate of 2026-11-22 transaction"
+              },
+              {
+                "txn_id": "INV-a9f765e6-1",
+                "amount": "550.00",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable sale of desktop/network support services"
+              },
+              {
+                "txn_id": "BILL-54585f46-1",
+                "amount": "-2500.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Design prototypes for advertising, taxable business purchase"
+              },
+              {
+                "txn_id": "BILL-f9a7c608-1",
+                "amount": "-220.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Office cleaning service, taxable purchase"
+              },
+              {
+                "txn_id": "INV-4d392ad7-1",
+                "amount": "330.00",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Website creation service, taxable sale"
+              },
+              {
+                "txn_id": "BT-6a794e9d-1",
+                "amount": "-12.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [
+                  "possible_duplicate"
+                ],
+                "reason": "Parking expense, taxable purchase; duplicate of 2026-11-27 transaction"
+              },
+              {
+                "txn_id": "BT-06a786c2-1",
+                "amount": "-1650.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [
+                  "out_of_period"
+                ],
+                "reason": "Property agency payment (likely rent), taxable purchase but date 2026-09-24 is before BAS quarter"
+              },
+              {
+                "txn_id": "BT-f00afe16-1",
+                "amount": "-17.23",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.7,
+                "business_use_pct": null,
+                "flags": [
+                  "uncertain"
+                ],
+                "reason": "Woolworths misc supplies, likely taxable but could include GST-free items; human should verify"
+              },
+              {
+                "txn_id": "BT-6f2eb7db-2",
+                "amount": "405.00",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 0.6,
+                "business_use_pct": null,
+                "flags": [
+                  "uncertain"
+                ],
+                "reason": "Positive amount from Tracy Green described as 'less tax'; unclear nature, possibly non-business receipt"
+              },
+              {
+                "txn_id": "INV-f571c38b-1",
+                "amount": "1496.00",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Project management services, taxable sale"
+              },
+              {
+                "txn_id": "BT-7fd77099-1",
+                "amount": "-10.50",
+                "code": "INPUTTAXED",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [
+                  "wrong_code_in_xero"
+                ],
+                "reason": "Bank fee is input-taxed, not GST-free; Xero had EXEMPTEXPENSES"
+              },
+              {
+                "txn_id": "INV-a6894ca0-1",
+                "amount": "1320.00",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Website redesign project, taxable sale"
+              },
+              {
+                "txn_id": "BILL-766d1289-1",
+                "amount": "-35.75",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "ADSL internet service, taxable purchase"
+              },
+              {
+                "txn_id": "BILL-b0344791-1",
+                "amount": "-148.50",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Company car park rental, taxable purchase"
+              },
+              {
+                "txn_id": "BILL-bfbb7c45-1",
+                "amount": "-1485.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Professional association subscription, taxable business purchase"
+              },
+              {
+                "txn_id": "BT-7fd77099-2",
+                "amount": "-2400.00",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Gross wages payment, BAS excluded"
+              },
+              {
+                "txn_id": "BT-34440b5b-1",
+                "amount": "3500.00",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Transfer between own bank accounts, BAS excluded"
+              },
+              {
+                "txn_id": "BT-bc248953-1",
+                "amount": "39.50",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Supplier refund for toner purchase, reduces GST credit (1B)"
+              },
+              {
+                "txn_id": "BT-4b98bb06-1",
+                "amount": "-300.00",
+                "code": "INPUTTAXED",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [
+                  "wrong_code_in_xero"
+                ],
+                "reason": "Bank account maintenance fee is input-taxed, not GST-free; Xero had EXEMPTEXPENSES"
+              }
+            ]
+          },
+          "problems": [
+            {
+              "type": "amount_mismatch",
+              "detail": "amount '-10.50' differs from input 540.00",
+              "txn_id": "BT-7fd77099-1"
+            },
+            {
+              "type": "missing_rows",
+              "txn_id": null,
+              "detail": "no result for: BT-f9797db4-1"
+            }
+          ]
+        },
+        {
+          "input": {
+            "results": [
+              {
+                "txn_id": "BT-b8f55de1-1",
+                "amount": "-12.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [
+                  "possible_duplicate"
+                ],
+                "reason": "Parking expense, taxable purchase; duplicate of 2026-11-22 transaction"
+              },
+              {
+                "txn_id": "INV-a9f765e6-1",
+                "amount": "550.00",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable sale of desktop/network support services"
+              },
+              {
+                "txn_id": "BILL-54585f46-1",
+                "amount": "-2500.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Design prototypes for advertising, taxable business purchase"
+              },
+              {
+                "txn_id": "BILL-f9a7c608-1",
+                "amount": "-220.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Office cleaning service, taxable purchase"
+              },
+              {
+                "txn_id": "INV-4d392ad7-1",
+                "amount": "330.00",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Website creation service, taxable sale"
+              },
+              {
+                "txn_id": "BT-6a794e9d-1",
+                "amount": "-12.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [
+                  "possible_duplicate"
+                ],
+                "reason": "Parking expense, taxable purchase; duplicate of 2026-11-27 transaction"
+              },
+              {
+                "txn_id": "BT-06a786c2-1",
+                "amount": "-1650.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [
+                  "out_of_period"
+                ],
+                "reason": "Property agency payment (likely rent), taxable purchase but date 2026-09-24 is before BAS quarter"
+              },
+              {
+                "txn_id": "BT-f00afe16-1",
+                "amount": "-17.23",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.7,
+                "business_use_pct": null,
+                "flags": [
+                  "uncertain"
+                ],
+                "reason": "Woolworths misc supplies, likely taxable but could include GST-free items; human should verify"
+              },
+              {
+                "txn_id": "BT-6f2eb7db-2",
+                "amount": "405.00",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 0.6,
+                "business_use_pct": null,
+                "flags": [
+                  "uncertain"
+                ],
+                "reason": "Positive amount from Tracy Green described as 'less tax'; unclear nature, possibly non-business receipt"
+              },
+              {
+                "txn_id": "INV-f571c38b-1",
+                "amount": "1496.00",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Project management services, taxable sale"
+              },
+              {
+                "txn_id": "BT-7fd77099-1",
+                "amount": "540.00",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 0.6,
+                "business_use_pct": null,
+                "flags": [
+                  "uncertain"
+                ],
+                "reason": "Positive amount from Oliver Gray described as 'less tax'; unclear nature, possibly non-business receipt"
+              },
+              {
+                "txn_id": "BT-f9797db4-1",
+                "amount": "-10.50",
+                "code": "INPUTTAXED",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [
+                  "wrong_code_in_xero"
+                ],
+                "reason": "Bank fee is input-taxed, not GST-free; Xero had EXEMPTEXPENSES"
+              },
+              {
+                "txn_id": "INV-a6894ca0-1",
+                "amount": "1320.00",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Website redesign project, taxable sale"
+              },
+              {
+                "txn_id": "BILL-766d1289-1",
+                "amount": "-35.75",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "ADSL internet service, taxable purchase"
+              },
+              {
+                "txn_id": "BILL-b0344791-1",
+                "amount": "-148.50",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Company car park rental, taxable purchase"
+              },
+              {
+                "txn_id": "BILL-bfbb7c45-1",
+                "amount": "-1485.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Professional association subscription, taxable business purchase"
+              },
+              {
+                "txn_id": "BT-7fd77099-2",
+                "amount": "-2400.00",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Gross wages payment, BAS excluded"
+              },
+              {
+                "txn_id": "BT-34440b5b-1",
+                "amount": "3500.00",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Transfer between own bank accounts, BAS excluded"
+              },
+              {
+                "txn_id": "BT-bc248953-1",
+                "amount": "39.50",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Supplier refund for toner purchase, reduces GST credit (1B)"
+              },
+              {
+                "txn_id": "BT-4b98bb06-1",
+                "amount": "-300.00",
+                "code": "INPUTTAXED",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [
+                  "wrong_code_in_xero"
+                ],
+                "reason": "Bank account maintenance fee is input-taxed, not GST-free; Xero had EXEMPTEXPENSES"
+              }
+            ]
+          },
+          "problems": []
+        }
+      ],
+      "problems": [
+        {
+          "type": "missing_rows",
+          "txn_id": null,
+          "detail": "no result for: BT-7fd77099-1"
+        },
+        {
+          "type": "amount_mismatch",
+          "detail": "amount '-10.50' differs from input 540.00",
+          "txn_id": "BT-7fd77099-1"
+        },
+        {
+          "type": "missing_rows",
+          "txn_id": null,
+          "detail": "no result for: BT-f9797db4-1"
+        }
+      ],
+      "tool_failures": 2,
+      "nudges": 0,
+      "dup_lookups": 2,
+      "input_tokens": 45366,
+      "output_tokens": 12672,
+      "models_returned": [
+        "nvidia/nemotron-3-ultra-550b-a55b"
+      ],
+      "ended": "submitted"
+    },
+    {
+      "txn_ids": [
+        "BILL-625ffe1b-1",
+        "BILL-6ed1420c-1",
+        "BILL-c011f4e5-1",
+        "BT-7c25ec61-1",
+        "BT-e84d6506-1",
+        "INV-5613938b-1",
+        "INV-0e64a623-1",
+        "BT-b16ff27f-2",
+        "BILL-00c9511b-1",
+        "INV-55181e42-1",
+        "CN-482c018b-1",
+        "INV-e3d96555-1",
+        "BILL-387db692-1",
+        "BT-868eaff0-1",
+        "BT-e4834726-2",
+        "INV-9271afac-1",
+        "BILL-4ad1ec01-1",
+        "BT-0c7ef702-1",
+        "INV-7be9956d-1",
+        "BT-8a211e3a-1"
+      ],
+      "turns": 7,
+      "submissions": [
+        {
+          "input": {
+            "results": [
+              {
+                "txn_id": "BILL-625ffe1b-1",
+                "amount": "-104.50",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Business service purchase with GST, amount over $82.50"
+              },
+              {
+                "txn_id": "BILL-6ed1420c-1",
+                "amount": "-108.60",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Electricity bill, business expense with GST"
+              },
+              {
+                "txn_id": "BILL-c011f4e5-1",
+                "amount": "-220.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Office cleaning service, taxable purchase"
+              },
+              {
+                "txn_id": "BT-7c25ec61-1",
+                "amount": "-65.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Fuel for company car, business expense under $82.50"
+              },
+              {
+                "txn_id": "BT-e84d6506-1",
+                "amount": "-8.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.5,
+                "business_use_pct": 50,
+                "flags": [
+                  "private_use",
+                  "uncertain"
+                ],
+                "reason": "Convenience store purchase, possibly private; business share estimated 50%"
+              },
+              {
+                "txn_id": "INV-5613938b-1",
+                "amount": "550.00",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [
+                  "out_of_period"
+                ],
+                "reason": "Taxable sale but dated 2026-09-20, before BAS quarter"
+              },
+              {
+                "txn_id": "INV-0e64a623-1",
+                "amount": "825.00",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable sale within quarter"
+              },
+              {
+                "txn_id": "BT-b16ff27f-2",
+                "amount": "-1800.00",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Wages payment, BAS excluded"
+              },
+              {
+                "txn_id": "BILL-00c9511b-1",
+                "amount": "-35.75",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Internet service, business expense under $82.50"
+              },
+              {
+                "txn_id": "INV-55181e42-1",
+                "amount": "4620.00",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [
+                  "out_of_period"
+                ],
+                "reason": "Taxable sale but dated 2025-10-20, before BAS quarter"
+              },
+              {
+                "txn_id": "CN-482c018b-1",
+                "amount": "-385.00",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Credit note on taxable sale, reduces G1 and 1A"
+              },
+              {
+                "txn_id": "INV-e3d96555-1",
+                "amount": "495.00",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [
+                  "out_of_period",
+                  "possible_duplicate"
+                ],
+                "reason": "Taxable sale but dated 2026-09-26, before BAS quarter; duplicate with INV-e3d96555-3 same date/amount"
+              },
+              {
+                "txn_id": "BILL-387db692-1",
+                "amount": "-170.50",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Office cleaning service, taxable purchase"
+              },
+              {
+                "txn_id": "BT-868eaff0-1",
+                "amount": "-12.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.6,
+                "business_use_pct": 80,
+                "flags": [
+                  "possible_duplicate",
+                  "private_use",
+                  "uncertain"
+                ],
+                "reason": "Parking fee, possibly business; multiple similar transactions nearby; business share estimated 80%"
+              },
+              {
+                "txn_id": "BT-e4834726-2",
+                "amount": "-2500.00",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Wages payment, BAS excluded"
+              },
+              {
+                "txn_id": "INV-9271afac-1",
+                "amount": "105.60",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Sale of golf balls, taxable sale within quarter"
+              },
+              {
+                "txn_id": "BILL-4ad1ec01-1",
+                "amount": "-170.50",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Office cleaning service, taxable purchase"
+              },
+              {
+                "txn_id": "BT-0c7ef702-1",
+                "amount": "-21.90",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Magazine subscription for office, business expense under $82.50"
+              },
+              {
+                "txn_id": "INV-7be9956d-1",
+                "amount": "6160.00",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Project management services, taxable sale within quarter"
+              },
+              {
+                "txn_id": "BT-8a211e3a-1",
+                "amount": "540.00",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 0.8,
+                "business_use_pct": null,
+                "flags": [
+                  "uncertain"
+                ],
+                "reason": "Receipt described 'less tax', likely tax refund or non-business receipt, BAS excluded"
+              }
+            ]
+          },
+          "problems": []
+        }
+      ],
+      "problems": [],
+      "tool_failures": 0,
+      "nudges": 0,
+      "dup_lookups": 20,
+      "input_tokens": 49651,
+      "output_tokens": 8293,
+      "models_returned": [
+        "nvidia/nemotron-3-ultra-550b-a55b"
+      ],
+      "ended": "submitted"
+    },
+    {
+      "txn_ids": [
+        "BILL-84f25a8b-1",
+        "BT-d11089b1-1",
+        "BT-36ba7e67-1",
+        "INV-66fbe37f-1",
+        "BT-28a7472f-1",
+        "BT-bc907f33-1",
+        "BT-9fcc9378-1",
+        "BT-91b557e3-1",
+        "BT-2f430567-1",
+        "BT-4b91e22b-2",
+        "INV-e4a0afbd-1",
+        "BILL-947f3029-1",
+        "BT-61592c8a-1",
+        "BT-551143d6-1",
+        "CN-43c678ee-1",
+        "BT-0619f8e7-1",
+        "INV-f020625c-1",
+        "BILL-69fc971e-1",
+        "BT-4b91e22b-1",
+        "BT-e5109837-1"
+      ],
+      "turns": 2,
+      "submissions": [
+        {
+          "input": {
+            "results": [
+              {
+                "txn_id": "BILL-84f25a8b-1",
+                "amount": "-220.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Business cleaning service, GST-registered supplier assumed"
+              },
+              {
+                "txn_id": "BT-d11089b1-1",
+                "amount": "-65.20",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.8,
+                "business_use_pct": null,
+                "flags": [
+                  "out_of_period"
+                ],
+                "reason": "Date 2026-09-26 is before BAS quarter 2026-10-01 to 2026-12-31"
+              },
+              {
+                "txn_id": "BT-36ba7e67-1",
+                "amount": "-15.99",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.85,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Office supplies purchase, under $82.50, GST assumed"
+              },
+              {
+                "txn_id": "INV-66fbe37f-1",
+                "amount": "550.00",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable sale of IT support services"
+              },
+              {
+                "txn_id": "BT-28a7472f-1",
+                "amount": "-12.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.85,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Business parking expense, under $82.50"
+              },
+              {
+                "txn_id": "BT-bc907f33-1",
+                "amount": "-49.80",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [
+                  "private_use",
+                  "wrong_code_in_xero"
+                ],
+                "reason": "Baby gift for employee's son is private expense, not business"
+              },
+              {
+                "txn_id": "BT-9fcc9378-1",
+                "amount": "405.00",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 0.7,
+                "business_use_pct": null,
+                "flags": [
+                  "uncertain"
+                ],
+                "reason": "Positive amount 'less tax' from employee - nature unclear, coded BAS excluded"
+              },
+              {
+                "txn_id": "BT-91b557e3-1",
+                "amount": "562.00",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 0.7,
+                "business_use_pct": null,
+                "flags": [
+                  "uncertain"
+                ],
+                "reason": "Positive amount 'less tax' from employee - nature unclear, coded BAS excluded"
+              },
+              {
+                "txn_id": "BT-2f430567-1",
+                "amount": "-12.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.8,
+                "business_use_pct": null,
+                "flags": [
+                  "possible_duplicate"
+                ],
+                "reason": "Same payee and amount as earlier parking transactions in November"
+              },
+              {
+                "txn_id": "BT-4b91e22b-2",
+                "amount": "-1800.00",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Wages payment, BAS excluded"
+              },
+              {
+                "txn_id": "INV-e4a0afbd-1",
+                "amount": "6187.50",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable sale of project management services"
+              },
+              {
+                "txn_id": "BILL-947f3029-1",
+                "amount": "-220.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Business cleaning service, GST-registered supplier assumed"
+              },
+              {
+                "txn_id": "BT-61592c8a-1",
+                "amount": "-18.50",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.85,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Office supplies purchase, under $82.50, GST assumed"
+              },
+              {
+                "txn_id": "BT-551143d6-1",
+                "amount": "540.00",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 0.7,
+                "business_use_pct": null,
+                "flags": [
+                  "uncertain"
+                ],
+                "reason": "Positive amount 'less tax' from employee - nature unclear, coded BAS excluded"
+              },
+              {
+                "txn_id": "CN-43c678ee-1",
+                "amount": "-1155.00",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.85,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Credit note reversing taxable sale, uses same tax code as original sale"
+              },
+              {
+                "txn_id": "BT-0619f8e7-1",
+                "amount": "-1650.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Commercial rent includes GST, tax invoice required over $82.50"
+              },
+              {
+                "txn_id": "INV-f020625c-1",
+                "amount": "1650.00",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable sale of IT support services"
+              },
+              {
+                "txn_id": "BILL-69fc971e-1",
+                "amount": "-1063.56",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Photocopier repair business expense, GST included"
+              },
+              {
+                "txn_id": "BT-4b91e22b-1",
+                "amount": "405.00",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 0.7,
+                "business_use_pct": null,
+                "flags": [
+                  "uncertain"
+                ],
+                "reason": "Positive amount 'less tax' from employee - nature unclear, coded BAS excluded"
+              },
+              {
+                "txn_id": "BT-e5109837-1",
+                "amount": "-10.50",
+                "code": "INPUTTAXED",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [
+                  "wrong_code_in_xero"
+                ],
+                "reason": "Bank account fees are input-taxed financial supplies, not GST-free"
+              }
+            ]
+          },
+          "problems": []
+        }
+      ],
+      "problems": [],
+      "tool_failures": 0,
+      "nudges": 0,
+      "dup_lookups": 20,
+      "input_tokens": 11182,
+      "output_tokens": 7665,
+      "models_returned": [
+        "nvidia/nemotron-3-ultra-550b-a55b"
+      ],
+      "ended": "submitted"
+    },
+    {
+      "txn_ids": [
+        "BT-5fd888db-2",
+        "INV-552b51cb-1",
+        "BILL-ed0f2587-1",
+        "BT-740f1f3c-1",
+        "INV-4edbf6d5-2",
+        "INV-8694c9c5-1",
+        "BILL-827df103-1",
+        "INV-64cd559e-1",
+        "BILL-673dd7cc-1",
+        "BILL-de5d9c29-1",
+        "BILL-07c863d4-1",
+        "INV-bcd8a71f-1",
+        "INV-33e4123e-1",
+        "BILL-07c863d4-2",
+        "BT-ca9d847e-1",
+        "BILL-7dae876a-2",
+        "CN-50e98404-1",
+        "BT-4fcc9450-1",
+        "BT-69ecb36c-1",
+        "BT-37c2c015-1"
+      ],
+      "turns": 21,
+      "submissions": [
+        {
+          "input": {
+            "results": [
+              {
+                "txn_id": "BT-5fd888db-2",
+                "amount": "-2400.00",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Wages are BAS excluded."
+              },
+              {
+                "txn_id": "INV-552b51cb-1",
+                "amount": "3200.00",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable sale of golf balls."
+              },
+              {
+                "txn_id": "BILL-ed0f2587-1",
+                "amount": "-6930.00",
+                "code": "CAPEXINPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [
+                  "wrong_code_in_xero"
+                ],
+                "reason": "Office furniture is a capital purchase; should be CAPEXINPUT not INPUT."
+              },
+              {
+                "txn_id": "BT-740f1f3c-1",
+                "amount": "-13.20",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Small taxable purchase with GST."
+              },
+              {
+                "txn_id": "INV-4edbf6d5-2",
+                "amount": "224.00",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable sale of golf balls."
+              },
+              {
+                "txn_id": "INV-8694c9c5-1",
+                "amount": "396.00",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable sale of marketing guides."
+              },
+              {
+                "txn_id": "BILL-827df103-1",
+                "amount": "-1980.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.8,
+                "business_use_pct": null,
+                "flags": [
+                  "out_of_period"
+                ],
+                "reason": "Training expense but date (2025-11-20) is outside the BAS quarter."
+              },
+              {
+                "txn_id": "INV-64cd559e-1",
+                "amount": "550.00",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable sale of IT support services."
+              },
+              {
+                "txn_id": "BILL-673dd7cc-1",
+                "amount": "-1193.50",
+                "code": "CAPEXINPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [
+                  "wrong_code_in_xero"
+                ],
+                "reason": "Laptop is a capital purchase; should be CAPEXINPUT not INPUT."
+              },
+              {
+                "txn_id": "BILL-de5d9c29-1",
+                "amount": "-11.50",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Phone expense with GST."
+              },
+              {
+                "txn_id": "BILL-07c863d4-1",
+                "amount": "-1980.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.8,
+                "business_use_pct": null,
+                "flags": [
+                  "out_of_period"
+                ],
+                "reason": "Training expense but date (2025-09-19) is outside the BAS quarter."
+              },
+              {
+                "txn_id": "INV-bcd8a71f-1",
+                "amount": "550.00",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable sale of IT support services."
+              },
+              {
+                "txn_id": "INV-33e4123e-1",
+                "amount": "550.00",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.8,
+                "business_use_pct": null,
+                "flags": [
+                  "out_of_period"
+                ],
+                "reason": "Taxable sale but date (2026-09-20) is outside the BAS quarter."
+              },
+              {
+                "txn_id": "BILL-07c863d4-2",
+                "amount": "-4400.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.8,
+                "business_use_pct": null,
+                "flags": [
+                  "out_of_period"
+                ],
+                "reason": "IT support expense but date (2025-09-19) is outside the BAS quarter."
+              },
+              {
+                "txn_id": "BT-ca9d847e-1",
+                "amount": "405.00",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 0.7,
+                "business_use_pct": null,
+                "flags": [
+                  "uncertain"
+                ],
+                "reason": "Positive amount with 'less tax' description; likely payroll-related and BAS excluded, but uncertain."
+              },
+              {
+                "txn_id": "BILL-7dae876a-2",
+                "amount": "-250.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [
+                  "wrong_code_in_xero"
+                ],
+                "reason": "Party hire for client function is a taxable purchase with GST; EXEMPTEXPENSES is incorrect."
+              },
+              {
+                "txn_id": "CN-50e98404-1",
+                "amount": "-550.00",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Credit note for a taxable sale; uses OUTPUT with negative amount to reduce G1 and 1A."
+              },
+              {
+                "txn_id": "BT-4fcc9450-1",
+                "amount": "-45.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Fuel for company car is a taxable purchase."
+              },
+              {
+                "txn_id": "BT-69ecb36c-1",
+                "amount": "-12.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [
+                  "possible_duplicate"
+                ],
+                "reason": "Parking expense; duplicate of BT-2793c990-1 on 2026-12-03 (same payee and amount within 3 days)."
+              },
+              {
+                "txn_id": "BT-37c2c015-1",
+                "amount": "562.00",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 0.7,
+                "business_use_pct": null,
+                "flags": [
+                  "uncertain"
+                ],
+                "reason": "Positive amount with 'less tax' description; likely payroll-related and BAS excluded, but uncertain."
+              }
+            ]
+          },
+          "problems": []
+        }
+      ],
+      "problems": [],
+      "tool_failures": 0,
+      "nudges": 0,
+      "dup_lookups": 20,
+      "input_tokens": 182106,
+      "output_tokens": 8617,
+      "models_returned": [
+        "nvidia/nemotron-3-ultra-550b-a55b"
+      ],
+      "ended": "submitted"
+    },
+    {
+      "txn_ids": [
+        "INV-aca4990e-1",
+        "BILL-8b0ccb6a-1",
+        "CN-b356e488-1",
+        "BT-204335fd-1",
+        "INV-5aadcd34-1",
+        "INV-e3d96555-3",
+        "INV-86d6e00f-1",
+        "BT-e14c9afc-1",
+        "BILL-88e77f0f-1",
+        "BT-551143d6-2"
+      ],
+      "turns": 2,
+      "submissions": [
+        {
+          "input": {
+            "results": [
+              {
+                "txn_id": "INV-aca4990e-1",
+                "amount": "2277.00",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable sale of development services, OUTPUT correct."
+              },
+              {
+                "txn_id": "BILL-8b0ccb6a-1",
+                "amount": "-170.50",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [
+                  "no_tax_invoice"
+                ],
+                "reason": "Taxable purchase of cleaning services over $82.50; tax invoice status unknown."
+              },
+              {
+                "txn_id": "CN-b356e488-1",
+                "amount": "-60.50",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Credit note for a taxable sale reduces G1 and 1A; OUTPUT correct."
+              },
+              {
+                "txn_id": "BT-204335fd-1",
+                "amount": "-1650.00",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [
+                  "no_tax_invoice"
+                ],
+                "reason": "Commercial rent is a taxable purchase over $82.50; tax invoice status unknown."
+              },
+              {
+                "txn_id": "INV-5aadcd34-1",
+                "amount": "550.00",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable sale of training services, OUTPUT correct."
+              },
+              {
+                "txn_id": "INV-e3d96555-3",
+                "amount": "495.00",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [
+                  "out_of_period",
+                  "possible_duplicate"
+                ],
+                "reason": "Date 2026-09-26 is before the BAS quarter (2026-10-01 to 2026-12-31); also matches INV-e3d96555-1 same payee/amount/date."
+              },
+              {
+                "txn_id": "INV-86d6e00f-1",
+                "amount": "3080.00",
+                "code": "OUTPUT",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Taxable sale of project management services, OUTPUT correct."
+              },
+              {
+                "txn_id": "BT-e14c9afc-1",
+                "amount": "-11.20",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.95,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Small taxable purchase under $82.50; receipt sufficient, INPUT correct."
+              },
+              {
+                "txn_id": "BILL-88e77f0f-1",
+                "amount": "-115.20",
+                "code": "INPUT",
+                "abstain": false,
+                "confidence": 0.9,
+                "business_use_pct": null,
+                "flags": [
+                  "no_tax_invoice"
+                ],
+                "reason": "Taxable purchase of books over $82.50; tax invoice status unknown."
+              },
+              {
+                "txn_id": "BT-551143d6-2",
+                "amount": "-2400.00",
+                "code": "BASEXCLUDED",
+                "abstain": false,
+                "confidence": 1.0,
+                "business_use_pct": null,
+                "flags": [],
+                "reason": "Wages are BAS excluded, BASEXCLUDED correct."
+              }
+            ]
+          },
+          "problems": []
+        }
+      ],
+      "problems": [],
+      "tool_failures": 0,
+      "nudges": 0,
+      "dup_lookups": 10,
+      "input_tokens": 9467,
+      "output_tokens": 4256,
+      "models_returned": [
+        "nvidia/nemotron-3-ultra-550b-a55b"
+      ],
+      "ended": "submitted"
+    }
+  ],
+  "test_set": true,
+  "entities_in_run": [
+    "Fictional Floors",
+    "Demo Company (AU)"
+  ],
+  "frozen_file_hashes": {
+    "app/agent/prompts/system.md": "4c21babed67d6dbf08f5fc920e82a7a8bd5df0e380018d9792a22793a6b175c4",
+    "app/agent/prompts/system_forced.md": "1e9d2b49f8599f61a65e6fa24918bfd2a2147937a00d23d04aacf2b189982d5a",
+    "app/agent/tools.json": "ac8b8d275bf72bb89fa441b82533e8c1de9ebae8c2c64acbc3f8bea59ad3b47e",
+    "app/agent/tools_forced.json": "2eb797707dbe920e35a4a24e3eee994e299151572489698e620d420e6d0646a9",
+    "app/agent/__init__.py": "d59adfd7c0c03d5776fccd906939b228809cf6a09d95da93ea42e05eff6a1291",
+    "app/agent/schema.py": "6e1c0af0d39c656d8c6c72f32827c1e9d4c84345afe0e81ab9be2fff8e2eac68",
+    "app/agent/quarter.py": "5d61505f648cec0f627aa7b7d2d4b2b5a702b170b6bdd0106033e3a1f24841f1",
+    "app/agent/tools.py": "e4d3d44b193c5bd28bee73ae1325924d1108085d76b8a22ea1976eb4120378e8",
+    "app/agent/providers.py": "5cbfe7e63eab38a1d8dd3e6701fc979ce62d30908a2c6c7a403fd8b38e1bd9d9",
+    "app/agent/runner.py": "737112faeca1eddf73c481bf1716ecb10bb335b5ea2ff2f9206e0e39253bc68a",
+    "app/agent/bas.py": "a7ceab8c90eb162d557714889de4abbdefce8729d3bb238efb8636fe9a113147",
+    "app/agent/integrity.py": "19975601dd47fc00078d0e27ea34cb069167928d0968b37b2e252b67e69fc65b",
+    "scripts/run_agent.py": "928fb4ec6bbdc4e726dce3b3ebc78920fec6a8f765b60aa5b3972cf3d6514d0d",
+    "docs/gst-rules.md": "5d3f08e77d22863975451aec35f86e6f839724d96c50db5f8e4c5c16eda3691e",
+    "data/tax_codes.json": "6a71a6e7a9ef5cb26a640c7913695cd1b22c10cb41360683191b0e13c5806ac1",
+    "data/synthetic/ledger.csv": "419cdcdc13f06d9976c8d2648452164a0e24f7bf6cdac188f714a69f385533ef"
+  }
+}

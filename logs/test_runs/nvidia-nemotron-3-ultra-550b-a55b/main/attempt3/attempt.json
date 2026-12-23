@@ -1,0 +1,20 @@
+{
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "arm": "main",
+  "attempt": 3,
+  "started_utc": "2026-12-22T12:20:19+00:00",
+  "wall_seconds": 779.4,
+  "exit_code": 1,
+  "records": [
+    "20261222T214022Z_nvidia-nemotron-3-ultra-550b-a55b_fictional-floors.json"
+  ],
+  "missing_rows": 132,
+  "status": "failed",
+  "failure_reasons": [
+    "run_agent exit code 1",
+    "run records for ['Fictional Floors'], expected ['Fictional Floors', 'Demo Company (AU)']",
+    "Fictional Floors: exceeded 4-hour limit: waiting 2s would pass the run's 4-hour limit"
+  ],
+  "account_error": false,
+  "deviation": null
+}

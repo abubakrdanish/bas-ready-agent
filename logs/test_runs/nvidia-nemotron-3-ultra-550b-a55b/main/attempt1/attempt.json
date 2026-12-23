@@ -1,0 +1,17 @@
+{
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "arm": "main",
+  "attempt": 1,
+  "started_utc": "2026-12-22T11:11:31+00:00",
+  "wall_seconds": 1387.2,
+  "exit_code": 0,
+  "records": [
+    "20261222T112141Z_nvidia-nemotron-3-ultra-550b-a55b_fictional-floors.json",
+    "20261222T113439Z_nvidia-nemotron-3-ultra-550b-a55b_demo-company-au.json"
+  ],
+  "missing_rows": 0,
+  "status": "valid",
+  "failure_reasons": [],
+  "account_error": false,
+  "deviation": null
+}

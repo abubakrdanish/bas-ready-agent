@@ -47,3 +47,12 @@ forced run):
    runs only if Claude is that model.
 
 Account errors are not retried in either arm.
+
+## Note N1 (2026-12-23): Nemotron attempt 3 failed because the Mac slept
+
+Not a deviation: the preregistered replacement rule handled it. Recorded here because the cause was the machine, not the model.
+
+- Nemotron main attempt 3 started 2026-12-22 12:20:19 UTC. After 779 s of awake time (monotonic clock), the Mac entered `Clamshell Sleep` on battery at 12:24 UTC (`pmset -g log`). `caffeinate -dimsu` was running but cannot stop lid-closed sleep on battery.
+- The Mac woke at 21:40 UTC. The run's 4-hour limit is measured in wall-clock time from run start, so the next backoff wait failed with "exceeded 4-hour limit". Attempt 3 was recorded as failed, with its Fictional Floors partial output saved.
+- Attempt 4 (the first preregistered replacement) started at 21:40 UTC. It was also interrupted by sleep, but it finished valid. Its recorded `wall_seconds` count awake time only.
+- Nemotron's preregistered set is attempts 1, 2 and 4. Nothing was changed in the code, prompt or rules.
