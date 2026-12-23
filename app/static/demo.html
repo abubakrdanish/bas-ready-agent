@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BAS-ready agent · replay demo</title>
+<style>
+  :root {
+    --blue: #1a8fd8; --blue-dark: #0b6aa8; --blue-50: #eef7fd; --blue-100: #d8ecfa;
+    --ink: #1f2d3a; --muted: #5d6b78; --line: #e3e9ef; --bg: #f5f8fb;
+    --amber-50: #fff7e6; --amber: #b86e00; --amber-line: #f3d29b;
+    --green: #1d7f4e; --red: #b23a3a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         color: var(--ink); background: var(--bg); }
+  header { background: #fff; border-bottom: 1px solid var(--line); }
+  .bar { max-width: 1380px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; font-size: 17px; }
+  .mark { width: 30px; height: 30px; border-radius: 50%; background: var(--blue); color: #fff; display: grid;
+          place-items: center; font-size: 13px; font-weight: 700; }
+  .brand small { display: block; font-weight: 400; font-size: 12px; color: var(--muted); }
+  .controls { display: flex; gap: 14px; margin-left: auto; flex-wrap: wrap; }
+  label.ctl { display: flex; flex-direction: column; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  select { margin-top: 3px; font: inherit; color: var(--ink); padding: 7px 30px 7px 10px; border: 1px solid #c9d5e0; border-radius: 6px;
+           background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%235d6b78'/%3E%3C/svg%3E") no-repeat right 10px center;
+           appearance: none; min-width: 150px; }
+  select:focus { outline: 2px solid var(--blue-100); border-color: var(--blue); }
+  nav.tabs { max-width: 1380px; margin: 0 auto; padding: 0 24px; display: flex; gap: 4px; }
+  nav.tabs button { font: inherit; border: 0; background: none; padding: 10px 14px; color: var(--muted); cursor: pointer;
+                    border-bottom: 3px solid transparent; font-weight: 550; }
+  nav.tabs button.on { color: var(--blue-dark); border-bottom-color: var(--blue); }
+  main { max-width: 1380px; margin: 0 auto; padding: 20px 24px 40px; }
+  .notice { display: flex; gap: 10px; align-items: flex-start; background: var(--blue-50); border: 1px solid var(--blue-100);
+            border-radius: 8px; padding: 10px 14px; color: #234; margin-bottom: 18px; font-size: 13px; }
+  .notice b { color: var(--blue-dark); }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 1px 2px rgba(16,40,60,.04); }
+  .grid { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 18px; align-items: start; }
+  @media (max-width: 980px) { .grid { grid-template-columns: 1fr; } }
+  .bas { padding: 18px; position: sticky; top: 12px; }
+  .bas h2, .tx h2, .score h2 { margin: 0 0 2px; font-size: 16px; }
+  .sub { color: var(--muted); font-size: 12.5px; }
+  .fig { width: 100%; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; text-align: left;
+         font: inherit; color: inherit; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px;
+         margin-top: 10px; cursor: pointer; }
+  .fig:hover { border-color: var(--blue); background: var(--blue-50); }
+  .fig.on { border-color: var(--blue); box-shadow: inset 3px 0 0 var(--blue); background: var(--blue-50); }
+  .fig .lab { font-weight: 650; }
+  .fig .lab small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
+  .fig .val { font-size: 19px; font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .net { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); display: flex; justify-content: space-between; font-weight: 600; }
+  .draft { margin-top: 14px; font-size: 12px; color: var(--amber); background: var(--amber-50); border: 1px solid var(--amber-line);
+           border-radius: 6px; padding: 8px 10px; }
+  .meta { margin-top: 12px; font-size: 12px; color: var(--muted); }
+  .drill { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 12px; }
+  .drill h3 { margin: 0 0 6px; font-size: 13.5px; }
+  .drill ul { list-style: none; margin: 0; padding: 0; max-height: 330px; overflow: auto; }
+  .drill li { display: flex; justify-content: space-between; gap: 8px; padding: 5px 2px; border-bottom: 1px solid #f0f3f6; font-size: 12.5px; cursor: pointer; }
+  .drill li:hover { color: var(--blue-dark); }
+  .drill li span:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .drill .ex { color: var(--muted); }
+  .tx { padding: 18px 0 0; overflow: hidden; }
+  .tx .head { padding: 0 18px 12px; display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+  .chips { margin-left: auto; display: flex; gap: 6px; }
+  .chip { font: inherit; font-size: 12.5px; border: 1px solid #c9d5e0; background: #fff; border-radius: 999px; padding: 4px 11px; cursor: pointer; color: var(--muted); }
+  .chip.on { background: var(--blue); border-color: var(--blue); color: #fff; }
+  table { width: 100%; border-collapse: collapse; }
+  .tx table { table-layout: fixed; }
+  .tx td { overflow-wrap: anywhere; }
+  th { text-align: left; font-size: 11.5px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600;
+       background: #f8fafc; padding: 9px 10px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); position: sticky; top: 0; }
+  td { padding: 9px 10px; border-bottom: 1px solid #eef2f5; vertical-align: top; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .scroll { max-height: 720px; overflow: auto; }
+  tr.hl td { background: #fff9d9 !important; }
+  tr.abst td { background: var(--amber-50); }
+  tr.abst td:first-child { box-shadow: inset 3px 0 0 #e6a23c; }
+  .payee { font-weight: 560; }
+  .desc { color: var(--muted); font-size: 12.5px; }
+  .id { color: #8a97a3; font-size: 11.5px; }
+  .code { display: inline-block; font-size: 12px; font-weight: 600; color: var(--blue-dark); background: var(--blue-50);
+          border: 1px solid var(--blue-100); border-radius: 4px; padding: 1px 6px; }
+  .codename { display: block; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+  .xero { display: block; font-size: 11px; color: #8a97a3; margin-top: 2px; }
+  .check { display: inline-block; font-size: 12px; font-weight: 650; color: var(--amber); background: #fff; border: 1px solid var(--amber-line);
+           border-radius: 4px; padding: 2px 7px; }
+  .conf { white-space: nowrap; display: flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; font-size: 12.5px; }
+  .meter { width: 46px; height: 6px; border-radius: 3px; background: #e7edf2; overflow: hidden; }
+  .meter i { display: block; height: 100%; background: var(--blue); }
+  .meter i.mid { background: #7fb9e0; } .meter i.low { background: #e6a23c; }
+  .flag { display: inline-block; font-size: 11px; color: #6a4b00; background: #fdf0d2; border-radius: 4px; padding: 1px 6px; margin: 0 4px 3px 0; white-space: nowrap; }
+  .reason { font-size: 12.5px; }
+  .neg { color: var(--ink); } .pos { color: var(--green); }
+  .score { padding: 18px; }
+  .score table td, .score table th { padding: 10px 12px; }
+  .score td.best { background: var(--blue-50); font-weight: 650; }
+  .score th.mh { text-transform: none; font-size: 13px; color: var(--ink); letter-spacing: 0; }
+  .score th.mh.bestcol { color: var(--blue-dark); }
+  .pill { display: inline-block; font-size: 11px; font-weight: 650; border-radius: 999px; padding: 2px 8px; margin-left: 6px;
+          background: var(--blue); color: #fff; vertical-align: 1px; }
+  .hyp { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin-top: 18px; }
+  .h { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+  .h b { font-size: 13.5px; } .h p { margin: 4px 0 0; font-size: 12.5px; color: var(--muted); }
+  .ok { color: var(--green); font-weight: 650; } .no { color: var(--red); font-weight: 650; }
+  footer { max-width: 1380px; margin: 0 auto; padding: 0 24px 30px; color: var(--muted); font-size: 12px; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand"><div class="mark">BAS</div><div>BAS-ready agent<small>GST coding review · replay of saved test-set runs</small></div></div>
+    <div class="controls">
+      <label class="ctl">Business<select id="entity"></select></label>
+      <label class="ctl">Model<select id="model"></select></label>
+      <label class="ctl">Run<select id="attempt"></select></label>
+    </div>
+  </div>
+  <nav class="tabs">
+    <button data-tab="review" class="on">Review &amp; BAS</button>
+    <button data-tab="scorecard">Scorecard</button>
+  </nav>
+</header>
+
+<main>
+  <div class="notice">
+    <span>ⓘ</span>
+    <div><b>Draft for review by a registered BAS agent.</b> Not tax advice. This page replays saved outputs from the
+      preregistered test-set runs; it makes no live model calls. Fictional Floors is a made-up business; Demo Company (AU)
+      is Xero's public demo data. Not affiliated with, or endorsed by, Xero or MYOB.</div>
+  </div>
+
+  <section id="review">
+    <div class="grid">
+      <aside class="card bas">
+        <h2>Draft BAS</h2>
+        <div class="sub" id="period"></div>
+        <button class="fig" data-fig="G1"><span class="lab">G1<small>Total sales (incl. GST)</small></span><span class="val" id="vG1"></span></button>
+        <button class="fig" data-fig="1A"><span class="lab">1A<small>GST on sales</small></span><span class="val" id="v1A"></span></button>
+        <button class="fig" data-fig="1B"><span class="lab">1B<small>GST on purchases</small></span><span class="val" id="v1B"></span></button>
+        <div class="net"><span>Net GST (1A − 1B)</span><span id="vnet"></span></div>
+        <div class="draft">Draft only, prepared by an AI agent. Rows marked “Check with your accountant” are not in these
+          figures. A registered BAS agent must review before lodging.</div>
+        <div class="drill" id="drill"><h3>Click a figure to see the rows behind it</h3></div>
+        <div class="meta" id="meta"></div>
+      </aside>
+
+      <section class="card tx">
+        <div class="head">
+          <div><h2>Transactions</h2><div class="sub" id="txsub"></div></div>
+          <div class="chips">
+            <button class="chip on" data-filter="all">All</button>
+            <button class="chip" data-filter="check">Check with accountant</button>
+            <button class="chip" data-filter="flagged">Flagged</button>
+          </div>
+        </div>
+        <div class="scroll">
+          <table>
+            <colgroup><col style="width:100px"><col style="width:21%"><col style="width:108px"><col style="width:148px"><col style="width:112px"><col style="width:124px"><col></colgroup>
+            <thead><tr><th>Date</th><th>Payee / description</th><th class="num">Amount</th><th>GST code</th>
+              <th>Confidence</th><th>Flags</th><th>Reason</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section id="scorecard" class="hidden">
+    <div class="card score">
+      <h2>Scorecard: three models, same preregistered test set</h2>
+      <div class="sub">Mean over valid main runs (preregistered analysis). 302 rows across both businesses; accuracy is on the 296 rows
+        not marked uncertain. NVIDIA-hosted models ran on a free trial with no list price. Claude has 2 valid preregistered runs: a third was lost to a
+        billing error; the extra replacement run (deviation D1) changes no verdict and is viewable in the Review tab.</div>
+      <div style="overflow:auto;margin-top:14px"><table id="scoretable"></table></div>
+      <div class="hyp" id="hyp"></div>
+    </div>
+  </section>
+</main>
+<footer>Labels: synthetic rows by generator rules, demo rows from Xero's own codes, 53 hard rows by AI review against ATO
+  guidance; none verified by a registered BAS agent. Source and method: README.md and PREREGISTRATION.md.</footer>
+
+<script>
+const $ = s => document.querySelector(s);
+const state = { entity: "fictional-floors", model: null, attempt: null, tab: "review", fig: null, filter: "all" };
+let OPTIONS, RUN, SCORE;
+const aud = v => { const n = Number(v); return (n < 0 ? "−" : "") + "$" + Math.abs(n).toLocaleString("en-AU", {minimumFractionDigits: 2, maximumFractionDigits: 2}); };
+const esc = s => (s ?? "").toString().replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const FLAG = { possible_duplicate: "Possible duplicate", no_tax_invoice: "No tax invoice", private_use: "Private use",
+  wrong_code_in_xero: "Xero code looks wrong", out_of_period: "Out of period", no_abn_withholding: "No ABN: withholding", uncertain: "Uncertain" };
+
+function readHash() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  for (const k of ["entity", "model", "tab", "fig", "filter"]) if (p.get(k)) state[k] = p.get(k);
+  if (p.get("attempt")) state.attempt = Number(p.get("attempt"));
+}
+function writeHash() {
+  const p = new URLSearchParams();
+  for (const k of ["entity", "model", "attempt", "tab", "fig", "filter"]) if (state[k] != null && state[k] !== "") p.set(k, state[k]);
+  history.replaceState(null, "", "#" + p.toString());
+}
+
+async function init() {
+  readHash();
+  OPTIONS = await (await fetch("api/options")).json();
+  $("#entity").innerHTML = OPTIONS.entities.map(e => `<option value="${e.id}">${esc(e.name)}</option>`).join("");
+  $("#model").innerHTML = OPTIONS.models.map(m => `<option value="${m.id}">${esc(m.name)}</option>`).join("");
+  if (!state.model) state.model = OPTIONS.models[0].id;
+  $("#entity").value = state.entity; $("#model").value = state.model;
+  fillAttempts();
+  $("#entity").onchange = e => { state.entity = e.target.value; state.fig = null; load(); };
+  $("#model").onchange = e => { state.model = e.target.value; state.attempt = null; state.fig = null; fillAttempts(); load(); };
+  $("#attempt").onchange = e => { state.attempt = Number(e.target.value); state.fig = null; load(); };
+  document.querySelectorAll("nav.tabs button").forEach(b => b.onclick = () => { state.tab = b.dataset.tab; showTab(); });
+  document.querySelectorAll(".fig").forEach(b => b.onclick = () => { state.fig = state.fig === b.dataset.fig ? null : b.dataset.fig; drill(); writeHash(); });
+  document.querySelectorAll(".chip").forEach(b => b.onclick = () => { state.filter = b.dataset.filter; renderRows(); writeHash(); });
+  showTab();
+  await load();
+}
+function fillAttempts() {
+  const m = OPTIONS.models.find(m => m.id === state.model);
+  $("#attempt").innerHTML = m.runs.map((r, i) => `<option value="${r.attempt}">Run ${i + 1}${r.deviation ? " (extra run, " + r.deviation + ")" : ""}</option>`).join("");
+  if (!state.attempt || !m.runs.some(r => r.attempt === state.attempt)) state.attempt = m.runs[0].attempt;
+  $("#attempt").value = state.attempt;
+}
+function showTab() {
+  document.querySelectorAll("nav.tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === state.tab));
+  $("#review").classList.toggle("hidden", state.tab !== "review");
+  $("#scorecard").classList.toggle("hidden", state.tab !== "scorecard");
+  if (state.tab === "scorecard") scorecard();
+  writeHash();
+}
+async function load() {
+  const q = new URLSearchParams({ model: state.model, entity: state.entity, attempt: state.attempt });
+  RUN = await (await fetch("api/run?" + q)).json();
+  $("#period").textContent = `${RUN.entity} · ${fmtDate(RUN.period[0])} – ${fmtDate(RUN.period[1])}`;
+  $("#vG1").textContent = aud(RUN.bas.G1); $("#v1A").textContent = aud(RUN.bas["1A"]); $("#v1B").textContent = aud(RUN.bas["1B"]);
+  $("#vnet").textContent = aud(Number(RUN.bas["1A"]) - Number(RUN.bas["1B"]));
+  const mins = (RUN.wall_seconds / 60).toFixed(1);
+  $("#meta").innerHTML = `${esc(RUN.model_name)} · run ${$("#attempt").selectedIndex + 1}${RUN.deviation ? " (deviation " + RUN.deviation + ")" : ""} · ${mins} min ·
+    ${(RUN.tokens.input + RUN.tokens.output).toLocaleString()} tokens` + (Number(RUN.bas.held_back_gst) ? `<br>GST held back for missing tax invoices: ${aud(RUN.bas.held_back_gst)}` : "");
+  const nCheck = RUN.rows.filter(r => r.abstain).length, nFlag = RUN.rows.filter(r => r.flags.length).length;
+  $("#txsub").textContent = `${RUN.rows.length} rows · ${nCheck} to check with your accountant · ${nFlag} flagged`;
+  renderRows(); drill(); writeHash();
+}
+const fmtDate = d => d ? new Date(d + "T00:00:00").toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric" }) : "";
+function renderRows() {
+  document.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c.dataset.filter === state.filter));
+  let rows = RUN.rows;
+  if (state.filter === "check") rows = rows.filter(r => r.abstain);
+  if (state.filter === "flagged") rows = rows.filter(r => r.flags.length);
+  $("#rows").innerHTML = rows.map(r => {
+    const c = r.confidence ?? 0, cls = c >= .9 ? "" : c >= .7 ? "mid" : "low";
+    const code = r.abstain ? `<span class="check">Check with your accountant</span>`
+      : `<span class="code">${esc(r.code)}</span><span class="codename">${esc(r.code_name)}${r.business_use_pct != null ? " · " + r.business_use_pct + "% business" : ""}</span>`;
+    const xero = r.xero_code ? `<span class="xero">In Xero: ${esc(r.xero_code)}</span>` : "";
+    return `<tr id="r-${esc(r.txn_id)}" class="${r.abstain ? "abst" : ""}">
+      <td style="white-space:nowrap">${fmtDate(r.date)}<div class="id">${esc(r.txn_id)}</div></td>
+      <td><div class="payee">${esc(r.payee)}</div><div class="desc">${esc(r.description)}</div></td>
+      <td class="num ${Number(r.amount) > 0 ? "pos" : "neg"}">${aud(r.amount)}</td>
+      <td>${code}${xero}</td>
+      <td>${r.confidence == null ? "–" : `<div class="conf"><div class="meter"><i class="${cls}" style="width:${Math.round(c * 100)}%"></i></div>${c.toFixed(2)}</div>`}</td>
+      <td>${r.flags.map(f => `<span class="flag">${esc(FLAG[f] || f)}</span>`).join("")}</td>
+      <td class="reason">${esc(r.reason)}</td></tr>`;
+  }).join("") || `<tr><td colspan="7" class="sub" style="padding:18px">No rows.</td></tr>`;
+}
+function drill() {
+  document.querySelectorAll(".fig").forEach(b => b.classList.toggle("on", b.dataset.fig === state.fig));
+  const d = $("#drill");
+  if (!state.fig) { d.innerHTML = `<h3>Click a figure to see the rows behind it</h3><div class="sub">Each figure is added up in code from the coded rows; the model never does the arithmetic.</div>`; return; }
+  const items = RUN.breakdown[state.fig], byId = Object.fromEntries(RUN.rows.map(r => [r.txn_id, r]));
+  const what = { G1: "sales amounts (GST-inclusive)", "1A": "GST on taxable sales (amount ÷ 11)", "1B": "GST credits (−amount ÷ 11 × business use)" }[state.fig];
+  const ex = RUN.breakdown.excluded;
+  d.innerHTML = `<h3>${state.fig}: ${items.length} rows · ${aud(RUN.bas[state.fig])}</h3><div class="sub" style="margin-bottom:6px">${what}</div>
+    <ul>${items.map(i => `<li data-id="${esc(i.txn_id)}"><span>${esc(byId[i.txn_id]?.payee || i.txn_id)}${i.note ? ` <span class="ex">(${esc(i.note)})</span>` : ""}</span><span>${aud(i.value)}</span></li>`).join("")}
+    ${ex.length ? `<li class="ex" style="cursor:default;font-weight:600;padding-top:10px">Left out of every figure (${ex.length})</li>` : ""}
+    ${ex.map(i => `<li class="ex" data-id="${esc(i.txn_id)}"><span>${esc(byId[i.txn_id]?.payee || i.txn_id)}</span><span>${esc(i.why)}</span></li>`).join("")}</ul>`;
+  d.querySelectorAll("li[data-id]").forEach(li => li.onclick = () => {
+    state.filter = "all"; renderRows();
+    const tr = document.getElementById("r-" + li.dataset.id); if (!tr) return;
+    tr.scrollIntoView({ block: "center", behavior: "smooth" }); tr.classList.add("hl"); setTimeout(() => tr.classList.remove("hl"), 1800);
+  });
+}
+async function scorecard() {
+  SCORE = SCORE || await (await fetch("api/scorecard")).json();
+  const M = SCORE.models, best = SCORE.best_model;
+  const f1 = v => v == null ? "–" : v.toFixed(1), money = v => "$" + v.toFixed(2);
+  const rows = [
+    ["Valid runs", m => m.valid_runs],
+    ["Code accuracy (296 rows)", m => f1(m.accuracy) + "%", "max", m => m.accuracy],
+    ["Demo Company accuracy (copying Xero's codes: " + SCORE.baseline_demo_accuracy.toFixed(1) + "%)", m => f1(m.demo_accuracy) + "%", "max", m => m.demo_accuracy],
+    ["Wrong Xero codes fixed (of 14)", m => f1(m.xero_wrong_fixed), "max", m => m.xero_wrong_fixed],
+    ["Correct Xero codes broken (of 131)", m => f1(m.xero_correct_broken), "min", m => m.xero_correct_broken],
+    ["Accuracy on 47 AI-reviewed hard rows", m => f1(m.accuracy_ai_review) + "%", "max", m => m.accuracy_ai_review],
+    ["1B error, both businesses (summed)", m => money(m.sum_abs_1B), "min", m => m.sum_abs_1B],
+    ["Abstained (“check with accountant”)", m => f1(m.abstention_rate) + "%"],
+    ["Flag precision / recall", m => f1(m.flag_micro_precision) + "% / " + f1(m.flag_micro_recall) + "%"],
+    ["Made-up items", m => f1(m.made_up_total), "min", m => m.made_up_total],
+    ["Same answer across runs", m => f1(m.consistency) + "%", "max", m => m.consistency],
+    ["Tokens per run", m => Math.round(m.total_tokens / 1000) + "k", "min", m => m.total_tokens],
+    ["Cost per run", m => m.cost_usd == null ? "free trial" : "$" + m.cost_usd.toFixed(2)],
+    ["Time per run", m => (m.wall_seconds / 60).toFixed(0) + " min", "min", m => m.wall_seconds],
+  ];
+  $("#scoretable").innerHTML = `<thead><tr><th></th>${M.map(m => `<th class="mh ${m.model === best ? "bestcol" : ""}">${esc(m.name)}${m.model === best ? '<span class="pill">Best</span>' : ""}</th>`).join("")}</tr></thead>
+    <tbody>${rows.map(([lab, fmt, dir, key]) => {
+      let win = null;
+      if (dir) { const vals = M.map(key); const t = dir === "max" ? Math.max(...vals) : Math.min(...vals); if (vals.filter(v => v === t).length < M.length) win = t; }
+      return `<tr><td>${esc(lab)}</td>${M.map(m => `<td class="${win != null && key(m) === win ? "best" : ""}">${fmt(m)}</td>`).join("")}</tr>`; }).join("")}</tbody>`;
+  const H = SCORE.hypotheses, v = h => h.supported ? `<span class="ok">Supported</span>` : `<span class="no">Not supported</span>`;
+  const hyp = [
+    ["H1", "Best model codes ≥ 90% correctly", `${f1(H.H1.value)}%`],
+    ["H1b", "Beats copying Xero's codes on demo data", `${f1(H.H1b.a_demo_accuracy)}%; fixes ${f1(H.H1b.b_xero_wrong_fixed_mean)}/14, breaks ${f1(H.H1b.c_xero_correct_broken_mean)}/131`],
+    ["H2", "Hard (AI-reviewed) rows ≥ 15 points worse", `${f1(H.H2.ai_review)}% vs ${f1(H.H2.rest)}% on the rest`],
+    ["H3", "1B within 5% for each business", `${(H.H3.relative_1B_error_mean["Fictional Floors"] * 100).toFixed(2)}% and ${(H.H3.relative_1B_error_mean["Demo Company (AU)"] * 100).toFixed(2)}%`],
+    ["H4", "Allowing “not sure” beats forcing an answer", `1B error ${money(H.H4.abstain_arm_sum_abs_1B)} vs ${money(H.H4.forced_arm_sum_abs_1B)} forced`],
+    ["H5", "No made-up transactions in any run", `${H.H5.made_up_items_all_valid_main_runs} made-up item (Nemotron, one run)`],
+  ];
+  $("#hyp").innerHTML = hyp.map(([k, t, n]) => `<div class="h"><b>${k}</b> · ${v(H[k])}<p>${esc(t)}</p><p>${esc(n)}</p></div>`).join("");
+}
+init();
+</script>
+</body>
+</html>
